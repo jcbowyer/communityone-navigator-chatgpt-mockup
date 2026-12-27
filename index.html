@@ -477,9 +477,9 @@
       transition: max-width 0.25s ease, box-shadow 0.25s ease, border-radius 0.25s ease;
     }
     body.phone-preview .app-viewport {
-      max-width: 390px;
-      height: calc(100vh - 36px);
-      min-height: min(680px, calc(100vh - 36px));
+      width:406px;max-width:100%;box-sizing:border-box;
+      height: calc(100dvh - 100px);
+      min-height:0;
       max-height: 844px;
       margin: 18px auto;
       border-radius: 34px;
@@ -491,11 +491,13 @@
       position: relative;
     }
     /* Floating desktop-only preview switcher (never takes top bar space or shows on mobile) */
+    #preview-dock button{cursor:pointer;min-height:32px;font-size:14px}
+    body.phone-preview #preview-dock{right:50%;transform:translateX(50%);width:max-content}
     #preview-dock {
       position: fixed;
       right: 14px;
       bottom: 14px;
-      z-index: 60;
+      z-index: 46;
     }
     @media (max-width: 767px), (max-width: 932px) and (max-height: 500px) {
       #preview-dock {
@@ -1123,7 +1125,7 @@
     .krono-dark-scroll::-webkit-scrollbar-thumb { background: #303b46; border-radius: 99px; }
   </style>
 <style>
-#preview-dock,#mobile-sticky-cta-bar{display:none!important}
+#mobile-sticky-cta-bar{display:none!important}
 .c1-nav-link.is-active::after{bottom:-1px!important}
 .mobile-account-footer{padding-bottom:24px}
 #sourcePlayer{width:min(94vw,820px);padding:10px;background:#0c0a09;color:white;border:0;border-radius:16px;margin:auto}
@@ -1426,48 +1428,18 @@
     <div class="w-full max-w-[620px] bg-white rounded-2xl shadow-2xl border border-[#e5e1d8] overflow-hidden max-h-[88vh] flex flex-col">
       <div class="px-5 py-4 bg-[#1c1917] text-white flex items-center justify-between">
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-[#5eead4]">UX Optimization Changelog</div>
-          <h2 class="font-editorial font-bold text-xl mt-0.5">8 Upgrades Over the Original Mockup</h2>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#5eead4]">CommunityOne Navigator</div>
+          <h2 class="font-editorial font-bold text-xl mt-0.5">Preview notes</h2>
         </div>
         <button type="button" onclick="closeUxModal()" aria-label="Close UX summary" class="w-8 h-8 rounded-full hover:bg-[#292524] flex items-center justify-center text-[#d6d3d1] font-bold">✕</button>
       </div>
       <div class="p-5 overflow-y-auto space-y-3 text-sm">
-        <div class="p-3.5 rounded-xl bg-[#faf9f6] border border-[#e5e1d8]">
-          <div class="font-bold text-[#1c1917]">1. Adaptive Navigation (No Desktop Bottom Bar)</div>
-          <p class="text-[#57534e] mt-1">Moved primary navigation into the sticky top bar on desktop while keeping the thumb-friendly bottom tab bar exclusively on mobile, with synchronized state across all 4 surfaces and toasts anchored above mobile nav.</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[#faf9f6] border border-[#e5e1d8]">
-          <div class="font-bold text-[#1c1917]">2. Recovered Mobile Discovery (Reels, Town & Topics)</div>
-          <p class="text-[#57534e] mt-1">Fixed the original mobile bug where hiding the right rail erased Reels, Tax Bill, and Maps, and pushed Town/Topics below the entire feed. Mobile now puts Town & Topics up top and embeds a horizontal Reels shelf right after card 1.</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[#faf9f6] border border-[#e5e1d8]">
-          <div class="font-bold text-[#1c1917]">3. 12 Civic Reels + Real-Time Mobile Swipe Physics</div>
-          <p class="text-[#57534e] mt-1">Expanded Reels to 12 clips across 5 civic topics with distinct lighting moods, live stacked peeking cards on drag, directional Follow/Skip tilt stamps, elastic spring-back, double-tap save burst animations, scroll-snap Home carousels, and a desktop companion transcript & Up Next panel.</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[#faf9f6] border border-[#e5e1d8]">
-          <div class="font-bold text-[#1c1917]">4. Interactive Civic Video Stage & Live Captions</div>
-          <p class="text-[#57534e] mt-1">Replaced flat black rectangles with playable civic meeting stages featuring live rolling captions, timeline chapter markers (Resolution → Debate → Roll-Call Vote), and one-click jump-to-vote.</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[#faf9f6] border border-[#e5e1d8]">
-          <div class="font-bold text-[#1c1917]">5. Eliminated Dead Ends & Empty Tabs</div>
-          <p class="text-[#57534e] mt-1">Populated "Raised Eyebrows" with transparent civic anomaly callouts, built a working Decision Record + searchable Transcript drawer, a live Tax Bill estimator, and interactive Official/Nonprofit search results.</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[#faf9f6] border border-[#e5e1d8]">
-          <div class="font-bold text-[#1c1917]">6. Unified Smart Search (Zero Pre-Selection Friction)</div>
-          <p class="text-[#57534e] mt-1">Removed the forced category dropdown before typing. Users search everything immediately and refine with live result-count scope pills (All, Meetings, Decisions, Officials, Towns, Topics, Nonprofits).</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[#faf9f6] border border-[#e5e1d8]">
-          <div class="font-bold text-[#1c1917]">7. Multi-Town Broadsheet With Real Council Docket</div>
-          <p class="text-[#57534e] mt-1">Replaced grey placeholder bars in "Your Town" with clickable council actions, upcoming meeting reminders, and a live town switcher synced with Maps and Home.</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[#fafaf9] border border-[#e7e5e4]">
-          <div class="font-bold text-[#1c1917]">8. Data-Driven Choropleth Maps Explorer</div>
-          <p class="text-[#57534e] mt-1">Upgraded the flat grey 51-state tile grid into an active layer choropleth (Meetings, Data centers, Flock cameras) with activity legend and direct drill-through to town broadsheets and filtered feeds.</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[#f0fdfa] border border-[#ccfbf1]">
-          <div class="font-bold text-[#0f766e]">9. Official Brand Kit + Login/Register &amp; Profile Badge</div>
-          <p class="text-[#44403c] mt-1">Applied the official CommunityOne Navigator logo lockup, Google Fonts stack, exact color tokens, Search-by-Type focus ring &amp; popover, Brand Kit topic illustrations with CC0 credit, calendar-row Events, nonprofit footer with EIN, and Sign In / Register + #0d9488-ringed Profile Badge.</p>
-        </div>
+        <h3 class="font-bold">Compare layouts</h3>
+        <p>Switch between Desktop and Phone to see the current page at a simulated 390px width. On a phone, the site uses your screen size automatically.</p>
+        <h3 class="font-bold">Try both account views</h3>
+        <p>Choose Signed out to browse as a guest or Profile to use a sample account. Guests can save decisions and preview a contact message. Chat requires a sample account.</p>
+        <h3 class="font-bold">What’s simulated</h3>
+        <p>Sign-in, Weekly, chat and contact are previews. No messages or emails are sent. Some maps, meeting clips and vote details are illustrative. Check the linked records for confirmation.</p>
       </div>
     </div>
   </div>
@@ -3487,6 +3459,10 @@ const benefitMsg='Preview sign-in only. No credentials are collected and no emai
     const sBtn = document.getElementById('btn-auth-signedin');
 
     if (gBtn && sBtn) {
+      gBtn.setAttribute('aria-pressed', !state.user);
+      sBtn.setAttribute('aria-pressed', !!state.user);
+      document.getElementById('btn-vp-desktop').setAttribute('aria-pressed',state.viewport!=='phone');
+      document.getElementById('btn-vp-phone').setAttribute('aria-pressed',state.viewport==='phone');
       if (state.user) {
         sBtn.className = 'px-2.5 py-1 rounded-full font-semibold transition bg-[#0f766e] text-white';
         gBtn.className = 'px-2.5 py-1 rounded-full font-semibold transition text-[#d6d3d1] hover:text-white';
@@ -4511,7 +4487,7 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
                         <button type="button" role="tab" aria-selected="${active}" onclick="handleSearchScopeChange('${sc}')"
                           class="shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-full text-xs font-bold border transition cursor-pointer ${active ? 'bg-[#0f766e] text-white border-[#0f766e]' : 'bg-[#f0fdfa] text-[#0f766e] border-[#99f6e4] hover:bg-[#ccfbf1]'}">
                           <span>${sc}</span>
-                          <span class="text-[10px] font-mono-civic px-1.5 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-white text-[#0f766e]'}">${cnt}</span>
+                          ${sc === "All" ? "" : `<span class="text-[10px] font-mono-civic px-1.5 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-white text-[#0f766e]'}">${cnt}</span>`}
                         </button>`;
                     }).join('')}
                   </div>
@@ -10406,10 +10382,10 @@ function locateCommunity(){
 }
 function updateCounts(){
  const counts=hasFigure(state.searchQuery)?new Proxy({},{get:()=> '—'}):computeSearchMatches(state.searchQuery||'').counts
- for(const el of document.querySelectorAll('#desktop-search-type option,#mobile-search-type option'))el.textContent=el.value+' ('+counts[el.value]+')'
+ for(const el of document.querySelectorAll('#desktop-search-type option,#mobile-search-type option'))el.textContent=el.value==="All"?"All":el.value+' ('+counts[el.value]+')'
  for(const b of document.querySelectorAll('#search-popover-types button,#mobile-search-chips button')){
   const name=b.textContent.trim().split(' (')[0]
-  if(counts[name]!=null)b.textContent=name+' ('+counts[name]+')'
+  if(counts[name]!=null)b.textContent=name==="All"?"All":name+' ('+counts[name]+')'
  }
 }
 function originalRecording(video,start){
