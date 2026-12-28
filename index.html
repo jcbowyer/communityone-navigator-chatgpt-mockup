@@ -1293,7 +1293,30 @@ body.is-reel:not(.phone-preview) .reels-stage-wrap{padding-top:12px}
 .weeklyOff span{display:block;font-size:12px}
 .weeklyOff span:last-child{text-decoration:underline}
 </style>
-</head>
+<style>
+.purpose,.hero{container-type:inline-size}
+.purpose{background:#f0fdfa;border-bottom:1px solid #99d8cf}
+.purpose>div{display:flex;align-items:center;justify-content:center;color:#115e59;font-size:17px;font-weight:700;line-height:1.25;padding:2px 16px;gap:20px}
+.purpose a{display:flex;align-items:center;gap:8px;white-space:nowrap;min-height:44px;color:#0f766e}
+.purpose a:before{content:"";height:26px;border-left:1px solid #99cfc8;margin-right:12px}
+.purpose a:hover{text-decoration:underline}
+.hero:has(.intro){border-top:3px solid #0f766e}
+.intro{display:grid;grid-template-columns:1fr auto;align-items:start;gap:10px 16px}
+.hero .intro h1,body.phone-preview .hero .intro h1{font-size:clamp(25px,5.4cqi,33px);line-height:1.14;letter-spacing:-.025em;font-weight:700;color:#1c1917;text-wrap:balance}
+.hero .intro button{background:#0f766e;color:white;border-radius:11px;min-height:46px;font-size:16px;font-weight:700;padding:0 18px}
+.hero .intro button:hover{background:#115e59}
+.intro p{grid-column:1/-1;font-size:16px;line-height:1.35;color:#44403c;text-wrap:pretty}
+@container (max-width:760px){
+.purpose>div{font-size:14px;gap:9px;padding:3px 12px;text-wrap:balance}
+.purpose a{gap:4px}
+.purpose a:before{margin-right:5px;height:32px}
+}
+@container (max-width:465px){
+.intro{grid-template-columns:1fr;gap:7px}
+.intro p{font-size:14px}
+.hero .intro button{grid-row:3;min-height:44px;font-size:15px}
+}
+</style></head>
 <body>
 
   <!-- Unobtrusive Floating Desktop-Only Preview Controls (Never eats top space or renders on real mobile) -->
@@ -4560,11 +4583,9 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
       </div>` : '';
 
     return `
-      <div class="bg-[#f0fdfa] border-b border-[#ccfbf1]">
-        <a href="#mission" onclick="event.preventDefault();openMissionPage()" class="max-w-[1280px] mx-auto px-4 sm:px-5 py-1 flex items-center justify-between gap-2 text-xs no-underline hover:bg-[#e6fffa] transition min-h-[38px]">
-          <span class="font-bold text-[#0f766e] leading-snug">A nonprofit, nonpartisan navigator for your local government.</span>
-          <span class="inline-flex items-center font-bold text-[#0f766e] underline underline-offset-2 shrink-0 whitespace-nowrap">Our mission →</span>
-        </a>
+      <div class="purpose">
+        <div><span>A nonprofit, nonpartisan navigator for your local government.</span>
+        <a href="#mission" onclick="event.preventDefault();openMissionPage()">Our mission <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="max-w-[1280px] mx-auto px-3.5 sm:px-5 py-3 sm:py-5 app-content-pad">
         <div class="feed-grid">
@@ -4622,25 +4643,21 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
             ${progressBannerHtml}
             ${renderContextPromptBanner()}
 
-            <!-- Compact 5-Second Value Header + Single Clear Primary Follow CTA (Zero competing Follow prompts) -->
             <section class="hero bg-white border border-[#e7e5e4] rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+              ${!isSearchMode ? `<div class="intro">
+                <h1 class="font-editorial">What is your local government deciding?</h1>
+                <button type="button" onclick="openTownPicker()" aria-haspopup="dialog">Find your town</button>
+                <p>Search recorded meetings, votes, and quotes from local councils — free, from CommunityOne, a nonprofit.</p>
+              </div>` : ` 
               <div class="flex items-start justify-between gap-2.5">
                 <div class="min-w-0 flex-1">
                   <h1 class="font-extrabold tracking-tight text-[20px] sm:text-[26px] leading-tight text-[#0f172a]">
-                    ${isSearchMode ? (q ? `Search: “${q}”` : `Browse ${state.searchScope}`) : `What is your local government deciding?`}
+                    ${q ? `Search: “${q}”` : `Browse ${state.searchScope}`}
                   </h1>
-                  <p class="text-xs sm:text-[13px] text-[#57534e] mt-1 leading-snug">
-                    ${isSearchMode
-                      ? `Filtering by <strong>${state.searchScope}</strong> · switch types below or refine above.`
-                      : `Short clips, speaker quotes &amp; roll-call votes — free, no account needed.`}
-                  </p>
+                  <p class="text-xs sm:text-[13px] text-[#57534e] mt-1 leading-snug">Filtering by <strong>${state.searchScope}</strong> · switch types below or refine above.</p>
                 </div>
-                ${isSearchMode?`<button class="text-teal-700 font-bold" onclick="clearSearch()">Clear</button>`:""}
-
-
-
-
-              </div>
+                <button class="text-teal-700 font-bold" onclick="clearSearch()">Clear</button>
+              </div>`}
 
               ${isSearchMode ? `
                 <!-- Search-by-Type Pills with Live Result Counts -->
@@ -4659,29 +4676,6 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
                   </div>
                 </div>
               ` : `
-                <!-- Scalable Town Picker (Zero truncated placeholders at 390px) -->
-                <div class="relative pt-0.5" aria-label="Find your town">
-                  <div class="flex items-center gap-2">
-                    <div class="relative flex-1 min-w-0">
-                      <label for="feed-town-input" class="sr-only">Find your town by city, county, or ZIP code</label>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                      <input id="feed-town-input" type="search" autocomplete="off"
-                        placeholder="City, county, or ZIP…"
-                        onfocus="showFeedTownDropdown(this.value)"
-                        oninput="showFeedTownDropdown(this.value)"
-                        onkeydown="if(event.key==='Enter'){event.preventDefault();selectFirstTownMatch(this.value);}"
-                        style="height:40px;min-height:40px"
-                        class="w-full h-[40px] min-h-[40px] pl-9 pr-3 rounded-[10px] bg-[#fafaf9] focus:bg-white border border-[#d6d3d1] focus:border-[#0d9488] focus:ring-2 focus:ring-[#0d9488]/20 outline-none text-sm text-[#0f172a] placeholder:text-[#78716c]" />
-                    </div>
-                    <button type="button" onclick="useMyLocation()" aria-label="Use my location" class="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 sm:px-3.5 rounded-[10px] bg-[#f0fdfa] hover:bg-[#ccfbf1] border border-[#99f6e4] text-xs font-bold text-[#0f766e] transition cursor-pointer whitespace-nowrap">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
-                      <span class="hidden sm:inline phone-hide">Use my location</span>
-                      <span class="sm:hidden">Locate</span>
-                    </button>
-                  </div>
-                  <div id="feed-town-dropdown" class="hidden absolute left-0 right-0 top-[44px] bg-white border border-[#d6d3d1] rounded-xl shadow-[0_14px_34px_rgba(15,23,42,0.14)] p-2 z-30 max-h-72 overflow-y-auto space-y-1"></div>
-                </div>
-
 ${followStrip(town)}
 
                 <!-- Single Horizontally Scrollable Pill Rail with Subtle Right-Edge Fade Cue -->
