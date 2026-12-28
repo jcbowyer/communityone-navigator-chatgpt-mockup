@@ -1301,10 +1301,8 @@ body.is-reel:not(.phone-preview) .reels-stage-wrap{padding-top:12px}
 .purpose a:before{content:"";height:26px;border-left:1px solid #99cfc8;margin-right:12px}
 .purpose a:hover{text-decoration:underline}
 .hero:has(.intro){border-top:3px solid #0f766e}
-.intro{display:grid;grid-template-columns:1fr auto;align-items:start;gap:10px 16px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:10px 16px}
 .hero .intro h1,body.phone-preview .hero .intro h1{font-size:clamp(25px,5.4cqi,33px);line-height:1.14;letter-spacing:-.025em;font-weight:700;color:#1c1917;text-wrap:balance}
-.hero .intro button{background:#0f766e;color:white;border-radius:11px;min-height:46px;font-size:16px;font-weight:700;padding:0 18px}
-.hero .intro button:hover{background:#115e59}
 .intro p{grid-column:1/-1;font-size:16px;line-height:1.35;color:#44403c;text-wrap:pretty}
 @container (max-width:760px){
 .purpose>div{font-size:14px;gap:9px;padding:3px 12px;text-wrap:balance}
@@ -1314,9 +1312,9 @@ body.is-reel:not(.phone-preview) .reels-stage-wrap{padding-top:12px}
 @container (max-width:465px){
 .intro{grid-template-columns:1fr;gap:7px}
 .intro p{font-size:14px}
-.hero .intro button{grid-row:3;min-height:44px;font-size:15px}
 }
 </style><style>
+.guest button[onclick*="openTownPicker"],.guest button[onclick*="useMyLocation"],.guest .feed-rail-left>section:first-child{display:none!important}
 .guest button:is([onclick*="toggleFollowTown"],[onclick*="toggleTopic("],[onclick*="followedStates["],[onclick*="reelTab='following'"],[onclick*="quickFollowTownAndTopic"]){display:none!important}
 #followSetup{margin:auto;padding:22px;width:min(440px,94vw);max-height:88dvh;overflow:auto;border-radius:18px;color:#1c1917;background:white}
 #followSetup::backdrop{background:#0c0a0980}
@@ -1535,7 +1533,7 @@ body.is-reel:not(.phone-preview) .reels-stage-wrap{padding-top:12px}
     <div class="w-full max-w-[440px] bg-white rounded-2xl shadow-2xl border border-[#e5e1d8] overflow-hidden max-h-[88vh] flex flex-col">
       <div class="px-5 py-4 border-b border-[#e5e1d8] flex items-center justify-between gap-2">
         <div>
-          <h2 class="font-editorial font-bold text-xl text-[#1c1917]">Find your town</h2>
+          <h2 class="font-editorial font-bold text-xl text-[#1c1917]">Change your town</h2>
           <p class="text-xs text-[#57534e] mt-0.5">Search 5,400+ US cities &amp; counties by name or ZIP</p>
         </div>
         <button type="button" onclick="closeTownPicker()" aria-label="Close town search" class="w-10 h-10 rounded-full hover:bg-[#f5f5f4] flex items-center justify-center text-[#57534e] font-bold bg-transparent border-0 cursor-pointer shrink-0">✕</button>
@@ -2710,9 +2708,7 @@ reminders:{},
     } else {
       state.reelMapOverlayOpen = false;
     }
-    if (opts.townId && TOWNS[opts.townId]) {state.reelQueueOverride=null;state.reelIndex=0;state.chosenTown=true;
-      state.townId = opts.townId;
-    }
+    if(v==='town')state.browseTownId=TOWNS[opts.townId]?opts.townId:null;
     if (opts.searchQuery !== undefined) {
       state.searchQuery = opts.searchQuery;
       syncSearchInputs();
@@ -2900,7 +2896,7 @@ state.searchQuery=val.replace(/[<>"&]/g,'');
       const raw = localStorage.getItem(PREFS_STORAGE_KEY);
       if (!raw) return;
       const saved = JSON.parse(raw);
-      if (saved.townId && TOWNS[saved.townId]) state.townId = saved.townId;
+      if(state.user && saved.accountTown && TOWNS[saved.accountTown]){state.townId=saved.accountTown;state.chosenTown=true}
       if (state.user && saved.followedTowns && typeof saved.followedTowns === 'object') state.followedTowns = saved.followedTowns;
       if (state.user && saved.followedTopics && typeof saved.followedTopics === 'object') state.followedTopics = { ...state.followedTopics, ...saved.followedTopics };
       if (saved.savedPosts && typeof saved.savedPosts === 'object') state.savedPosts = saved.savedPosts;
@@ -2917,7 +2913,7 @@ state.searchQuery=val.replace(/[<>"&]/g,'');
   function savePersistedPrefs() {
     try {
       localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({
-        townId: state.townId,chosenTown:!!state.chosenTown,
+        accountTown:state.user ? (state.chosenTown?state.townId:null) : readFollowPrefs().accountTown,
         followedTowns: state.user?state.followedTowns:readFollowPrefs().followedTowns,
         followedStates: state.user?state.followedStates:readFollowPrefs().followedStates,
         followedTopics: state.user?state.followedTopics:readFollowPrefs().followedTopics,
@@ -3437,6 +3433,10 @@ const showBar=false;
   ========================= */
   function switchFollowSession(){
     const saved=readFollowPrefs();
+    state.browseTownId=null;
+    state.chosenTown=!!(state.user&&saved.accountTown&&TOWNS[saved.accountTown]);
+    state.townId=state.chosenTown?saved.accountTown:'tuscaloosa';
+    closeTownPicker();
     if(!state.user && state.postConversionDonate?.source==='weekly')state.postConversionDonate=null;
     state.followedTopics=state.user ? saved.followedTopics||{} : {};
     state.followedTowns=state.user ? saved.followedTowns||{} : {};
@@ -3457,11 +3457,11 @@ const showBar=false;
     d.id='followSetup';
     d.setAttribute('aria-labelledby','followHeading');
     d.innerHTML=`<h2 id="followHeading" class="font-editorial text-2xl font-bold">${first?'Make Navigator yours':'Towns and topics'}</h2>
-    <p class="text-sm text-stone-600 mt-1">Choose what to follow in Home and Reels. Weekly email is separate.</p>
+    <p class="text-sm text-stone-600 mt-1">Set your town and choose optional topics for Home and Reels. Weekly email is separate.</p>
     <p id="weeklyStatus" class="font-bold text-teal-800"></p>
-    <label for="followSearch">Towns you follow</label>
+    <label for="followSearch">Your town</label>
     <div id="pickedPlaces"></div>
-    <input id="followSearch" type="search" autocomplete="off" placeholder="City, county, or ZIP" aria-label="Find a town to follow">
+    <input id="followSearch" type="search" autocomplete="off" placeholder="City, county, or ZIP" aria-label="Search for your town">
     <div id="placeOptions"></div>
     <fieldset><legend>Topics you follow</legend><div id="pickedTopics"></div></fieldset>
     <div class="flex gap-2 mt-5"><button id="cancelFollows" class="c1-btn-outline">${first?'Skip':'Cancel'}</button><button id="applyFollows" class="c1-btn-primary flex-1">Save preferences</button></div>`;
@@ -3473,7 +3473,7 @@ const showBar=false;
     }
     const towns={...state.followedTowns},topics={...state.followedTopics};
     const search=el('followSearch');
-    let latest=null;
+    let latest=state.chosenTown?state.townId:null;
     function button(box,text,action,on){
       const b=document.createElement('button');
       b.type='button';b.textContent=text;b.onclick=action;
@@ -3482,16 +3482,16 @@ const showBar=false;
     }
     function drawPlaces(){
       el('pickedPlaces').replaceChildren();
-      for(const id in towns)if(towns[id]&&TOWNS[id]){
-        button('pickedPlaces',TOWNS[id].name+', '+TOWNS[id].state+' ×',()=>{delete towns[id];drawPlaces();search.focus()},true);
+      for(const id of new Set([latest,...Object.keys(towns)]))if((id===latest||towns[id])&&TOWNS[id]){
+        button('pickedPlaces',(id===latest?'My town · ':'')+TOWNS[id].name+', '+TOWNS[id].state+' ×',()=>{if(latest===id)latest=null;delete towns[id];drawPlaces();search.focus()},true);
       }
       el('placeOptions').replaceChildren();
       const q=search.value.trim();
-      const matches=q?lookupPlaces(q).slice(0,5):state.chosenTown?[TOWNS[state.townId]]:[];
+      const matches=q?lookupPlaces(q).slice(0,5):[];
       if(q&&!matches.length)el('placeOptions').textContent='No matches yet. Try a city or county name.';
-      for(const t of matches)if(!towns[t.id]){
-        button('placeOptions','+ '+t.name+', '+t.state,()=>{
-          latest=ensureTownLoaded(t);towns[latest]=true;search.value='';drawPlaces();search.focus();
+      for(const t of matches){
+        button('placeOptions','Set town · '+t.name+', '+t.state,()=>{
+          if(latest&&latest!==state.townId)delete towns[latest];latest=ensureTownLoaded(t);towns[latest]=true;search.value='';drawPlaces();search.focus();
         });
       }
     }
@@ -3510,7 +3510,7 @@ const showBar=false;
         el('placeOptions').prepend(Object.assign(document.createElement('p'),{textContent:'Choose a town below or clear your search.'}));return
       }
       state.followedTopics=topics;state.followedTowns=towns;
-      if(latest&&towns[latest]&&!state.chosenTown){state.townId=latest;state.chosenTown=true}
+      state.chosenTown=!!latest;state.townId=latest||'tuscaloosa';state.browseTownId=null;
       state.reelIndex=0;state.feedLimit=4;
       savePersistedPrefs();d.close();refreshWeekly();showToast('Town and topic preferences saved');
     };
@@ -3569,7 +3569,7 @@ const showBar=false;
     if(pendingTownId)subscribeWeeklyTown(null,pendingTownId);
     else {refreshWeekly();showToast('Signed in to the local preview · '+provider)}
     try{
-      if(localStorage.getItem('navigator-follow-welcome'))return;
+      if(localStorage.getItem('navigator-follow-welcome')&&!(state.view==='town'&&!state.chosenTown&&!pendingTownId))return;
       localStorage.setItem('navigator-follow-welcome','1');
     }catch{}
     editFollows(true,pendingTownId);
@@ -3650,7 +3650,7 @@ const showBar=false;
               <span class="flex-1 text-left">${p.name}</span>
               <span class="text-xs text-[#78716c]">→</span>
             </button>`).join('')}
-<p class="previewLabel">Follow towns and topics after sign-in. Preview only · no account is created and no email is sent.</p>
+<p class="previewLabel">Set your town and follow topics after sign-in. Preview only · no account is created and no email is sent.</p>
         </div>
         <div class="border-t border-[#e7e5e4] p-1.5 space-y-0.5 text-sm bg-white">
           <button type="button" onclick="state.profileMenuOpen=false;renderAuthControls();openAlertsModal('saved')" class="w-full min-h-[40px] text-left px-3 py-2 rounded-lg hover:bg-[#f5f5f4] font-semibold text-[#1c1917] flex items-center justify-between bg-transparent border-0 cursor-pointer">
@@ -3975,9 +3975,6 @@ function evidence(p){
     const postTown = TOWNS[p.townId];
     const postTownName = postTown ? postTown.name : p.place.split(',')[0];
     const isMyTown = p.townId === state.townId;
-    const reasonText = !state.searchQuery && state.feedFilter === 'For you'
-      ? (isMyTown ? `Local decision · <strong>${p.place}</strong>` : isTopicFollowed ? `Because you follow <strong>${p.topic}</strong>` : '')
-      : '';
     const pct = getPostPct(p.id);
     const activeCaption = getCaptionForProgress(p.transcript, pct);
     const leadQuote = (p.transcript && p.transcript.length) ? p.transcript[0] : null;
@@ -3994,17 +3991,10 @@ function evidence(p){
 
       <article class="feed-swipe-card bg-white border border-[#e7e5e4] rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:border-[#d6d3d1] transition"
         onpointerdown="feedCardPointerDown(event,'${p.id}')" onpointermove="feedCardPointerMove(event)" onpointerup="feedCardPointerUp(event)" onpointercancel="feedCardPointerCancel(event)">
-        ${reasonText ? `<div class="px-3.5 sm:px-5 pt-2 pb-0 text-[11px] text-[#57534e] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#0d9488]"></span><span>${reasonText}</span></div>` : ''}
-<div class="previewLabel">${evidence(p)}</div>
-
         <!-- Tight Brand Kit Kicker Row & Header -->
         <div class="px-3.5 sm:px-5 pt-2.5 pb-1.5 flex items-start justify-between gap-2.5">
           <div class="min-w-0 flex-1 space-y-1">
             <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-              <span class="story-card__tag story-card__tag--meeting !text-[10.5px] !py-0.5">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z"/></svg>
-                <span>Public meeting</span>
-              </span>
               <span class="font-mono-civic text-[10.5px] font-bold text-[#1c1917] bg-[#f5f5f4] px-1.5 py-0.5 rounded">${p.when}</span>
               <span class="font-card-tag text-[10.5px] uppercase tracking-[0.07em] text-[#57534e]">${p.topic}</span>
             </div>
@@ -4022,13 +4012,14 @@ function evidence(p){
         <!-- Headline, Human Speaker Quote Module & Collapsible Summary -->
         <div class="px-3.5 sm:px-5 pb-2.5 space-y-2">
           <h2 class="font-card-title text-[17px] sm:text-[18.5px] leading-snug text-[#1c1917]">${p.headline}</h2>
+          <div class="text-xs text-stone-600">${evidence(p)}</div>
         <!-- Card Action Bar (3 Spacious 44px Tap Targets) -->
         <div class="px-2.5 py-1.5 border-t border-[#e7e5e4] grid grid-cols-3 gap-1.5">
           <button type="button" onclick="openRecordModal('${p.id}','overview')" class="min-h-[42px] px-2 rounded-[10px] text-[12.5px] font-bold text-[#1c1917] bg-[#fafaf9] hover:bg-[#f0fdfa] hover:text-[#0f766e] border border-[#e7e5e4] transition flex items-center justify-center cursor-pointer">
-            Decision record
+            Details
           </button>
           <button type="button" onclick="toggleSavePost('${p.id}')" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Remove saved decision' : 'Save decision'}" class="${popSave} min-h-[42px] px-2 rounded-[10px] text-[12.5px] font-bold border transition flex items-center justify-center cursor-pointer ${isSaved ? 'text-[#0f766e] bg-[#f0fdfa] border-[#0f766e]' : 'text-[#44403c] bg-transparent border-transparent hover:bg-[#f5f5f4]'}">
-            ${isSaved ? 'Saved ★' : '☆ Save decision'}
+            ${isSaved ? 'Saved ★' : '☆ Save'}
           </button>
           <button type="button" onclick="shareRecord('${p.id}')" aria-label="Share decision" class="min-h-[42px] px-2 rounded-[10px] text-[12.5px] font-bold text-[#44403c] bg-transparent border-0 hover:bg-[#f5f5f4] transition flex items-center justify-center cursor-pointer">
             Share
@@ -4449,7 +4440,7 @@ const towns=hasQ?lookupPlaces(rawQ):Object.values(TOWNS);
                     <div class="text-[11px] text-[#0f766e] font-semibold mt-0.5">Next: ${t.nextMeeting||'No verified meeting on file'}</div>
                   </div>
                   <div class="flex flex-col gap-1 shrink-0">
-                    <button type="button" onclick="selectDirectoryPlace('${t.id}');setView('town',{townId:'${t.id}'})" class="px-3 py-1.5 rounded-full bg-[#0f766e] text-white text-xs font-bold">Open town</button>
+                    <button type="button" onclick="ensureTownLoaded(getAllDirectoryPlaces().concat(townIndex).find(x=>x.id==='${t.id}'));setView('town',{townId:'${t.id}'})" class="px-3 py-1.5 rounded-full bg-[#0f766e] text-white text-xs font-bold">Open town</button>
                     <button type="button" onclick="ensureTownLoaded(getAllDirectoryPlaces().concat(townIndex).find(x=>x.id==='${t.id}'));toggleFollowTown('${t.id}')" class="px-3 py-1 rounded-full border border-[#d6d3d1] bg-white text-[11px] font-bold text-[#44403c]">${fol ? '✓ Following' : '+ Follow'}</button>
                   </div>
                 </div>`;
@@ -4624,7 +4615,7 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
           <aside class="feed-rail-left sticky top-[78px] space-y-4">
             <section class="bg-white border border-[#e7e5e4] rounded-2xl p-4 space-y-2.5">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#57534e]">Your town</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#57534e]">${state.chosenTown?"Your town":"Example town"}</span>
                 <button type="button" onclick="openTownPicker()" class="text-xs font-bold text-[#0f766e] hover:underline bg-transparent border-0 cursor-pointer">Change</button>
               </div>
               <div class="p-3 rounded-xl bg-[#fafaf9] border border-[#e7e5e4]">
@@ -4656,7 +4647,6 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
             <section class="hero bg-white border border-[#e7e5e4] rounded-2xl p-3.5 sm:p-4 space-y-2.5">
               ${!isSearchMode ? `<div class="intro">
                 <h1 class="font-editorial">What is your local government deciding?</h1>
-                <button type="button" onclick="openTownPicker()" aria-haspopup="dialog">Find your town</button>
                 <p>Search recorded meetings, votes, and quotes from local councils — free, from CommunityOne, a nonprofit.</p>
               </div>` : ` 
               <div class="flex items-start justify-between gap-2.5">
@@ -7358,8 +7348,17 @@ ${reel.video?`<button class="sourceBtn" onclick="originalRecording('${reel.video
      VIEW 3: YOUR TOWN (CIVIC BROADSHEET)
   ========================= */
   function renderTownView() {
-    const town = TOWNS[state.townId];
-const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return renderNoRecord(town);
+    if(!state.browseTownId && (!state.user || !state.chosenTown)){
+      return `<section class="max-w-[430px] mx-auto px-5 py-8 space-y-4">
+        <h1 class="font-editorial text-3xl font-bold">Your Town</h1>
+        <p>${state.user?'Set your town to see local meetings and decisions here.':'Sign in or register to set your town.'}</p>
+        ${state.user?'<button class="c1-btn-primary w-full" onclick="editFollows()">Set my town</button>':OAUTH_PROVIDERS.map(p=>`<button class="c1-btn-outline w-full gap-3" onclick="signInWithProvider('${p.name}')">${p.icon} Continue with ${p.name}</button>`).join('')}
+        ${!state.user?'<p class="text-sm text-stone-600">Preview only. No account is created. Weekly email is optional.</p>':''}
+        <button class="text-teal-800 font-bold min-h-[44px]" onclick="setView('feed')">← Back to Home</button>
+      </section>`;
+    }
+    const town = TOWNS[state.browseTownId||state.townId];
+const leadPost=POSTS.find(p=>p.townId===town.id);if(!leadPost)return renderNoRecord(town);
     const isFollowed = Boolean(state.followedTowns[town.id]);
     const isPlaying = state.playingPostId === leadPost.id;
     const isReminded = Boolean(state.reminders[town.id]);
@@ -9812,6 +9811,7 @@ return lookupPlaces(rawQ).slice(0,12);
   }
 
   function selectDirectoryPlace(id) {
+    if(!state.user)return openAuthModal();
 const all=[...getAllDirectoryPlaces(),...townIndex];
     const found = all.find(p => p.id === id);
     if (!found) return;
@@ -9889,6 +9889,7 @@ rows=`<p class="p-3 text-sm">No local match yet. Try a nearby city or a five-dig
 
   /* Town Picker Modal */
   function openTownPicker() {
+    if(!state.user)return openAuthModal();
     document.getElementById('town-modal').classList.remove('hidden');
     const inp = document.getElementById('town-zip-input');
     if (inp) {
@@ -9906,9 +9907,10 @@ rows=`<p class="p-3 text-sm">No local match yet. Try a nearby city or a five-dig
     container.innerHTML = renderTownSearchResultsHtml(q, false);
   }
   function selectTown(id) {
+    if(!state.user)return openAuthModal();
     state.searchQuery='';state.searchScope='All';syncSearchInputs();state.feedFilter='For you';state.reelQueueOverride=null;state.reelTab='for_you';state.edition='News';
     if (!TOWNS[id]) return;
-    state.townId = id;state.chosenTown=true;
+    state.townId = id;state.chosenTown=true;state.browseTownId=null;
     state.reelIndex = 0;
     state.feedLimit = 4;
     state.onboardStep = 2;
@@ -9920,6 +9922,7 @@ dismissSetupAndSubscribePrompts();
     renderAll();
   }
   function useMyLocation() {
+    if(!state.user)return openAuthModal();
 locateCommunity()
 
 
@@ -10448,6 +10451,7 @@ function lookupPlaces(raw){
  return [...new Map([...exact,...hits].map(t=>[t.id,t])).values()]
 }
 function locateCommunity(){
+    if(!state.user)return openAuthModal();
  if(!navigator.geolocation)return showToast('Location unavailable. Enter a city or ZIP.')
  showToast('Checking nearby towns…')
  navigator.geolocation.getCurrentPosition(async ({coords})=>{
@@ -10562,7 +10566,7 @@ function renderNoRecord(town){
 function restoreTownChoices(){
  try {
  const prefs=JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY)||'{}')
- for(const id of new Set([prefs.townId,...Object.keys(prefs.followedTowns||{})])){
+ for(const id of new Set([prefs.accountTown,...Object.keys(prefs.followedTowns||{})])){
   if(!id||TOWNS[id])continue
   const entry=getAllDirectoryPlaces().find(t=>t.id===id)||townIndex.find(t=>t.id===id)
   if(entry)ensureTownLoaded(entry)
@@ -10640,7 +10644,6 @@ function contactPanel(){
  chat.querySelectorAll('.askExamples button').forEach(b=>b.onclick=()=>ask(b.textContent))
 }
 
-  try{state.chosenTown=!!JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY)||'{}').chosenTown}catch{}
   restoreTownChoices();loadPersistedPrefs();townsReady.then(()=>{restoreTownChoices();loadPersistedPrefs();if(state.view==='feed'&&!state.searchQuery)renderAll()});
 async function shareRecord(id){
  const url=location.href.split('#')[0]+'#decision/'+id
@@ -10651,6 +10654,7 @@ function compactPreview(p){
  return `<button class="compact" style="background-image:linear-gradient(90deg,#0c0a09e0,#0c0a0940),url(${getTopicPhoto(p.topic)})" onclick="${isRecording(p)?p.id==='tuscaloosa'?"originalRecording(realVideo,441)":"originalRecording('Co-77g-EAZQ',1254)": "openMeetingDetail('"+p.id+"','timeline')"}">▶ &nbsp; ${isRecording(p)?'Play official clip':'Explore meeting'} · ${p.watchTime}<small>Illustrative photo</small></button>`
 }
 function followStrip(town){
+ if(!state.user)return "";
  if(!state.chosenTown&&town.id==='tuscaloosa'&&!state.followedTowns[town.id])return '<p class="sampleTown">Example town · Tuscaloosa, AL</p>';
  return `<p class="sampleTown">Viewing ${town.name}, ${town.state}</p>`
 }
@@ -10662,7 +10666,7 @@ function editionPanel(t){
  if(key==='Events')content=events.length?'Illustrative calendar · Check the organizer’s notice before attending.'+events.map(a=>`<button onclick="addEventReminder('${a.id}','Event')">${a.title} · ${a.dateLabel} · ${state.reminders[a.id]?'✓ Reminder saved':'Remind me'}</button>`).join(''):`No upcoming events confirmed here. <button onclick="applyQuickSearch('','Events')">Browse all example events →</button>`
  if(key==='Officials')content=officials.map(a=>`<button onclick="applyQuickSearch('${a.name.replaceAll("'","\\'")}','Officials')">${a.name} · ${a.role} →</button>`).join('')||'No verified roster available for this edition.'
  if(key==='Taxes')content=`<p>Check current rates with your local assessor. A meeting about a tax proposal does not establish the rate on your bill.</p>${t.taxRate?'<button onclick="openTaxModal()">Explore an illustrative property tax breakdown →</button>':'No verified local rate is available here.'}<button onclick="applyQuickSearch('tax','Meetings')">Find tax discussions across towns →</button>`
- if(key==='Resources')content=`<button onclick="applyQuickSearch(TOWNS[state.townId].name,'Nonprofits')">Community organizations in ${t.name} →</button><button onclick="setView('maps')">Explore community data →</button>${weeklyControl(t.id,'Get '+t.name+' decisions every Sunday →')}<a href="https://www.211.org/" target="_blank" rel="noopener">211 · Find local services ↗</a>`
+ if(key==='Resources')content=`<button onclick="applyQuickSearch(TOWNS[state.browseTownId||state.townId].name,'Nonprofits')">Community organizations in ${t.name} →</button><button onclick="setView('maps')">Explore community data →</button>${weeklyControl(t.id,'Get '+t.name+' decisions every Sunday →')}<a href="https://www.211.org/" target="_blank" rel="noopener">211 · Find local services ↗</a>`
  return `<nav class="editionTabs" aria-label="Town sections">${tabs.map(x=>`<button aria-pressed="${x===key}" onclick="state.edition='${x}';renderAll();document.querySelector('.editionTabs [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'})">${x}</button>`).join('')}</nav>${content?`<section class="edition"><h2>${key} · ${t.name}</h2>${content}</section>`:''}`
 }
 
