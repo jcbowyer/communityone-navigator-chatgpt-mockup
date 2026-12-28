@@ -1181,6 +1181,112 @@
 .askExamples{flex-wrap:wrap;font-size:13px}
 #meetingHelp .askExamples button{padding:0}
 @media(max-width:767px){[aria-label="Search by type"]{flex-wrap:nowrap!important;overflow-x:auto}}
+.quickActions,.editionTabs{display:flex;align-items:center;gap:6px;overflow:auto;scrollbar-width:none}
+.quickActions button,.editionTabs button,.edition button,.edition a{font-size:14px;line-height:1.2;font-weight:700;min-height:42px;color:#115e59;cursor:pointer;padding:8px 10px;border-radius:24px;white-space:nowrap}
+.quickActions button{background:#f0fdfa;border:1px solid #99f6e4;flex-shrink:0}
+.quickActions button:first-child,.editionTabs button[aria-pressed=true]{background:#0f766e;color:white;border-color:#0f766e}
+.quickActions button:hover,.editionTabs button:hover{background:#115e59;color:white}
+.editionTabs{margin:12px auto;justify-content:safe center}
+.edition{border-radius:15px;padding:18px;background:white;border:1px solid #e7e5e4;margin-top:12px}
+.edition h2{font:700 23px 'Playfair Display',serif;margin-bottom:10px}
+.edition button,.edition a{display:block;width:100%;border-radius:0;border-top:1px solid #e7e5e4;text-align:left;white-space:normal;margin-top:6px;padding:12px 0}
+.other-edition{display:none!important}
+.compact{display:block;border-radius:12px;background-size:cover;background-position:center;text-align:left;padding:22px;color:white;width:100%;height:148px;font-weight:bold}
+.compact small{display:block;margin-top:8px}
+.story-stage-compact{height:155px!important;aspect-ratio:auto!important;min-height:0!important}
+.hero h1{font-size:25px;line-height:1.16;text-wrap:balance}
+.hero [aria-label="Home filter"]>button:last-child{display:none}
+#reel-shell .hud-top{flex-wrap:wrap;justify-content:space-around}
+#reel-shell .hud-top>div{order:5;flex-basis:100%;max-width:100%}
+#reel-active-card>.top-16{top:98px}
+.reels-companion{overflow-y:auto}
+.reels-companion>div:last-child{min-height:110px}
+#reel-shell .hud-top>button{min-height:34px;min-width:82px;justify-content:center}
+#reel-shell .hud-top>div button{min-height:28px}
+#reel-active-card .bottom-44{bottom:36%}
+#reel-play-surface{padding:0 72px 75px 18px}
+#reel-shell .sourceBtn,#reel-shell .realMap{min-height:26px}
+.reels-layout{min-width:0}
+#mobile-search-chips button{min-height:38px}
+#preview-dock{z-index:42}
+body.phone-preview .hero h1{font-size:19px}
+#reel-shell [aria-label="Clip playback and navigation"] button{min-height:40px;white-space:nowrap;padding-inline:5px}
+.is-reel .reels-stage-wrap{min-height:calc(100dvh - 65px)}
+.is-reel.phone-preview #app-header{display:none}
+body.phone-preview.is-reel #view-root{padding:0!important}
+body:has(#reel-map-overlay) #preview-dock{display:none}
+#reel-map-overlay{z-index:49!important}
+#reel-shell #reel-active-card>.bottom-0 .pr-14{padding-right:42px}
+#reel-shell #reel-active-card>.bottom-0 h2,#reel-shell #reel-active-card>.bottom-0 .pr-14>p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#reel-shell #reel-active-card>.bottom-0 .pr-14>button:first-child{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;width:100%;text-align:left}
+@media(min-width:768px){
+body.is-reel:not(.phone-preview) .reels-layout{padding-bottom:0}
+body.is-reel:not(.phone-preview) #reel-shell,body.is-reel:not(.phone-preview) .reels-companion{height:min(720px,calc(100dvh - 160px))!important;min-height:530px}
+body.is-reel:not(.phone-preview) .reels-stage-wrap{padding-top:12px}
+}
+@media(max-height:820px){
+.reels-companion{padding:12px}
+.reels-companion>div+div{margin-top:8px}
+.reels-companion .max-h-32{max-height:82px}
+#reel-active-card .bottom-44{bottom:35%;gap:4px}
+#reel-active-card .bottom-44 button>span:first-child{width:30px;height:30px}
+#reel-active-card h2{font-size:17px}
+#reel-active-card .bottom-0>.mt-2{margin-top:3px}
+#reel-active-card>.bottom-0{padding-bottom:8px}
+#reel-play-surface{padding-bottom:48px;gap:4px}
+#reel-play-surface>div:first-child{width:40px;height:40px}
+}
+@media(max-height:750px){
+#reel-active-card>.bottom-0 .pr-14>p{display:none!important}
+#reel-shell .hud-top>div button{min-height:22px}
+#reel-live-caption{max-height:60px;overflow:auto}
+}
+@media(max-width:767px){
+ #app-header{position:relative!important;top:auto!important}
+ .is-reel #app-header{display:none}
+ .is-reel .reels-stage-wrap,.is-reel .reels-layout,.is-reel #reel-shell{padding:0!important;margin:0!important;min-height:0!important;height:calc(100dvh - 56px - env(safe-area-inset-bottom))!important;max-height:none!important;border:none!important;border-radius:0!important}
+ .is-reel #view-root{padding:0!important}
+ .hero{padding:10px!important}
+ .hero h1{font-size:19px;line-height:1.12}
+ .hero>div+div{margin-top:8px!important}
+ .quickActions button{font-size:12px;padding-inline:8px;min-height:40px}
+ .quickActions{gap:4px}
+ .quickActions button:first-child{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis}
+ .story-stage-compact{height:138px!important}
+ .town-grid{margin-top:12px!important}
+ header h1.font-editorial{font-size:29px;margin-block:4px}
+ header:has(h1.font-editorial){padding-bottom:8px}
+ .town-grid h2{font-size:24px}
+ .editionTabs{flex-wrap:wrap;gap:2px}
+ .editionTabs button{width:32%;padding-inline:4px}
+ .reels-snap-card{width:132px;height:180px;flex-shrink:0}
+ article .grid-cols-3:has([aria-label="Share decision"]){grid-template-columns:1fr 1.1fr .6fr;padding-inline:6px;gap:4px}
+ article [aria-label="Share decision"],article button[aria-pressed]{padding-inline:4px}
+ .feed-swipe-card>.previewLabel{font-size:11px;padding-block:3px}
+ .feed-swipe-card .story-card__tag--meeting{display:none!important}
+ .feed-swipe-card>div:has(+.previewLabel){display:none}
+ #mobile-search{font-size:14px}
+ #mobile-search-type{max-width:112px}
+ #reel-map-overlay{bottom:56px;padding-bottom:8px!important}
+}
+
+ .sampleTown{color:#57534e;font-size:13px;margin:6px 0 0}
+ .evidence{font-weight:700;color:#115e59;display:inline-flex;align-items:center}
+ .feed-swipe-card .previewLabel{padding:0 12px;line-height:1.35}
+ .feed-swipe-card .previewLabel .evidence{min-height:34px}
+ .hero button,.editionTabs button,.edition button,.quickActions button,.feed-swipe-card button{min-height:44px}
+ .feed-swipe-card .sourceBtn{font-size:13px}
+ .feed-swipe-card .grid-cols-3 button{font-size:13px}
+ @media(max-width:767px){
+ #app-header button,#app-header select,#mobile-search,.inline-mobile-modules button,#view-root button:not(#reel-shell *):not(#reel-map-overlay *),#record-modal button,#auth-modal button,#town-modal button,#alerts-modal button{min-height:44px!important}
+ #view-root .feed-swipe-card .previewLabel .evidence{min-height:44px}
+ #view-root .feed-swipe-card .text-xs{font-size:13px}
+ .feed-swipe-card .grid-cols-3 button{line-height:1.16}
+ #reel-shell [aria-label="Clip playback and navigation"] button,#reel-shell .hud-top button,.edition a{min-height:44px}
+ #reel-active-card>.top-16{top:125px}
+ .hero button{font-size:12px}
+ .feed-swipe-card .story-stage button{min-width:44px}
+ }
 </style>
 </head>
 <body>
@@ -1227,7 +1333,7 @@
               <select id="desktop-search-type" onchange="handleSearchScopeChange(this.value)" class="c1-search-select">
                 <option value="All">All</option>
                 <option value="Officials">Officials</option>
-                <option value="Meetings">Meetings</option>
+                <option value="Reels">Reels</option><option value="Meetings">Meetings</option>
                 <option value="Events">Events</option>
                 <option value="Decisions">Decisions</option>
                 <option value="Towns">Towns</option>
@@ -1308,7 +1414,7 @@
               <select id="mobile-search-type" onchange="handleSearchScopeChange(this.value)" class="c1-search-select !text-xs !pl-3 !pr-6">
                 <option value="All">All</option>
                 <option value="Officials">Officials</option>
-                <option value="Meetings">Meetings</option>
+                <option value="Reels">Reels</option><option value="Meetings">Meetings</option>
                 <option value="Events">Events</option>
                 <option value="Decisions">Decisions</option>
                 <option value="Towns">Towns</option>
@@ -1317,7 +1423,7 @@
               </select>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1c1917" stroke-width="2.4" class="pointer-events-none absolute right-1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </div>
-            <input id="mobile-search" type="search" autocomplete="off" oninput="handleSearchInput(this.value)" onfocus="document.getElementById('mobile-search-chips')?.classList.remove('hidden');document.getElementById('search-backdrop')?.classList.remove('hidden')" placeholder="Search meetings, officials…" class="w-full min-w-0 bg-transparent border-0 outline-none text-sm text-[#0f172a] placeholder:text-[#78716c] pl-3 pr-1" />
+            <input id="mobile-search" type="search" autocomplete="off" oninput="handleSearchInput(this.value)" onfocus="document.getElementById('mobile-search-chips')?.classList.remove('hidden');document.getElementById('search-backdrop')?.classList.remove('hidden')" placeholder="Search records…" class="w-full min-w-0 bg-transparent border-0 outline-none text-sm text-[#0f172a] placeholder:text-[#78716c] pl-3 pr-1" />
             <button id="mobile-search-clear" type="button" onclick="clearSearch()" aria-label="Clear search" class="hidden text-xs font-bold text-[#78716c] px-2 min-h-[40px] bg-transparent border-0 cursor-pointer">✕</button>
             <button type="submit" aria-label="Search" class="px-3 min-h-[40px] text-[#44403c] bg-transparent border-0 cursor-pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
           </form>
@@ -1501,7 +1607,7 @@
 
   </div><!-- /#app-viewport -->
 
-<dialog id="meetingHelp" aria-label="Chat and contact"></dialog><dialog id="sourcePlayer"><button onclick="this.closest('dialog').close()">← Close recording</button><iframe title="Original meeting recording" allowfullscreen allow="autoplay; encrypted-media"></iframe></dialog>
+<dialog id="meetingHelp" aria-label="Chat and contact"></dialog><dialog id="sourcePlayer"><button onclick="this.closest('dialog').close()">← Close recording</button><a style="float:right;color:#99f6e4;padding:10px" target="_blank" rel="noopener">Open on YouTube ↗</a><iframe title="Original meeting recording" allowfullscreen allow="autoplay; encrypted-media"></iframe></dialog>
 <script src="./town-directory.js"></script>
 <script>
   /* =========================
@@ -1606,7 +1712,7 @@
       id: 'goochland',
       townId: 'goochland',
       state: 'VA',
-      source: '12 On Your Side & county record',
+      source:'12 On Your Side · News report',
       initials: 'GC',
       body: 'Goochland County Planning Commission',
       place: 'Goochland County, VA',
@@ -1627,11 +1733,11 @@
       reelIndex: 2,
       fiscalNote: 'Could reshape projected commercial tax revenue along the I-64 / Route 288 technology corridor.',
       speakers: [
-        { name: 'Chair T. Rockecharlie', vote: 'Yes', role: 'District 2' },
-        { name: 'Commissioner C. Pituck', vote: 'Yes', role: 'District 4' },
-        { name: 'Commissioner D. Myers', vote: 'Yes', role: 'District 1' },
-        { name: 'Commissioner M. Lassiter', vote: 'No', role: 'District 3' },
-        { name: 'Commissioner J. Carter', vote: 'No', role: 'District 5' }
+        {name:'Guy Kemmerly',role:'Commissioner',vote:'No'}, {name:'Martin Dean',role:'Commissioner',vote:'No'}
+
+
+
+
       ],
       chapters: [
         { label: 'Zoning map review', time: '1:12:05', pct: 0 },
@@ -1639,10 +1745,12 @@
         { label: 'Split vote (3–2)', time: '1:14:20', pct: 88 }
       ],
       transcript: [
-        { t: '1:12:05', speaker: 'Planning Staff', text: 'The revised overlay restricts new hyperscale data centers within 1,000 feet of residential parcels.' },
-        { t: '1:13:18', speaker: 'Commissioner Lassiter', text: 'Keeping by-right allowances in existing M-2 zones still leaves residents without a conditional use hearing.' },
-        { t: '1:13:52', speaker: 'Chair Rockecharlie', text: 'This balances rural buffer protections with predictable rules for the designated technology zone.' },
-        { t: '1:14:20', speaker: 'Clerk', text: 'Vote is three in favor, two opposed. Recommendation advances to the Board of Supervisors.' }
+        {t:'1:12:05',speaker:'News summary',text:'The commission considered limits on data center locations.'},
+        {t:'1:13:18',speaker:'News summary',text:'Some areas would still allow development by right.'},
+        {t:'1:14:20',speaker:'Reported result',text:'The commission recommended the changes by a vote of 3–2.'}
+
+
+
       ]
     },
     {
@@ -2020,9 +2128,9 @@
       title: '3–2 split on data center zoning limits',
       caption: 'Commissioners clash over keeping by-right data center zones near residential neighborhoods before voting 3–2.',
       captions: [
-        '1:13:18 · Lassiter: "By-right M-2 zones still bypass public hearings."',
-        '1:13:52 · Chair: "This adds a 1,000-foot residential buffer."',
-        '1:14:20 · Clerk: "Three in favor, two opposed. Advances to Board."'
+        'News summary · New location restrictions proposed', 'Some areas would still allow development by right.', 'Recommendation advanced 3–2.'
+
+
       ]
     },
     {
@@ -2156,7 +2264,7 @@
   const OFFICIALS = [
     { name: 'Mayor Eddie Lowe', role: 'Mayor', body: 'Phenix City Council', place: 'Phenix City, AL', townId: 'phenix', votes: 'Voted Yes on LED street light agreement (5–0) & US-80 water main easement', topic: 'Street lights', postId: 'phenix' },
     { name: 'Councilmember S. Carter', role: 'District 1', body: 'Phenix City Council', place: 'Phenix City, AL', townId: 'phenix', votes: 'Moved to approve Alabama Power LED resolution (5–0)', topic: 'Street lights', postId: 'phenix' },
-    { name: 'Commissioner M. Lassiter', role: 'District 3', body: 'Goochland Planning Commission', place: 'Goochland County, VA', townId: 'goochland', votes: 'Voted No in 3–2 split on data center by-right zoning', topic: 'Data centers', postId: 'goochland' },
+    { name: 'Commissioner', role: 'District 3', body: 'Goochland Planning Commission', place: 'Goochland County, VA', townId: 'goochland', votes: 'Voted No in 3–2 split on data center by-right zoning', topic: 'Data centers', postId: 'goochland' },
     { name: 'Supervisor K. Peterson', role: 'District 5', body: 'Goochland County Board', place: 'Goochland County, VA', townId: 'goochland', votes: 'Voted to defer Route 288 substation pending noise study (4–1)', topic: 'Data centers', postId: 'goochland-hum' },
     { name: 'Commissioner L. Ortiz', role: 'District 2', body: 'Cochise Planning & Zoning', place: 'Cochise County, AZ', townId: 'cochise', votes: 'Voted No in 7–2 SpaceX Colossus 3 rezoning vote', topic: 'Data centers', postId: 'cochise' },
     { name: 'Supervisor A. English', role: 'District 3', body: 'Cochise County Supervisors', place: 'Cochise County, AZ', townId: 'cochise', votes: 'Sponsored 20-year industrial aquifer disclosure rule (tabled 5–4)', topic: 'Water & Utilities', postId: 'cochise-water' },
@@ -2222,7 +2330,7 @@ email:'Preview only · no email sent',
     Decisions: 'Search decisions',
     Towns: 'Search towns',
     Topics: 'Search topics',
-    Nonprofits: 'Search nonprofits'
+    Reels:'Search meeting moments', Nonprofits: 'Search nonprofits'
   };
 
   const US_GRID = 'AK,0,0 ME,11,0 WI,6,1 VT,10,1 NH,11,1 WA,1,2 ID,2,2 MT,3,2 ND,4,2 MN,5,2 IL,6,2 MI,7,2 NY,9,2 MA,10,2 OR,1,3 NV,2,3 WY,3,3 SD,4,3 IA,5,3 IN,6,3 OH,7,3 PA,8,3 NJ,9,3 CT,10,3 RI,11,3 CA,1,4 UT,2,4 CO,3,4 NE,4,4 MO,5,4 KY,6,4 WV,7,4 VA,8,4 MD,9,4 DE,10,4 AZ,2,5 NM,3,5 KS,4,5 AR,5,5 TN,6,5 NC,7,5 SC,8,5 DC,9,5 OK,4,6 LA,5,6 MS,6,6 AL,7,6 GA,8,6 HI,0,7 TX,4,7 FL,9,7';
@@ -2539,13 +2647,17 @@ reminders:{},
   }
 
   function setView(v, opts = {}) {
-dismissSetupAndSubscribePrompts();
+    const resumeHome=v==='feed'&&state.view!=='feed'&&!state.searchQuery&&state.searchScope==='All'
+    if(state.view==='feed'&&v!=='feed')rememberHome()
+    dismissSetupAndSubscribePrompts();
     state.view = v;
-    if (v !== 'mission' && v !== 'meeting' && window.location.hash) {
-      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
-    }
+    if(v==='feed' && opts.searchQuery===undefined){state.searchQuery='';state.searchScope='All'}if(v==='town')state.edition='News';syncSearchInputs()
+    if(v!=='meeting'&&v!=='mission') history.replaceState(null,'',location.pathname+location.search+(v==='feed'?'':'#'+v));
+
+
     if (v === 'reels') {
       state.reelViewMode = 'player';
+      if(opts.reelIndex===undefined && !state.reelQueueOverride)state.reelTab='for_you';if(state.reelIndex>=getActiveReelsList().length)state.reelIndex=0;
       state.reelMapOverlayOpen = Boolean(opts.openMap);
       if (opts.reelIndex !== undefined) {
         state.reelQueueOverride = null;
@@ -2556,7 +2668,7 @@ dismissSetupAndSubscribePrompts();
     } else {
       state.reelMapOverlayOpen = false;
     }
-    if (opts.townId && TOWNS[opts.townId]) {
+    if (opts.townId && TOWNS[opts.townId]) {state.reelQueueOverride=null;state.reelIndex=0;state.chosenTown=true;
       state.townId = opts.townId;
     }
     if (opts.searchQuery !== undefined) {
@@ -2568,11 +2680,11 @@ dismissSetupAndSubscribePrompts();
     const vr = document.getElementById('view-root');
     if (vr) vr.scrollTop = 0;
     document.getElementById('app-viewport')?.scrollTo({ top: 0, behavior: 'smooth' });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    renderAll();
+    window.scrollTo({top:0,behavior:'instant'});
+    renderAll();if(resumeHome)restoreHome();
   }
 
-  const SEARCH_TYPE_OPTIONS = ['Officials', 'Meetings', 'Events', 'Decisions', 'Towns', 'Topics', 'Nonprofits'];
+  const SEARCH_TYPE_OPTIONS = ['Officials', 'Reels', 'Meetings', 'Events', 'Decisions', 'Towns', 'Topics', 'Nonprofits'];
 
   function renderSearchTypeChips() {
     const popTypes = document.getElementById('search-popover-types');
@@ -2581,6 +2693,12 @@ dismissSetupAndSubscribePrompts();
         const active = state.searchScope === tp;
         return `<button type="button" onclick="handleSearchScopeChange('${tp}')" class="text-[13px] font-bold px-3.5 py-1.5 rounded-full border transition cursor-pointer ${active ? 'bg-[#0f766e] text-white border-[#0f766e]' : 'bg-[#f0fdfa] hover:bg-[#ccfbf1] text-[#0f766e] border-[#99f6e4]'}">${tp}</button>`;
       }).join('');
+      for(const [group,names] of [['Public records',['Meetings','Decisions','Reels']],['Community',['Towns','Officials','Events','Topics','Nonprofits']]]){
+       const row=document.createElement('div');row.className='flex flex-wrap gap-2 w-full'
+       row.innerHTML='<strong class="w-full text-xs text-stone-600">'+group+'</strong>'
+       for(const name of names)row.append([...popTypes.children].find(b=>b.textContent===name))
+       popTypes.append(row)
+      }
     }
     const mobChips = document.getElementById('mobile-search-chips');
     if (mobChips) {
@@ -2597,7 +2715,7 @@ dismissSetupAndSubscribePrompts();
     const dt = document.getElementById('desktop-search-type');
     const mt = document.getElementById('mobile-search-type');
     const ph = SEARCH_PLACEHOLDERS[state.searchScope] || SEARCH_PLACEHOLDERS.All;
-    const mobilePh = state.searchScope === 'All' ? 'Search meetings, officials…' : ph;
+    const mobilePh = state.searchScope === 'All' ? 'Search records…' : ph;
     if (d) {
       if (d.value !== state.searchQuery) d.value = state.searchQuery;
       d.placeholder = ph;
@@ -2613,7 +2731,7 @@ dismissSetupAndSubscribePrompts();
     const mc = document.getElementById('mobile-search-clear');
     if (dc) dc.classList.toggle('hidden', !activeSearch);
     if (mc) mc.classList.toggle('hidden', !activeSearch);
-    renderSearchTypeChips();
+    renderSearchTypeChips();updateCounts();
   }
 
   function showSearchHints(show) {
@@ -2626,7 +2744,7 @@ dismissSetupAndSubscribePrompts();
         dismissSetupAndSubscribePrompts();
         renderAll();
       }
-      renderSearchTypeChips();
+      renderSearchTypeChips();updateCounts();
       if (pop) pop.classList.remove('hidden');
       if (form) form.classList.add('is-focused');
       if (scrim) scrim.classList.remove('hidden');
@@ -2659,7 +2777,7 @@ dismissSetupAndSubscribePrompts();
   function handleSearchScopeChange(scope) {
     state.searchScope = scope || 'All';
 dismissSetupAndSubscribePrompts();
-    state.view = 'feed';
+    state.view = 'feed';history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);
     showSearchHints(false);
     syncSearchInputs();
     renderAll();
@@ -2669,7 +2787,7 @@ dismissSetupAndSubscribePrompts();
     dismissSetupAndSubscribePrompts();
     state.searchQuery = q;
     state.searchScope = scope || 'All';
-    state.view = 'feed';
+    state.view = 'feed';history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);
     showSearchHints(false);
     syncSearchInputs();
     renderAll();
@@ -2679,7 +2797,7 @@ dismissSetupAndSubscribePrompts();
 state.searchQuery=val.replace(/[<>"&]/g,'');
     if (val.trim()) dismissSetupAndSubscribePrompts();
     showSearchHints(!val);
-    if (val.trim() && state.view !== 'feed') {
+    if (val.trim() && state.view !== 'feed') {history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);
       state.view = 'feed';
     }
     syncSearchInputs();
@@ -2757,7 +2875,7 @@ state.searchQuery=val.replace(/[<>"&]/g,'');
   function savePersistedPrefs() {
     try {
       localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({
-        townId: state.townId,
+        townId: state.townId,chosenTown:!!state.chosenTown,
         followedTowns: state.followedTowns,
         followedTopics: state.followedTopics,
         savedPosts: state.savedPosts,
@@ -2934,13 +3052,13 @@ state.searchQuery=val.replace(/[<>"&]/g,'');
   function quickFollowTownAndTopic(townId, topic) {
     const id = townId || state.townId;
     const t = TOWNS[id] || TOWNS[state.townId];
-    const pickedTopic = topic || getSuggestedTopicForTown(id);
+
     state.followedTowns[id] = true;
-    state.followedTopics[pickedTopic] = true;
+
     state.onboardStep = 2;
     triggerPop(`follow-${id}`);
     savePersistedPrefs();
-    showToast(`✓ Following ${t.name} + ${pickedTopic} — feed updated & saved`);
+    showToast('Following '+t.name);
     renderAll();
   }
 
@@ -2956,6 +3074,7 @@ state.searchQuery=val.replace(/[<>"&]/g,'');
   function requestWeeklySubscription(townId) {
     const id = townId || state.townId;
     const town = TOWNS[id] || TOWNS[state.townId];
+    if(state.user && state.weeklySubscribedTowns[id]){openAlertsModal('alerts');return}
     if (state.user) {
       subscribeWeeklyTown(null, id);
       return;
@@ -3126,7 +3245,7 @@ showToast(`✓ ${town.name} Weekly enabled in this preview. No email sent.`);
         <div class="space-y-2">
           <button type="button" onclick="requestWeeklySubscription('${town.id}')" style="min-height:44px"
             class="c1-btn-primary w-full !min-h-[44px] !px-4 !text-sm whitespace-nowrap">
-            Sign in / Sign in for Weekly
+Get Weekly for free
           </button>
           <div id="weekly-expand-${variant}" class="${isExpanded ? '' : 'hidden'} c1-expand-in pt-1.5 border-t border-[#99f6e4]/70 space-y-2">
             <div class="text-[11px] font-semibold text-[#0f766e]">
@@ -3688,6 +3807,14 @@ renderSearchTypeChips();updateCounts();
       </div>`;
   }
 
+function rememberHome(){state.homeTop=window.scrollY;state.homeInner=document.getElementById('view-root').scrollTop}
+function restoreHome(){requestAnimationFrame(()=>{window.scrollTo({top:state.homeTop||0,behavior:'instant'});document.getElementById('view-root').scrollTop=state.homeInner||0})}
+function voteNote(p){return p.id==='goochland'?'Reported 3–2 · Only the two dissenters were verified':p.id==='greer'?'Recorded votes on the proposed ban':p.id==='tuscaloosa'?'7–0 reported · Individual votes unverified':'Example result · No verified roll call'}
+function evidence(p){
+ const news='https://www.12onyourside.com/2026/12/18/goochland-planning-commission-advances-data-center-restrictions-keeps-by-right-development-some-areas/'
+ const source={goochland:[news,'News · 12 On Your Side'],greer:[greerSource,'City recap · Greer'],tuscaloosa:[citySource,'AI transcript · Alabama Record']}[p.id]
+ return source?`<a class="evidence" href="${source[0]}" target="_blank" rel="noopener">${source[1]} ↗</a>`:'Illustrative example · Unverified captions and votes'
+}
   function renderPostCard(p) {
     const isPlaying = state.playingPostId === p.id;
     const isSaved = Boolean(state.savedPosts[p.id]);
@@ -3698,7 +3825,7 @@ renderSearchTypeChips();updateCounts();
     const postTownName = postTown ? postTown.name : p.place.split(',')[0];
     const isMyTown = p.townId === state.townId;
     const reasonText = !state.searchQuery && state.feedFilter === 'For you'
-      ? (isMyTown ? `In your town · <strong>${p.place}</strong>` : isTopicFollowed ? `Because you follow <strong>${p.topic}</strong>` : '')
+      ? (isMyTown ? `Local decision · <strong>${p.place}</strong>` : isTopicFollowed ? `Because you follow <strong>${p.topic}</strong>` : '')
       : '';
     const pct = getPostPct(p.id);
     const activeCaption = getCaptionForProgress(p.transcript, pct);
@@ -3717,7 +3844,7 @@ renderSearchTypeChips();updateCounts();
       <article class="feed-swipe-card bg-white border border-[#e7e5e4] rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(28,25,23,0.04)] hover:border-[#d6d3d1] transition"
         onpointerdown="feedCardPointerDown(event,'${p.id}')" onpointermove="feedCardPointerMove(event)" onpointerup="feedCardPointerUp(event)" onpointercancel="feedCardPointerCancel(event)">
         ${reasonText ? `<div class="px-3.5 sm:px-5 pt-2 pb-0 text-[11px] text-[#57534e] flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#0d9488]"></span><span>${reasonText}</span></div>` : ''}
-<div class="previewLabel">${p.id==="tuscaloosa"?"Council record · Dec 15, 2026":p.id==="greer"?"City recap · Example captions":"Prototype · Illustrative captions and votes"}</div>
+<div class="previewLabel">${evidence(p)}</div>
 
         <!-- Tight Brand Kit Kicker Row & Header -->
         <div class="px-3.5 sm:px-5 pt-2.5 pb-1.5 flex items-start justify-between gap-2.5">
@@ -3744,13 +3871,24 @@ renderSearchTypeChips();updateCounts();
         <!-- Headline, Human Speaker Quote Module & Collapsible Summary -->
         <div class="px-3.5 sm:px-5 pb-2.5 space-y-2">
           <h2 class="font-card-title text-[17px] sm:text-[18.5px] leading-snug text-[#1c1917]">${p.headline}</h2>
-
+        <!-- Card Action Bar (3 Spacious 44px Tap Targets) -->
+        <div class="px-2.5 py-1.5 border-t border-[#e7e5e4] grid grid-cols-3 gap-1.5">
+          <button type="button" onclick="openRecordModal('${p.id}','overview')" class="min-h-[42px] px-2 rounded-[10px] text-[12.5px] font-bold text-[#1c1917] bg-[#fafaf9] hover:bg-[#f0fdfa] hover:text-[#0f766e] border border-[#e7e5e4] transition flex items-center justify-center cursor-pointer">
+            Decision record
+          </button>
+          <button type="button" onclick="toggleSavePost('${p.id}')" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Remove saved decision' : 'Save decision'}" class="${popSave} min-h-[42px] px-2 rounded-[10px] text-[12.5px] font-bold border transition flex items-center justify-center cursor-pointer ${isSaved ? 'text-[#0f766e] bg-[#f0fdfa] border-[#0f766e]' : 'text-[#44403c] bg-transparent border-transparent hover:bg-[#f5f5f4]'}">
+            ${isSaved ? 'Saved ★' : '☆ Save decision'}
+          </button>
+          <button type="button" onclick="shareRecord('${p.id}')" aria-label="Share decision" class="min-h-[42px] px-2 rounded-[10px] text-[12.5px] font-bold text-[#44403c] bg-transparent border-0 hover:bg-[#f5f5f4] transition flex items-center justify-center cursor-pointer">
+            Share
+          </button>
+        </div>
           ${leadQuote ? `
             <!-- Human Context: Direct Speaker Quote from Meeting Transcript -->
             <div class="px-3 py-2 rounded-xl bg-[#fafaf9] border-l-[3px] border-l-[#0d9488] border border-[#e7e5e4] text-xs text-[#292524] leading-snug">
-              <p class="line-clamp-2 italic">“${leadQuote.text}”</p>
+              <p class="line-clamp-2 italic">${p.id==='tuscaloosa'?'“'+leadQuote.text+'”':p.summary}</p>
               <div class="mt-1 flex items-center justify-between gap-2 text-[11px] text-[#57534e]">
-                <span class="font-semibold text-[#1c1917] truncate">— ${leadQuote.speaker}</span>
+                <span class="font-semibold text-[#1c1917] truncate">— ${p.id==='tuscaloosa'?leadQuote.speaker:'Summary'}</span>
                 <button type="button" onclick="openMeetingDetail('${p.id}','timeline')" class="font-mono-civic font-bold text-[#0f766e] hover:underline bg-transparent border-0 p-0 cursor-pointer shrink-0">${leadQuote.t} · Source →</button>
               </div>
             </div>` : ''}
@@ -3775,7 +3913,7 @@ renderSearchTypeChips();updateCounts();
 
             ${isSummaryOpen ? `
               <div class="c1-expand-in mt-2 p-3 rounded-xl bg-[#fafaf9] border border-[#e7e5e4] space-y-2">
-                <p class="text-[13.5px] leading-relaxed text-[#292524]">${p.summary}</p>
+                <p class="text-xs text-teal-800 font-bold">AI summary · Check against the record</p><p class="text-[13.5px] leading-relaxed text-[#292524]">${p.summary}</p>
                 ${p.fiscalNote ? `<div class="text-xs text-[#57534e]"><strong class="text-[#1c1917]">Impact note:</strong> ${p.fiscalNote}</div>` : ''}
                 ${p.eyebrow ? `<div class="text-xs text-[#44403c]"><strong class="text-[#1c1917]">Meeting record note:</strong> ${p.eyebrow}</div>` : ''}
                 <button type="button" onclick="openMeetingDetail('${p.id}','timeline')" class="w-full min-h-[38px] text-left px-3 py-1.5 rounded-lg bg-white hover:bg-[#f0fdfa] border border-[#e7e5e4] hover:border-[#99f6e4] flex items-center justify-between gap-2 text-xs transition cursor-pointer">
@@ -3788,7 +3926,7 @@ renderSearchTypeChips();updateCounts();
 
         <!-- Official Municipal Archive Meeting Clip Stage (Compact on mobile for higher feed density) -->
         <div class="story-stage story-stage-compact relative aspect-video civic-video-bg overflow-hidden select-none border-y border-[#1f2937]/20">
-          <!-- Subtle Archival Broadcast Watermark & Chamber Seal -->
+<img alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" src="${getTopicPhoto(p.topic)}">
           <div class="absolute inset-0 pointer-events-none opacity-[0.07] flex items-center justify-center" aria-hidden="true">
             <svg width="190" height="190" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="0.9"><path d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18"/></svg>
           </div>
@@ -3805,7 +3943,7 @@ renderSearchTypeChips();updateCounts();
                 <button type="button" onclick="event.stopPropagation();cyclePlaybackSpeed()" aria-label="Playback speed ${state.playbackSpeed}x" class="min-h-[32px] px-2 rounded-lg bg-black/75 hover:bg-black/90 border border-white/20 text-xs font-mono-civic font-bold text-[#5eead4] transition cursor-pointer">${state.playbackSpeed}×</button>
                 <button type="button" onclick="event.stopPropagation();toggleGlobalMute()" aria-label="${state.muted ? 'Unmute' : 'Mute'}" class="min-h-[32px] px-2 rounded-lg bg-black/75 hover:bg-black/90 border border-white/20 text-xs font-bold text-white transition cursor-pointer">${state.muted ? '🔇' : '🔊'}</button>
               </div>` : `
-              <span class="text-[10px] font-mono-civic uppercase tracking-wider text-white/80 bg-black/50 px-2 py-0.5 rounded border border-white/10 pointer-events-none">Official archive</span>`}
+              <span class="text-[10px] font-mono-civic uppercase tracking-wider text-white/80 bg-black/50 px-2 py-0.5 rounded border border-white/10 pointer-events-none">Illustrative photo</span>`}
           </div>
 
           <!-- Center Play / Pause Stage -->
@@ -3817,7 +3955,7 @@ renderSearchTypeChips();updateCounts();
                 : '<svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>'}
             </span>
             <span class="text-[11.5px] font-semibold text-white bg-black/65 px-2.5 py-0.5 rounded-full border border-white/15">
-              ${isPlaying ? `Playing ${state.playbackSpeed}× · ${activeCaption.speaker}` : `Play clip (${p.watchTime})`}
+              ${isPlaying ? `Playing ${state.playbackSpeed}× · ${activeCaption.speaker}` : `${isRecording(p)?"Play official clip":"Play preview"} (${p.watchTime})`}
             </span>
           </button>
 
@@ -3838,19 +3976,19 @@ renderSearchTypeChips();updateCounts();
               </div>` : ''}
           </div>
         </div>
-<div class="px-3 flex flex-wrap items-center justify-between text-sm"><button class="sourceBtn" onclick="openRecordModal('${p.id}','overview')">${p.yesVotes} yes · ${p.noVotes} no · Roll call →</button>${p.id==="tuscaloosa"?`<a class="sourceBtn" target="_blank" rel="noopener" href="${citySource}">Meeting source ↗</a>`:p.id==="greer"?`<a class="sourceBtn" target="_blank" rel="noopener" href="${greerSource}">City record ↗</a>`:""}</div>
-        <!-- Card Action Bar (3 Spacious 44px Tap Targets) -->
-        <div class="px-2.5 py-1.5 border-t border-[#e7e5e4] grid grid-cols-3 gap-1.5">
-          <button type="button" onclick="openRecordModal('${p.id}','overview')" class="min-h-[42px] px-2 rounded-[10px] text-[12.5px] font-bold text-[#1c1917] bg-[#fafaf9] hover:bg-[#f0fdfa] hover:text-[#0f766e] border border-[#e7e5e4] transition flex items-center justify-center cursor-pointer">
-            Decision record
-          </button>
-          <button type="button" onclick="toggleSavePost('${p.id}')" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Remove saved decision' : 'Save decision'}" class="${popSave} min-h-[42px] px-2 rounded-[10px] text-[12.5px] font-bold border transition flex items-center justify-center cursor-pointer ${isSaved ? 'text-[#0f766e] bg-[#f0fdfa] border-[#0f766e]' : 'text-[#44403c] bg-transparent border-transparent hover:bg-[#f5f5f4]'}">
-            ${isSaved ? 'Saved ★' : 'Save'}
-          </button>
-          <button type="button" onclick="showToast('Shareable decision link copied')" aria-label="Share decision" class="min-h-[42px] px-2 rounded-[10px] text-[12.5px] font-bold text-[#44403c] bg-transparent border-0 hover:bg-[#f5f5f4] transition flex items-center justify-center cursor-pointer">
-            Share
-          </button>
-        </div>
+<div class="px-3 flex flex-wrap items-center justify-between text-sm"><button class="sourceBtn" onclick="openRecordModal('${p.id}','overview')">${p.yesVotes} yes · ${p.noVotes} no · Vote result →</button>${p.id==="tuscaloosa"?`<a class="sourceBtn" target="_blank" rel="noopener" href="${citySource}">Transcript ↗</a>`:p.id==="greer"?`<a class="sourceBtn" target="_blank" rel="noopener" href="${greerSource}">City record ↗</a>`:""}</div>
+
+
+
+
+
+
+
+
+
+
+
+
       </article>
       </div>`;
   }
@@ -3994,7 +4132,9 @@ const towns=hasQ?lookupPlaces(rawQ):Object.values(TOWNS);
 
     return {
       officials, events, meetings, decisions, towns, topics, nonprofits,
+      moments:getPrioritizedReels().filter(r=>matches([r.title,r.place,r.caption,r.body,r.topic].join(' '))),
       counts: {
+        Reels:getPrioritizedReels().filter(r=>matches([r.title,r.place,r.caption,r.body,r.topic].join(' '))).length,
         All: officials.length + events.length + decisions.length + meetings.length + towns.length + topics.length + nonprofits.length,
         Officials: officials.length,
         Meetings: meetings.length,
@@ -4033,7 +4173,8 @@ const towns=hasQ?lookupPlaces(rawQ):Object.values(TOWNS);
 
   function renderTypedSearchSections(res) {
     const sc = state.searchScope;
-    let html = '';
+    let html = ''; 
+    if((sc==='Reels'||sc==='All')&&res.moments.length)html+='<section class="edition"><h2>Meeting moments</h2>'+res.moments.slice(0,sc==='All'?3:undefined).map(r=>`<button onclick="setView('reels',{reelIndex:${getPrioritizedReels().indexOf(r)}})">▶ ${r.title} · ${r.place} · ${r.clip}</button>`).join('')+'</section>'
 
     // 1. OFFICIALS
     if ((sc === 'All' || sc === 'Officials') && res.officials.length) {
@@ -4244,13 +4385,13 @@ const towns=hasQ?lookupPlaces(rawQ):Object.values(TOWNS);
     const showSubscribePromo = !isSearchMode && !state.hideWeeklyPromo;
     const searchRes = isSearchMode ? computeSearchMatches(q) : null;
     const posts = isSearchMode
-      ? (state.searchScope === 'Decisions' ? searchRes.decisions : searchRes.meetings)
+      ? (['Decisions','All'].includes(state.searchScope) ? searchRes.decisions : searchRes.meetings)
       : getFilteredFeed();
     const prioritizedReels = getPrioritizedReels();
     const visiblePosts = isSearchMode ? posts : posts.slice(0, state.feedLimit);
     const remainingCount = Math.max(0, posts.length - visiblePosts.length);
 
-    const scopes = ['All', 'Officials', 'Meetings', 'Events', 'Decisions', 'Towns', 'Topics', 'Nonprofits'];
+    const scopes = ['All', 'Officials', 'Reels', 'Meetings', 'Events', 'Decisions', 'Towns', 'Topics', 'Nonprofits'];
     const filterTabs = [
       { id: 'For you', count: POSTS.length },
       { id: "What's New", count: POSTS.length },
@@ -4263,28 +4404,29 @@ const towns=hasQ?lookupPlaces(rawQ):Object.values(TOWNS);
 
     let feedCardsHtml = '';
     if (isSearchMode) {
-if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><h2 class="font-bold">Name matching</h2><p>${figureWarning(q)}</p></section>`;else{      feedCardsHtml += renderTypedSearchSections(searchRes);
+if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><h2 class="font-bold">Name matching</h2><p>${figureWarning(q)}</p></section>`;else{      
       if (state.searchScope === 'Meetings') {
         feedCardsHtml += renderMeetingsDirectoryHtml(posts, { context: 'search' });
       } else if (state.searchScope === 'All' || state.searchScope === 'Decisions') {
         if (posts.length) {
           feedCardsHtml += `
             <div class="flex items-center justify-between px-1 pt-1">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-[#57534e]">${state.searchScope === 'Decisions' ? 'Official Decisions' : 'Recorded Meetings & Votes'} (${posts.length})</h3>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#57534e]">${state.searchScope === 'Decisions' ? 'Decisions' : 'Decisions'} (${posts.length})</h3>
               <span class="text-[11px] text-[#78716c]">Playable clips &amp; roll-call records</span>
             </div>`;
           posts.forEach(p => { feedCardsHtml += renderPostCard(p); });
         }
-      }}
+      } feedCardsHtml+=renderTypedSearchSections(searchRes);}
     } else {
+      if(state.feedFilter==='For you'&&!POSTS.some(p=>p.townId===town.id))feedCardsHtml+=`<div class="edition"><h2>${town.name}, ${town.state}</h2><p>No local meetings are included yet. The decisions and Reels below are from other towns.</p><button onclick="openTownPicker()">Change town →</button></div>`
       visiblePosts.forEach((p, idx) => {
         feedCardsHtml += renderPostCard(p);
         // Surface Our Town Weekly + Reels high on mobile right after Decision #1 (hide subscribe card once user searches/explores)
         if (idx === 0) {
-          if (showSubscribePromo || isWeeklySub) {
+          feedCardsHtml += renderInlineMobileReelsShelf(0,5,'Meeting moments','Watch Reels');if (showSubscribePromo || isWeeklySub) {
             feedCardsHtml += `<div class="inline-mobile-modules hidden">${renderWeeklySignupCard(town, 'inline')}</div>`;
           }
-          feedCardsHtml += renderInlineMobileReelsShelf(0, 5, `Reels · ${town.name} & top votes`, 'Watch short meeting clips');
+          feedCardsHtml += followStrip(town,true)
         }
         if (idx === 1) {
           feedCardsHtml += renderFeedbackRatingWidget('feed');
@@ -4457,11 +4599,11 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
             ${renderContextPromptBanner()}
 
             <!-- Compact 5-Second Value Header + Single Clear Primary Follow CTA (Zero competing Follow prompts) -->
-            <section class="bg-white border border-[#e7e5e4] rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+            <section class="hero bg-white border border-[#e7e5e4] rounded-2xl p-3.5 sm:p-4 space-y-2.5">
               <div class="flex items-start justify-between gap-2.5">
                 <div class="min-w-0 flex-1">
                   <h1 class="font-extrabold tracking-tight text-[20px] sm:text-[26px] leading-tight text-[#0f172a]">
-                    ${isSearchMode ? (q ? `Search: “${q}”` : `Browse ${state.searchScope}`) : `What your local government is deciding`}
+                    ${isSearchMode ? (q ? `Search: “${q}”` : `Browse ${state.searchScope}`) : `What is your local government deciding?`}
                   </h1>
                   <p class="text-xs sm:text-[13px] text-[#57534e] mt-1 leading-snug">
                     ${isSearchMode
@@ -4469,11 +4611,11 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
                       : `Short clips, speaker quotes &amp; roll-call votes — free, no account needed.`}
                   </p>
                 </div>
-                ${isSearchMode
-                  ? `<button type="button" onclick="clearSearch()" class="min-h-[40px] text-xs font-bold text-[#0f766e] hover:underline shrink-0 bg-transparent border-0 cursor-pointer self-start sm:self-center">Back to Home</button>`
-                  : `<button type="button" onclick="${isWeeklySub ? "openAlertsModal('alerts')" : isTownFollowed ? 'focusWeeklySignup()' : `quickFollowTownAndTopic('${town.id}','${suggestedTopic}')`}" class="${state.recentPopKey === `follow-${town.id}` ? 'c1-pop' : ''} shrink-0 inline-flex items-center justify-center gap-1 whitespace-nowrap ${isTownFollowed ? 'px-3 sm:px-4 min-h-[40px] sm:min-h-[44px] rounded-[10px] bg-[#f0fdfa] border border-[#0f766e] text-[#0f766e] text-xs sm:text-sm font-bold cursor-pointer' : 'c1-btn-primary !min-h-[40px] sm:!min-h-[44px] !px-3 sm:!px-4 !text-xs sm:!text-sm'}">
-                      ${isWeeklySub ? `✓ Weekly on` : isTownFollowed ? `✓ Following` : `+ Follow ${town.name}`}
-                    </button>`}
+                ${isSearchMode?`<button class="text-teal-700 font-bold" onclick="clearSearch()">Clear</button>`:""}
+
+
+
+
               </div>
 
               ${isSearchMode ? `
@@ -4516,7 +4658,7 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
                   <div id="feed-town-dropdown" class="hidden absolute left-0 right-0 top-[44px] bg-white border border-[#d6d3d1] rounded-xl shadow-[0_14px_34px_rgba(15,23,42,0.14)] p-2 z-30 max-h-72 overflow-y-auto space-y-1"></div>
                 </div>
 
-                ${followingBarHtml}
+${followStrip(town)}
 
                 <!-- Single Horizontally Scrollable Pill Rail with Subtle Right-Edge Fade Cue -->
                 <div class="scroll-fade-wrap pt-1 border-t border-[#efedea]">
@@ -4529,7 +4671,7 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
                           <span>${tab.id}</span>
                           <span class="text-[10px] font-mono-civic px-1.5 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-[#f5f5f4] text-[#57534e]'}">${tab.count}</span>
                         </button>`;
-                    }).join('')}
+                    }).join('')}<button class="shrink-0 font-bold text-xs px-3 min-h-[40px] text-teal-800" onclick="handleSearchScopeChange('Meetings')">All meetings →</button>
                     <button type="button" onclick="state.tuneOpen=!state.tuneOpen;renderAll()" aria-expanded="${state.tuneOpen}"
                       class="shrink-0 inline-flex items-center gap-1 min-h-[36px] px-3 rounded-full text-xs font-bold border transition cursor-pointer ${state.tuneOpen ? 'bg-[#f0fdfa] text-[#0f766e] border-[#0d9488]' : 'bg-[#fafaf9] text-[#57534e] border-[#e7e5e4] hover:border-[#0d9488]'}">
                       <span>Topics (${followedTopicCount})</span>
@@ -4571,7 +4713,7 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
 
             <section class="bg-white border border-[#e7e5e4] rounded-2xl p-4 space-y-3">
               <div class="flex items-baseline justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#57534e]">Reels · ${town.name} First</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#57534e]">Meeting moments</span>
                 <button type="button" onclick="setView('reels',{reelIndex:0})" class="text-xs font-bold text-[#0f766e] hover:underline bg-transparent border-0 cursor-pointer">See all (${prioritizedReels.length})</button>
               </div>
               <div class="grid grid-cols-2 gap-2">
@@ -4735,8 +4877,8 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
         },
         {
           id: 'xm-r4', cluster: 'clashes', startMin: 60, endMin: 74, timeLabel: 'Goochland · 1:13', duration: '1:07', durSec: 67,
-          procedural: false, speaker: 'Comm. Lassiter', topic: 'Data centers',
-          title: '3–2 clash over 1,000-ft data-center buffer near homes',
+          procedural: false, speaker: 'Commissioner', topic: 'Data centers',
+          title: '3–2 clash over proposed data-center buffer near homes',
           caption: 'Framing clash: 24/7 substation hum & by-right zones vs. $4.2M in projected local tax revenue.',
           photo: 'data-centers.webp', voteBadge: '3–2 Split', tone: 'split', mood: 'reel-mood-crimson'
         },
@@ -4778,7 +4920,7 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
         {
           id: 'votes', label: 'Final Votes', shortLabel: 'Final Votes', color: '#10b981', soft: 'rgba(16,185,129,0.22)',
           frameA: 'Amendment to end auto-approvals failed 2–3',
-          frameB: '1,000-ft buffer plan moved forward 3–2',
+          frameB: 'proposed buffer plan moved forward 3–2',
           graphX: 255, graphY: 66, r: 24,
           tracks: [
             { name: 'Chair Myers', bars: [[2,6,true],[14,19,false],[32,37,false],[72,76,false],[103,110,false],[112,118,false]] },
@@ -4815,8 +4957,8 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
           frameB: 'Where to measure the 55 dB noise limit',
           graphX: 158, graphY: 278, r: 27,
           tracks: [
-            { name: 'Comm. Lassiter', bars: [[34,40,false],[72,79,false],[94,104,false],[110,115,false]] },
-            { name: '1,000-ft Noise Rule', bars: [[46,52,false],[78,86,false],[98,107,false]] },
+            { name: 'Commissioner', bars: [[34,40,false],[72,79,false],[94,104,false],[110,115,false]] },
+            { name: 'proposed Noise Rule', bars: [[46,52,false],[78,86,false],[98,107,false]] },
             { name: 'Water Cooling Rule', bars: [[54,60,false],[92,100,false],[106,112,false]] }
           ]
         }
@@ -4841,7 +4983,7 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
         {
           id: 'gm-r2', cluster: 'money', startMin: 18, endMin: 26, timeLabel: '0:18:45', duration: '0:54', durSec: 54,
           procedural: false, speaker: 'Planning Staff', topic: 'Data centers',
-          title: 'Staff shows map of proposed 1,000-ft buffer from homes',
+          title: 'Staff shows map of proposed buffer from homes',
           caption: 'Walks through which industrial lots stay pre-approved versus needing a public hearing.',
           photo: 'zoning-and-land-use.webp', voteBadge: 'Map & Plan', tone: 'approved', mood: 'reel-mood-amber'
         },
@@ -4868,9 +5010,9 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
         },
         {
           id: 'gm-r6', cluster: 'clashes', startMin: 73, endMin: 81, timeLabel: '1:13:18', duration: '1:07', durSec: 67,
-          procedural: false, speaker: 'Comm. Lassiter', topic: 'Data centers',
+          procedural: false, speaker: 'Commissioner', topic: 'Data centers',
           title: '3–2 clash: “Auto-approved zones still skip public hearings”',
-          caption: 'Commissioner Lassiter presses staff on why three lots near homes remain exempt from public review.',
+          caption: 'A commissioner presses staff on why three lots near homes remain exempt from public review.',
           photo: 'data-centers.webp', voteBadge: 'Main Debate', tone: 'split', mood: 'reel-mood-crimson'
         },
         {
@@ -4890,7 +5032,7 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
         {
           id: 'gm-r9', cluster: 'votes', startMin: 112, endMin: 118, timeLabel: '1:52:40', duration: '0:55', durSec: 55,
           procedural: false, speaker: 'Final Roll Call', topic: 'Data centers',
-          title: 'Final 3–2 vote sends 1,000-ft buffer plan to county board',
+          title: 'Final 3–2 vote sends proposed buffer plan to county board',
           caption: 'Three vote yes on the new limits; two vote no citing noise and remaining exemptions.',
           photo: 'city-hall.webp', voteBadge: 'Split 3–2', tone: 'split', mood: 'reel-mood-teal'
         }
@@ -5110,83 +5252,7 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
     return MEETING_REEL_MAPS[state.reelMapMeetingId] || MEETING_REEL_MAPS.goochland;
   }
 
-  const MEETING_OFFICIAL_NETWORKS = {
-    goochland: {
-      summary: '3–2 Majority (Myers, Carter, Brooks) advanced the 1,000-ft buffer · 2 Dissenters (Lassiter, Vance) sought public hearings on all M-2 lots.',
-      officials: [
-        { id: 'off-myers', name: 'Chair Tom Myers', short: 'Chair Myers', initials: 'TM', role: 'Chair · Dist. 1', place: 'Goochland County, VA', vote: 'Yes', voteTone: 'yes', spokeMin: 16, x: 204, y: 74, clipIds: ['gm-r8', 'gm-r9'], quote: 'This adds a 1,000-foot residential buffer while keeping countywide rules clear.' },
-        { id: 'off-carter', name: 'Comm. Anita Carter', short: 'A. Carter', initials: 'AC', role: 'District 2', place: 'Goochland County, VA', vote: 'Yes', voteTone: 'yes', spokeMin: 9, x: 318, y: 102, clipIds: ['gm-r2', 'gm-r9'], quote: 'We can review acoustic setbacks again before the Board of Supervisors votes.' },
-        { id: 'off-brooks', name: 'Comm. Dale Brooks', short: 'D. Brooks', initials: 'DB', role: 'District 4', place: 'Goochland County, VA', vote: 'Yes', voteTone: 'yes', spokeMin: 7, x: 314, y: 218, clipIds: ['gm-r3', 'gm-r9'], quote: 'Commercial tax revenue helps fund schools without raising home tax rates.' },
-        { id: 'off-lassiter', name: 'Comm. M. Lassiter', short: 'M. Lassiter', initials: 'ML', role: 'District 3', place: 'Goochland County, VA', vote: 'No', voteTone: 'no', spokeMin: 19, x: 106, y: 232, clipIds: ['gm-r6', 'gm-r7', 'gm-r8'], quote: 'By-right M-2 zones still bypass public hearings right next to family homes.' },
-        { id: 'off-vance', name: 'Comm. Elena Vance', short: 'E. Vance', initials: 'EV', role: 'District 5', place: 'Goochland County, VA', vote: 'No', voteTone: 'no', spokeMin: 12, x: 102, y: 124, clipIds: ['gm-r4', 'gm-r5', 'gm-r7'], quote: 'Neighbors asked for bedroom-edge noise testing and closed-loop water rules first.' },
-        { id: 'off-staff', name: 'Planning & Budget Staff', short: 'County Staff', initials: 'ST', role: 'Advisory', place: 'Goochland County, VA', vote: 'Briefed', voteTone: 'neutral', spokeMin: 21, x: 216, y: 274, clipIds: ['gm-r2', 'gm-r3'], quote: 'Projected $4.2M annual tax revenue alongside new Route 288 substation capacity.' }
-      ],
-      edges: [
-        { from: 'off-myers', to: 'off-carter', kind: 'agree', label: 'Voted Yes (3–2)' },
-        { from: 'off-myers', to: 'off-brooks', kind: 'agree', label: 'Voted Yes (3–2)' },
-        { from: 'off-carter', to: 'off-brooks', kind: 'agree', label: 'Voted Yes (3–2)' },
-        { from: 'off-lassiter', to: 'off-vance', kind: 'agree', label: 'Voted No (2–3)' },
-        { from: 'off-lassiter', to: 'off-myers', kind: 'clash', label: 'By-right M-2 clash' },
-        { from: 'off-vance', to: 'off-staff', kind: 'clash', label: 'Noise & water test clash' },
-        { from: 'off-brooks', to: 'off-staff', kind: 'neutral', label: '$4.2M tax exhibit' }
-      ]
-    },
-    across: {
-      summary: 'Key local officials across 5 towns · Green rings voted Yes / passed rules · Coral rings voted No or dissented in split votes.',
-      officials: [
-        { id: 'x-lowe', name: 'Mayor Eddie Lowe', short: 'Mayor Lowe', initials: 'EL', role: 'Mayor · Phenix City, AL', place: 'Phenix City, AL', vote: 'Yes (5–0)', voteTone: 'yes', spokeMin: 8, x: 306, y: 256, clipIds: ['xm-r1'], quote: 'Approved LED street-light conversion 5–0 and water main renewal with no rate hike.' },
-        { id: 'x-lassiter', name: 'Comm. M. Lassiter', short: 'M. Lassiter', initials: 'ML', role: 'Dist. 3 · Goochland, VA', place: 'Goochland County, VA', vote: 'No (3–2)', voteTone: 'no', spokeMin: 19, x: 112, y: 248, clipIds: ['xm-r4'], quote: 'Pushed to require public hearings for data centers near residential roads.' },
-        { id: 'x-ortiz', name: 'Comm. L. Ortiz', short: 'L. Ortiz', initials: 'LO', role: 'Dist. 2 · Cochise, AZ', place: 'Cochise County, AZ', vote: 'No (7–2)', voteTone: 'no', spokeMin: 14, x: 204, y: 274, clipIds: ['xm-r3'], quote: 'Argued for an independent San Pedro aquifer study before approving rezoning.' },
-        { id: 'x-dozier', name: 'CM L. Dozier', short: 'CM Dozier', initials: 'LD', role: 'Dist. 4 · Atlanta, GA', place: 'Atlanta, GA', vote: 'Yes (15–0)', voteTone: 'yes', spokeMin: 15, x: 120, y: 92, clipIds: ['xm-r5'], quote: 'Sponsored 30-day plate-reader retention cap, audit logs, and yearly renewal votes.' },
-        { id: 'x-farokhi', name: 'CM A. Farokhi', short: 'CM Farokhi', initials: 'AF', role: 'Dist. 2 · Atlanta, GA', place: 'Atlanta, GA', vote: 'Yes (15–0)', voteTone: 'yes', spokeMin: 11, x: 278, y: 80, clipIds: ['xm-r5', 'xm-r6'], quote: 'Backed BeltLine duplex/cottage housing alongside longtime homeowner tax relief.' },
-        { id: 'x-danner', name: 'Mayor R. Danner', short: 'Mayor Danner', initials: 'RD', role: 'Mayor · Greer, SC', place: 'Greer, SC', vote: 'Keep (4–3)', voteTone: 'yes', spokeMin: 10, x: 214, y: 162, clipIds: ['xm-r2'], quote: 'Voted with 4–3 majority to keep police Flock cameras active for stolen-car alerts.' },
-        { id: 'x-dumas', name: 'CM L. Dumas', short: 'CM Dumas', initials: 'LM', role: 'Dist. 4 · Greer, SC', place: 'Greer, SC', vote: 'Ban (3–4)', voteTone: 'no', spokeMin: 13, x: 86, y: 172, clipIds: ['xm-r2'], quote: 'Sponsored Flock camera ban arguing residents never voted for automated commuter logs.' }
-      ],
-      edges: [
-        { from: 'x-dozier', to: 'x-farokhi', kind: 'agree', label: '15–0 Camera Oversight' },
-        { from: 'x-dumas', to: 'x-danner', kind: 'clash', label: '4–3 Flock Camera Split' },
-        { from: 'x-dumas', to: 'x-dozier', kind: 'agree', label: 'Privacy Guardrails' },
-        { from: 'x-lassiter', to: 'x-ortiz', kind: 'agree', label: 'Data Center Limits' },
-        { from: 'x-lowe', to: 'x-farokhi', kind: 'neutral', label: 'Infrastructure & Growth' },
-        { from: 'x-danner', to: 'x-lowe', kind: 'neutral', label: 'Mayors' }
-      ]
-    },
-    atlanta: {
-      summary: 'Unanimous 15–0 coalition led by Dozier & Farokhi passed 30-day retention caps, public audit dashboards, and yearly renewal reviews.',
-      officials: [
-        { id: 'at-dozier', name: 'CM L. Dozier', short: 'CM Dozier', initials: 'LD', role: 'Sponsor · Dist. 4', place: 'Atlanta, GA', vote: 'Yes', voteTone: 'yes', spokeMin: 18, x: 140, y: 106, clipIds: ['at-r3', 'at-r4'], quote: 'Locks in clear audit logs, 30-day retention limits, and a ban on third-party data brokering.' },
-        { id: 'at-farokhi', name: 'CM A. Farokhi', short: 'CM Farokhi', initials: 'AF', role: 'Co-Sponsor · Dist. 2', place: 'Atlanta, GA', vote: 'Yes', voteTone: 'yes', spokeMin: 13, x: 274, y: 108, clipIds: ['at-r3', 'at-r4'], quote: 'Every camera contract renewal now comes back before the full chamber.' },
-        { id: 'at-pres', name: 'Council President', short: 'Council Pres.', initials: 'CP', role: 'Presiding Officer', place: 'Atlanta, GA', vote: 'Yes (15–0)', voteTone: 'yes', spokeMin: 10, x: 206, y: 212, clipIds: ['at-r4'], quote: 'Fifteen yeas, zero nays. The surveillance oversight ordinance is adopted.' },
-        { id: 'at-auditor', name: 'City Auditor', short: 'City Auditor', initials: 'AU', role: 'Oversight Office', place: 'Atlanta, GA', vote: 'Briefed', voteTone: 'neutral', spokeMin: 15, x: 312, y: 248, clipIds: ['at-r1'], quote: 'Mapped 410 active plate-reader contracts totaling $1.8M in annual renewals.' },
-        { id: 'at-res', name: 'Privacy & Watch Panels', short: 'Residents', initials: 'RP', role: 'Public Comment', place: 'Atlanta, GA', vote: 'Testified', voteTone: 'neutral', spokeMin: 24, x: 102, y: 248, clipIds: ['at-r2'], quote: 'Residents urged a strict 30-day auto-delete rule on outside agency queries.' }
-      ],
-      edges: [
-        { from: 'at-dozier', to: 'at-farokhi', kind: 'agree', label: 'Co-sponsored 15–0' },
-        { from: 'at-dozier', to: 'at-pres', kind: 'agree', label: '15–0 Unanimous' },
-        { from: 'at-farokhi', to: 'at-pres', kind: 'agree', label: '15–0 Unanimous' },
-        { from: 'at-res', to: 'at-dozier', kind: 'agree', label: '30-day retention cap' },
-        { from: 'at-auditor', to: 'at-pres', kind: 'neutral', label: '$1.8M inventory' }
-      ]
-    },
-    cochise: {
-      summary: '7–2 Majority advanced Colossus 3 rezoning to Supervisors · 2 Dissenters (Ortiz, Reyes) sought an independent water study first.',
-      officials: [
-        { id: 'co-chair', name: 'Commission Chair', short: 'Chair', initials: 'CC', role: 'Presiding Chair', place: 'Cochise County, AZ', vote: 'Yes (7–2)', voteTone: 'yes', spokeMin: 14, x: 236, y: 82, clipIds: ['co-r4'], quote: 'Rezoning recommendation passes 7–2 with voluntary water reporting.' },
-        { id: 'co-maj', name: '6 Majority Commissioners', short: 'Majority (6)', initials: 'M6', role: 'Planning Commission', place: 'Cochise County, AZ', vote: 'Yes', voteTone: 'yes', spokeMin: 16, x: 320, y: 178, clipIds: ['co-r1', 'co-r4'], quote: 'Cited 220 local jobs and closed-loop cooling pledge.' },
-        { id: 'co-ortiz', name: 'Comm. L. Ortiz', short: 'L. Ortiz', initials: 'LO', role: 'District 2', place: 'Cochise County, AZ', vote: 'No', voteTone: 'no', spokeMin: 18, x: 110, y: 132, clipIds: ['co-r3'], quote: 'Approving zoning before an aquifer study removes the county’s enforcement leverage.' },
-        { id: 'co-english', name: 'Sup. A. English', short: 'A. English', initials: 'AE', role: 'Supervisor · Dist. 3', place: 'Cochise County, AZ', vote: 'Water Rule', voteTone: 'no', spokeMin: 11, x: 118, y: 256, clipIds: ['co-r2', 'co-r3'], quote: 'Sponsored mandatory 20-year industrial groundwater disclosure rule.' },
-        { id: 'co-counsel', name: 'Applicant Counsel', short: 'Developer', initials: 'DC', role: 'Colossus 3 Team', place: 'Cochise County, AZ', vote: 'Briefed', voteTone: 'neutral', spokeMin: 20, x: 266, y: 268, clipIds: ['co-r1'], quote: 'Proposed closed-loop cooling system to cut local groundwater draw.' }
-      ],
-      edges: [
-        { from: 'co-chair', to: 'co-maj', kind: 'agree', label: 'Voted Yes (7–2)' },
-        { from: 'co-ortiz', to: 'co-english', kind: 'agree', label: 'Aquifer safeguards' },
-        { from: 'co-ortiz', to: 'co-chair', kind: 'clash', label: 'Water study timing clash' },
-        { from: 'co-english', to: 'co-counsel', kind: 'clash', label: 'Groundwater disclosure' },
-        { from: 'co-counsel', to: 'co-maj', kind: 'neutral', label: '220 jobs & site plan' }
-      ]
-    }
-  };
-
+  const MEETING_OFFICIAL_NETWORKS = {};
   function getActiveOfficialNetwork(mapObj) {
     return MEETING_OFFICIAL_NETWORKS[mapObj.id] || MEETING_OFFICIAL_NETWORKS.goochland;
   }
@@ -5220,7 +5286,7 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
         { id: 'loc-rt288', num: 2, name: 'Route 288 Homes', short: 'Route 288 Homes', kind: 'Overnight hum · 55 dB limit', time: '0:43:20', color: '#d6d3d1', x: 320, y: 174, side: 'bottom', clipIds: ['gm-r3', 'gm-r4', 'gm-r7'], note: 'Six nearby families recorded overnight transformer hum & debated the 55 dB limit.' },
         { id: 'loc-oilville', num: 3, name: 'Oilville Rural Wells', short: 'Oilville Wells', kind: 'Groundwater & cooling study', time: '0:54:08', color: '#d6d3d1', x: 206, y: 148, side: 'bottom', clipIds: ['gm-r5', 'gm-r7'], note: 'Well owners challenged industrial water-cooling forecasts and asked for closed-loop rules.' },
         { id: 'loc-i64', num: 4, name: 'I-64 Substation Site', short: 'I-64 Substation', kind: '$4.2M projected tax revenue', time: '0:27:12', color: '#d6d3d1', x: 140, y: 110, side: 'top', clipIds: ['gm-r2', 'gm-r3'], note: 'Projected $4.2M annual tax revenue tied to new high-voltage substation capacity.' },
-        { id: 'loc-courthouse', num: 5, name: 'Goochland Courthouse', short: 'Courthouse', kind: 'Final 3–2 roll-call vote', time: '1:52:40', color: '#d6d3d1', x: 106, y: 172, side: 'bottom', clipIds: ['gm-r8', 'gm-r9'], note: 'Planning Commission held the final 3–2 roll-call vote on the 1,000-ft buffer plan.' }
+        { id: 'loc-courthouse', num: 5, name: 'Goochland Courthouse', short: 'Courthouse', kind: 'Final 3–2 roll-call vote', time: '1:52:40', color: '#d6d3d1', x: 106, y: 172, side: 'bottom', clipIds: ['gm-r8', 'gm-r9'], note: 'Planning Commission held the final 3–2 roll-call vote on the proposed buffer plan.' }
       ]
     },
     atlanta: {
@@ -5285,7 +5351,7 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
       isNational: true,
       viewBox: '0 0 975 610',
       places: [
-        { id: 'loc-us-goochland', num: 1, name: 'Goochland County, VA', short: 'Goochland, VA', kind: 'Data Centers · 3–2 Split', time: '1:13:18', color: '#f59e0b', state: 'VA', x: 794, y: 318, lx: 822, ly: 256, clipIds: ['xm-r4'], note: '3–2 clash over 1,000-ft data-center buffer near Route 288 homes.' },
+        { id: 'loc-us-goochland', num: 1, name: 'Goochland County, VA', short: 'Goochland, VA', kind: 'Data Centers · 3–2 Split', time: '1:13:18', color: '#f59e0b', state: 'VA', x: 794, y: 318, lx: 822, ly: 256, clipIds: ['xm-r4'], note: '3–2 clash over proposed data-center buffer near Route 288 homes.' },
         { id: 'loc-us-phenix', num: 2, name: 'Phenix City, AL', short: 'Phenix City, AL', kind: 'LED Street Lights · 5–0', time: '21:30', color: '#d6d3d1', state: 'AL', x: 696, y: 422, lx: 562, ly: 522, clipIds: ['xm-r1'], note: 'LED roadway street-light contract passed 5–0 in 56 seconds.' },
         { id: 'loc-us-atlanta', num: 3, name: 'Atlanta, GA', short: 'Atlanta, GA', kind: 'Cameras 15–0 · Housing', time: '1:39:50', color: '#d6d3d1', state: 'GA', x: 734, y: 406, lx: 564, ly: 314, clipIds: ['xm-r5', 'xm-r6'], note: 'Unanimous 15–0 camera oversight rules + BeltLine transit housing vote.' },
         { id: 'loc-us-greer', num: 4, name: 'Greer, SC', short: 'Greer, SC', kind: 'Flock Cameras · 4–3', time: '52:40', color: '#d6d3d1', state: 'SC', x: 768, y: 386, lx: 862, ly: 416, clipIds: ['xm-r2'], note: 'Plate-camera ban fell 1 vote short (4–3) after resident privacy debate.' },
@@ -5795,6 +5861,7 @@ state.reelMapGeoZoom=1;if(state.reelMapMeetingId!=="across")state.lastSingleMap=
   function renderOfficialsNetworkSvg(mapObj, filteredClips) {
     const W = 400, H = 336;
     const net = getActiveOfficialNetwork(mapObj);
+    if(!net.officials.length)return `<div class="p-5 text-white">${net.summary}<button class="block py-3 text-teal-300" onclick="selectReelMapMeeting('greer')">See Greer’s recorded vote →</button></div>`
     const selId = state.reelMapSelectedOfficialId;
     const activeClipId = state.reelMapSelectedClipId;
 
@@ -7006,7 +7073,7 @@ if(!net.officials.length)return `<p class="p-6 text-sm text-stone-200">${net.sum
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                   <span>Officials</span>
                 </button>
-</button><button type="button" id="reel-hud-topics-btn" onclick="openReelMapOverlay({lens:'topics'})"><svg width="14" height="14" stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12z"/><circle cx="8" cy="8" r="1"/></svg>Topics</button>
+<button type="button" id="reel-hud-topics-btn" onclick="openReelMapOverlay({lens:'topics'})"><svg width="14" height="14" stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12z"/><circle cx="8" cy="8" r="1"/></svg>Topics</button></div>
             </div>
 
             ${reel ? `
@@ -7089,7 +7156,7 @@ if(!net.officials.length)return `<p class="p-6 text-sm text-stone-200">${net.sum
                       ${reel.body} · ${reel.place}${post ? ` · ${post.when}` : ''}
                     </button>
                     <h2 class="font-editorial font-bold text-xl leading-tight text-white">${reel.title}</h2>
-                    <p class="text-xs text-[#e7e5e4] leading-snug line-clamp-2">${reel.caption}</p>
+<p class="text-xs text-stone-300">Illustrative preview · ${reel.address||reel.caption}</p>
 ${reel.video?`<button class="sourceBtn" onclick="originalRecording('${reel.video}',${reel.seconds})">▶ Recording · ${stamp(reel.seconds)}</button>`:""} ${reel.address?mapAddress(reel.address):""}</div>
 
                   <!-- Interactive Reel Scrubber -->
@@ -7236,7 +7303,7 @@ ${reel.video?`<button class="sourceBtn" onclick="originalRecording('${reel.video
             ${post ? `
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-[#a8a29e]">Roll-call outcome</span>
+                  <span class="text-xs font-bold text-[#a8a29e]">${reel?.video&&reel.seconds!==452?'Related vote · '+post.topic:'Roll-call outcome'}</span>
                   <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#0f766e]/25 text-[#5eead4] border border-[#0f766e]/50">${post.outcome}</span>
                 </div>
                 <div class="text-xs text-[#d6d3d1] leading-relaxed">${post.fiscalNote}</div>
@@ -7244,8 +7311,8 @@ ${reel.video?`<button class="sourceBtn" onclick="originalRecording('${reel.video
 
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#a8a29e]">Key Transcript Excerpt</span>
-                  <button type="button" onclick="openRecordModal('${post.id}','transcript')" class="text-xs font-bold text-[#5eead4] hover:underline bg-transparent border-0 cursor-pointer">Full transcript →</button>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#a8a29e]">${reel?.video?'Zoning transcript · 7:21':'Illustrative transcript'}</span>
+                  <button type="button" onclick="openRecordModal('${post.id}','transcript')" class="text-xs font-bold text-[#5eead4] hover:underline bg-transparent border-0 cursor-pointer">Transcript →</button>
                 </div>
                 <div class="space-y-1.5 max-h-32 overflow-y-auto pr-1">
                   ${post.transcript.map((line, i) => `
@@ -7297,7 +7364,7 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
             <span class="text-xs font-semibold text-[#57534e]">Edition: <strong class="text-[#1c1917]">${town.name}, ${town.state}</strong> (${town.zip})</span>
             <div class="flex items-center gap-2">
               <button type="button" onclick="openTownPicker()" class="min-h-[40px] px-3.5 rounded-full bg-white hover:bg-[#f0fdfa] border border-[#d6d0c4] hover:border-[#0f766e] text-xs font-bold text-[#1c1917] hover:text-[#0f766e] transition cursor-pointer">
-                Search 5,400+ towns…
+                Change town
               </button>
               <button type="button" onclick="useMyLocation()" class="min-h-[40px] px-3 rounded-full bg-[#f0fdfa] border border-[#99f6e4] text-xs font-bold text-[#0f766e] hover:bg-[#ccfbf1] transition cursor-pointer">
                 Use my location
@@ -7309,7 +7376,7 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
 
           <!-- Newspaper Masthead -->
           <header class="text-center border-b-[3px] border-double border-[#1c1917] pb-3.5">
-            <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#57534e]">Your town · From the official public record</div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#57534e]">Local government · Meeting coverage</div>
             <h1 class="font-editorial font-black text-4xl sm:text-6xl leading-none mt-2 mb-2 text-[#1c1917]">${town.name}</h1>
             <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#1c1917] pt-2.5 mt-3 text-xs sm:text-sm font-semibold text-[#44403c]">
               <span>${town.name}, ${town.stateName}</span>
@@ -7320,9 +7387,9 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
               </button>
             </div>
           </header>
-
+${editionPanel(town)}
           <!-- Broadsheet Grid -->
-          <div class="town-grid mt-6">
+          <div class="${(state.edition||'News')==='News'?'':'other-edition'} town-grid mt-6">
             <!-- Lead Story Column -->
             <article class="sm:pr-6 sm:border-r border-[#d6cfc0] space-y-4 min-w-0">
               <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#7c2d12]">
@@ -7333,22 +7400,22 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
               <h2 class="font-editorial font-bold text-3xl sm:text-4xl leading-[1.08] text-[#1c1917]">${leadPost.headline}</h2>
 
               <!-- Lead Video -->
-              <div class="relative aspect-video civic-video-bg overflow-hidden rounded-lg border border-[#1c1917]/20">
-                <button type="button" onclick="togglePlayPost('${leadPost.id}','${leadPost.watchTime}')" aria-label="Play meeting clip"
-                  class="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-2 bg-transparent border-0 cursor-pointer">
-                  <span class="w-14 h-14 rounded-full bg-black/50 border-2 border-white flex items-center justify-center hover:bg-[#0f766e]/90 transition">
-                    ${isPlaying
-                      ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="white"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>'
-                      : '<svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>'}
-                  </span>
-                  <span class="text-xs font-semibold text-white/90 bg-black/50 px-2.5 py-0.5 rounded-full">${isPlaying ? 'Playing official recording' : 'Watch roll-call vote'}</span>
-                </button>
-                <div id="town-live-caption" class="absolute left-3 right-3 bottom-2.5 bg-black/75 text-white text-xs px-3 py-1.5 rounded pointer-events-none">
-                  <span class="font-mono-civic text-[#5eead4] mr-1">${activeCaption.t}</span>
-                  <strong>${activeCaption.speaker}:</strong> ${activeCaption.text}
-                </div>
-              </div>
-              <div class="text-xs text-[#57534e]">Source: ${leadPost.source}. Verified against official roll-call record.</div>
+${compactPreview(leadPost)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p class="text-xs">AI summary · ${evidence(leadPost)}</p>
 
               <div class="town-columns text-[16px] leading-[1.6] text-[#292524] font-editorial">
                 <p class="dropcap m-0 mb-3">${leadPost.summary}</p>
@@ -7367,11 +7434,11 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
             <aside class="space-y-5 min-w-0">
               <!-- Framed Vote Box -->
               <section class="border-2 border-[#1c1917] bg-white p-4">
-                <div class="text-[11px] font-bold uppercase tracking-widest text-[#57534e]">The official vote</div>
+                <div class="text-[11px] font-bold uppercase tracking-widest text-[#57534e]">Vote result</div>
                 <div class="font-editorial font-black text-4xl mt-1 text-[#1c1917]">${leadPost.yesVotes}–${leadPost.noVotes}</div>
                 <div class="text-sm font-semibold text-[#1c1917] mt-1">${leadPost.outcome}</div>
                 <p class="text-xs text-[#57534e] mt-1 leading-relaxed">${leadPost.split ? 'Divided vote among voting members.' : 'Unanimous vote with zero opposing ballots.'}</p>
-                <button type="button" onclick="openRecordModal('${leadPost.id}','overview')" class="mt-2.5 text-xs font-bold text-[#7c2d12] hover:underline">See who voted how →</button>
+                <button type="button" onclick="openRecordModal('${leadPost.id}','overview')" class="mt-2.5 text-xs font-bold text-[#7c2d12] hover:underline">View vote result how →</button>
               </section>
 
               <!-- Primary Conversion: Our Town Weekly -->
@@ -7439,9 +7506,9 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
       { name: 'Madison County (Huntsville)', topic: 'Data centers', townId: null, postId: 'phenix-water', forCount: 15, againstCount: 6, noSideCount: 12, sites: 22, outcome: 'Approved 5–0', disagreement: false, speaker: 'Planning Director', time: '42:15', quote: 'Industrial corridor power capacity review paired with new residential buffer standards.' }
     ],
     VA: [
-      { name: 'Goochland County', topic: 'Data centers', townId: 'goochland', postId: 'goochland', forCount: 8, againstCount: 34, noSideCount: 7, sites: 19, outcome: 'Split 3–2', disagreement: true, speaker: 'Commissioner M. Lassiter', time: '1:13:18', quote: 'By-right M-2 zones still bypass public hearings near residential neighborhoods.' },
+      { name: 'Goochland County', topic: 'Data centers', townId: 'goochland', postId: 'goochland', forCount: 8, againstCount: 34, noSideCount: 7, sites: 19, outcome: 'Split 3–2', disagreement: true, speaker: 'Commissioner', time: '1:13:18', quote: 'By-right M-2 zones still bypass public hearings near residential neighborhoods.' },
       { name: 'Loudoun County', topic: 'Data centers', townId: null, postId: 'goochland-hum', forCount: 19, againstCount: 46, noSideCount: 15, sites: 54, outcome: 'Deferred 5–4', disagreement: true, speaker: 'Ashburn Homeowner', time: '51:04', quote: 'Backup generator testing and 2 a.m. transformer hum need independent decibel enforcement.' },
-      { name: 'Prince William County', topic: 'Data centers', townId: null, postId: 'goochland', forCount: 14, againstCount: 38, noSideCount: 10, sites: 28, outcome: 'Split 4–3', disagreement: true, speaker: 'Resident, Brentsville', time: '1:44:30', quote: 'Residents asked for a 1,000-foot setback and published water-cooling estimates before rezoning.' },
+      { name: 'Prince William County', topic: 'Data centers', townId: null, postId: 'goochland', forCount: 14, againstCount: 38, noSideCount: 10, sites: 28, outcome: 'Split 4–3', disagreement: true, speaker: 'Resident, Brentsville', time: '1:44:30', quote: 'Residents asked for a proposed setback and published water-cooling estimates before rezoning.' },
       { name: 'Henrico County', topic: 'Housing & Zoning', townId: null, postId: 'goochland-hum', forCount: 11, againstCount: 9, noSideCount: 14, sites: 16, outcome: 'Approved 4–1', disagreement: false, speaker: 'County Engineer', time: '29:45', quote: 'Conditional use permits now require third-party acoustic modeling prior to building sign-off.' }
     ],
     AZ: [
@@ -8138,7 +8205,7 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div class="min-w-0">
                   <h1 class="font-editorial font-bold text-xl sm:text-2xl text-[#1c1917] leading-tight">
-                    ${isCensus ? `${mName} (${yr})` : `${state.mapTopic} — ${layer === 'comments' ? 'Public Comments' : layer === 'locations' ? topicObj.locLabel : layer === 'officials' ? 'Elected Officials' : 'Official Decisions'}`}
+                    ${isCensus ? `${mName} (${yr})` : `${state.mapTopic} — ${layer === 'comments' ? 'Public Comments' : layer === 'locations' ? topicObj.locLabel : layer === 'officials' ? 'Elected Officials' : 'Decisions'}`}
                   </h1>
                   <p class="text-xs text-[#57534e] mt-0.5">
                     ${isCensus ? (MAP_ME[mIdx] || 'Census Bureau American Community Survey 5-year estimates across all 50 states + DC.') : 'Real public meeting testimony, sites, roll-call votes, and elected officials.'}
@@ -8430,6 +8497,7 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
   }
 
   function openMeetingDetail(postId, tab = 'timeline', opts = {}) {
+    if(state.view==='feed')rememberHome()
     const p = POSTS.find(x => x.id === postId) || POSTS[0];
     if (!p) return;
     if (state.view !== 'meeting') {
@@ -8465,7 +8533,7 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
     const vr = document.getElementById('view-root');
     if (vr) vr.scrollTop = 0;
     window.scrollTo({ top: 0, behavior: 'instant' });
-    renderAll();
+    renderAll();if(state.view==='feed')restoreHome()
   }
 
   function renderMeetingsDirectoryHtml(sourcePosts, opts = {}) {
@@ -8682,9 +8750,9 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
   ========================= */
   function getMeetingTimelineData(p) {
     const st = getMeetingStanceStats(p);
-    const sp1 = (p.speakers && p.speakers[0]?.name) || 'Chair';
-    const sp2 = (p.speakers && p.speakers[1]?.name) || 'Councilmember';
-    const spNo = (p.speakers && p.speakers.find(s => s.vote.toLowerCase().includes('no'))?.name) || sp2;
+    const sp1 = 'Meeting overview';
+    const sp2 = 'Discussion';
+    const spNo = sp2;
     const t0 = (p.transcript && p.transcript[0]) || { t: '18:10', speaker: sp1, text: p.summary };
     const t1 = (p.transcript && p.transcript[1]) || t0;
     const tLast = (p.transcript && p.transcript[p.transcript.length - 1]) || t1;
@@ -8747,7 +8815,7 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
         id: 'm-doc', lane: 'money', label: 'Agenda packet & amendment filed', shortLabel: 'Doc PDF',
         startMin: 48, endMin: 53, startPct: 80, endPct: 88, time: '48:45',
         speaker: 'Clerk Archive', kind: 'doc', tone: 'plum', color: '#7E57C2',
-        quote: `Verified primary source (${p.source}) with full roll-call sheet attached to official minutes.`
+        quote: `Check the source for the full record.`
       },
       {
         id: 'm-vote', lane: 'agenda', label: `Final roll-call: ${p.outcome}`, shortLabel: p.outcome,
@@ -8788,8 +8856,8 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
 
     // Speaker & Topic Cluster Lens nodes (inspired by ReGraph / Kronograph linked speaker clusters)
     const actors = [
-      { id: sp1, role: p.speakers?.[0]?.role || 'Sponsor', vote: p.speakers?.[0]?.vote || 'Yes', color: '#0f766e', momentIds: ['m-brief', 'm-off-1', 'm-vote'], relation: 'Introduced motion & voted with majority' },
-      { id: spNo, role: p.speakers?.[1]?.role || 'Councilmember', vote: p.speakers?.find(s => s.name === spNo)?.vote || 'Yes', color: p.split ? '#b45309' : '#0f766e', momentIds: ['m-off-2', 'm-vote'], relation: p.split ? 'Challenged terms during debate' : 'Spoke in chamber debate' },
+      { id: sp1, role: 'Preview', vote: 'Unassigned', color: '#0f766e', momentIds: ['m-brief', 'm-off-1', 'm-vote'], relation: 'Introduced motion & voted with majority' },
+      { id: spNo, role: 'Preview', vote: 'Unassigned', color: p.split ? '#b45309' : '#0f766e', momentIds: ['m-off-2', 'm-vote'], relation: p.split ? 'Challenged terms during debate' : 'Spoke in chamber debate' },
       { id: 'Residents (Public Comment)', role: `${st.forCount + st.againstCount + st.noSideCount} speakers`, vote: st.againstCount > st.forCount ? 'Mostly opposed' : 'Mixed / supportive', color: st.againstCount > st.forCount ? '#B91C1C' : '#15803D', momentIds: ['m-pub-against', 'm-pub-for'], relation: st.disagreement ? 'Majority opposed official vote' : 'Testified during open hearing' },
       { id: 'Finance & Staff', role: 'Budget & Clerk', vote: 'Non-voting', color: '#7E57C2', momentIds: ['m-brief', 'm-money', 'm-doc'], relation: 'Presented fiscal packet & official record' }
     ];
@@ -9528,7 +9596,7 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
         <section class="p-3.5 rounded-xl bg-white border border-[#e5e1d8] flex items-start gap-2.5">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
           <div class="text-xs text-[#44403c] leading-relaxed">
-            <div><strong class="text-[#1c1917]">Official Meeting Source:</strong> ${p.source}</div>
+<div>${evidence(p)}</div>
             <div class="mt-0.5 font-mono-civic text-[11px] text-[#57534e]">Meeting date: ${p.when} · Video timestamp: ${p.watchTime}</div>
           </div>
         </section>
@@ -9559,7 +9627,7 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
         </section>
 
         <section class="space-y-2">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#57534e]">Roll-Call Member Votes</div>
+<div class="text-sm font-bold text-teal-800">${voteNote(p)}</div>
           <div class="divide-y divide-[#efedea] border border-[#e5e1d8] rounded-xl overflow-hidden">
             ${p.speakers.map(sp => `
               <div class="px-3.5 py-2.5 flex items-center justify-between text-sm bg-white">
@@ -9598,6 +9666,7 @@ const leadPost=POSTS.find(p=>p.townId===state.townId);if(!leadPost)return render
   /* Tax Calculator Modal */
   function openTaxModal() {
     const town = TOWNS[state.townId];
+    if(!town.taxRate){document.getElementById('tax-modal-body').textContent='No verified rate is available for this town. Check your local assessor for current rates.';document.getElementById('tax-modal').classList.remove('hidden');return}
     state.taxHomeValue = town.avgHome;
     document.getElementById('tax-modal').classList.remove('hidden');
     renderTaxModal();
@@ -9827,8 +9896,9 @@ rows=`<p class="p-3 text-sm">No local match yet. Try a nearby city or a five-dig
     container.innerHTML = renderTownSearchResultsHtml(q, false);
   }
   function selectTown(id) {
+    state.searchQuery='';state.searchScope='All';syncSearchInputs();state.feedFilter='For you';state.reelQueueOverride=null;state.reelTab='for_you';state.edition='News';
     if (!TOWNS[id]) return;
-    state.townId = id;
+    state.townId = id;state.chosenTown=true;
     state.reelIndex = 0;
     state.feedLimit = 4;
     state.onboardStep = 2;
@@ -10231,6 +10301,7 @@ if(!raw||raw==='feed'||raw==='home'){
       }
       return;
     }
+    if(raw.startsWith('decision/')){const id=raw.slice(9);if(POSTS.some(p=>p.id===id))setTimeout(()=>openRecordModal(id,'overview'),0);return}
     if (raw === 'mission') {
       state.view = 'mission';
       if (!isInit) renderAll();
@@ -10390,12 +10461,12 @@ function updateCounts(){
 }
 function originalRecording(video,start){
  dismissSetupAndSubscribePrompts()
- const d=document.getElementById('sourcePlayer')
+ if(state.view==='reels')state.reelPlaying=false; const d=document.getElementById('sourcePlayer');d.querySelector('a').href='https://www.youtube.com/watch?v='+video+'&t='+Number(start)+'s'
  d.querySelector('iframe').src='https://www.youtube-nocookie.com/embed/'+video+'?autoplay=1&playsinline=1&start='+Number(start)
  d.showModal()
  d.onclose=()=>{d.querySelector('iframe').src='about:blank';renderAll()}
 }
-function mapAddress(place){
+function mapAddress(place){if(!/^(Druid City Brewing Company|Tuscaloosa River Market),/.test(place))return '';
  const text=encodeURIComponent(place)
  return `<a class="realMap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=${text}">Street map ↗</a>`
 }
@@ -10406,7 +10477,7 @@ const citySource='https://alabamarecord.org/tuscaloosa/meetings/2026-12-15-city-
 const greerSource='https://www.cityofgreer.org/article/3651420'
 const realVideo='o-ezpr2ybyI'
 TOWNS.tuscaloosa={...NATIONAL_PLACES.find(t=>t.id==='tuscaloosa'),nextMeeting:'Check the city calendar',taxRate:0,avgHome:0,docket:[{date:'Dec 15, 2026',title:'12th Avenue laundromat rezoning',outcome:'Approved 7–0',postId:'tuscaloosa'}]}
-const tusPost={...POSTS[0],id:'tuscaloosa',townId:'tuscaloosa',place:'Tuscaloosa, AL',initials:'TC',body:'Tuscaloosa City Council',source:'Tuscaloosa City Council · Dec 15, 2026',when:'Dec 15, 2026',date:'2026-12-15',yesVotes:7,noVotes:0,split:false,eyebrow:'',topic:'Housing & Zoning',outcome:'Approved 7–0',headline:'Council approves rezoning for a laundromat on 12th Avenue',summary:'The council voted to rezone about 0.2 acres at 1515 12th Avenue for a laundromat. The vote changes the permitted use of the land.',badge:'Zoning amendment 49',watchTime:'7:21',durationSec:149,reelIndex:REELS.length,fiscalNote:'The council voted on zoning. No opening date was set.',speakers:council.map((name,j)=>({name,role:'District '+(j+1),vote:'Yes'})),chapters:[{label:'Motion',time:'7:21',pct:0},{label:'Proposed use',time:'7:50',pct:19},{label:'Vote',time:'9:50',pct:99}],transcript:[
+const tusPost={...POSTS[0],id:'tuscaloosa',townId:'tuscaloosa',place:'Tuscaloosa, AL',initials:'TC',body:'Tuscaloosa City Council',source:'Tuscaloosa City Council · Dec 15, 2026',when:'Dec 15, 2026',date:'2026-12-15',yesVotes:7,noVotes:0,split:false,eyebrow:'',topic:'Housing & Zoning',outcome:'Approved 7–0',headline:'Council approves rezoning for a laundromat on 12th Avenue',summary:'The council voted to rezone about 0.2 acres on 12th Avenue for a laundromat. The vote changes the permitted use of the land.',badge:'Zoning amendment 49',watchTime:'7:21',durationSec:149,reelIndex:REELS.length,fiscalNote:'The council voted on zoning. No opening date was set.',speakers:[],chapters:[{label:'Motion',time:'7:21',pct:0},{label:'Proposed use',time:'7:50',pct:19},{label:'Vote',time:'9:50',pct:99}],transcript:[
  {t:'7:21',speaker:'Clerk',text:'This authorizes zoning amendment number 49.'},
  {t:'7:43',speaker:'Presenter',text:"Here’s the location of the property, just south of 15th Street."},
  {t:'7:50',speaker:'Presenter',text:'They would like to rezone to NC to open a laundromat at this location.'},
@@ -10417,16 +10488,16 @@ const greerPost=POSTS.find(p=>p.id==='greer')
 Object.assign(greerPost,{outcome:'Ban rejected 4–3',yesVotes:3,noVotes:4,date:'2026-12-08',when:'Dec 8, 2026',speakers:greerRoll.map((name,i)=>({name,role:i===6?'Mayor':'Council member',vote:i<3?'Yes':'No'})),summary:'Three members supported the proposed ban on pole-mounted license plate readers. Four opposed it. The police department can resume using the cameras.'})
 Object.assign(POSTS[0],{date:'2026-05-19',when:'May 19, 2026'})
 const details=[
- ['3422 20th Street',358,'money','Demolition costs and a lien',78,144,'20th St · 3422'],
- ['3336 20th Street',379,'money','Demolition costs and a lien',145,145,'20th St · 3336'],
- ['1515 12th Avenue',452,'votes','A laundromat zoning change',292,142,'1515 12th Ave'],
+ ['20th Street · Item A',358,'money','First demolition lien review',78,144,'Lien A'],
+ ['20th Street · Item B',379,'money','Second demolition lien review',145,145,'Lien B'],
+ ['12th Avenue area',452,'votes','A laundromat zoning change',292,142,'12th Ave area'],
  ['Druid City Brewing Company',766,'clashes','Restaurant use and licensing',222,160,'Druid City'],
  ['Tuscaloosa River Market',1241,'money','Vendor agreement',195,72,'River Market']
 ]
 const stamp=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 function addMeetingMap(id,label,minutes,records,video){
  const base=MEETING_REEL_MAPS.goochland,post=POSTS.find(p=>p.id===id)
- const clips=records.map(([name,t,cluster,title],j)=>({id:id+'-moment-'+j,cluster,startMin:t/60,endMin:t/60+.33,timeLabel:stamp(t),duration:'0:20',durSec:20,procedural:false,speaker:post.body,topic:post.topic,title,caption:name+' · '+title,photo:'public-meeting.webp',voteBadge:post.outcome,tone:post.outcomeTone,mood:'reel-mood-teal',video,seconds:t,address:name+', '+post.place}))
+ const clips=records.map(([name,t,cluster,title],j)=>({id:id+'-moment-'+j,cluster,startMin:t/60,endMin:t/60+.33,timeLabel:stamp(t),duration:'0:20',durSec:20,procedural:false,speaker:post.body,topic:post.topic,title,caption:name+' · '+title,photo:['housing.webp','streets-and-traffic.webp','public-meeting.webp','housing.webp','streets-and-traffic.webp'][j],voteBadge:id==='tuscaloosa'&&j===2?post.outcome:'Meeting excerpt',tone:'neutral',mood:'reel-mood-teal',video,seconds:t,address:id==='tuscaloosa'&&j>=3?name+', '+post.place:null}))
  const clusters=base.clusters.map(cl=>{
   const subset=clips.filter(c=>c.cluster===cl.id)
   return {...cl,label:cl.shortLabel,frameA:subset[0]?.title||'No matching excerpt',frameB:subset[1]?.title||'',tracks:subset.map(c=>({name:c.caption.split(' · ')[0],bars:[[c.startMin,c.endMin,false]]}))}
@@ -10438,7 +10509,7 @@ function addMeetingMap(id,label,minutes,records,video){
 }
 const tusClips=addMeetingMap('tuscaloosa','Tuscaloosa · Dec 15, 2026',30,details,realVideo)
 const otherMaps={
- phenix:[['915 8th Avenue',0,'money','Demolition cost hearing',104,170,'915 8th Ave'],['808 13th Court',0,'money','Demolition cost hearing',195,168,'808 13th Ct'],['1108 17th Avenue',0,'money','Demolition cost hearing',258,129,'1108 17th Ave']],
+ phenix:[['Hearing A',0,'money','Demolition cost hearing',104,170,'Item A'],['Hearing B',0,'money','Demolition cost hearing',195,168,'Item B'],['Hearing C',0,'money','Demolition cost hearing',258,129,'Item C']],
  greer:[['Riverside High School',0,'public','Student delegation recognized',185,135,'Riverside High']]
 }
 for(const [id,records] of Object.entries(otherMaps)){
@@ -10456,10 +10527,12 @@ function realNetwork(id,names,yes,ids,summary){
  const officials=names.map((name,j)=>({name,id:id+'-member-'+j,short:name.split(',')[0].split(' ').pop(),initials:name.split(' ').slice(0,2).map(x=>x[0]).join(''),role:id==='tuscaloosa'?'District '+(j+1):id==='greer'?'Council':'Commission',place:TOWNS[id].name,vote:j<yes?'Yes':'No',voteTone:j<yes?'yes':'no',spokeMin:0,x:seats[j][0],y:seats[j][1],clipIds:ids,quote:summary}))
  MEETING_OFFICIAL_NETWORKS[id]={summary,officials,edges:officials.slice(1).map((o,j)=>({from:officials[j].id,to:o.id,kind:officials[j].vote===o.vote?'agree':'clash',label:officials[j].vote===o.vote?'Same vote':'Split vote'}))}
 }
-realNetwork('tuscaloosa',council,7,[tusClips[2].id],'Zoning amendment 49 · 7–0 unanimous')
+MEETING_OFFICIAL_NETWORKS.tuscaloosa={summary:'7–0 reported. Individual votes have not been verified.',officials:[],edges:[]}
 realNetwork('greer',greerRoll,3,['greer-vote'],'Ban on pole-mounted readers · 3 yes, 4 no')
 realNetwork('goochland',['Guy Kemmerly','Martin Dean'],0,MEETING_REEL_MAPS.goochland.clips.filter(c=>c.cluster==='votes'&&!c.procedural).map(c=>c.id),'Two reported dissenting votes · recommendation passed 3–2')
-for(const id of ['atlanta','cochise','phenix'])MEETING_OFFICIAL_NETWORKS[id]={summary:'Named votes are unavailable in this excerpt. Choose Greer or Tuscaloosa for a roll call.',officials:[],edges:[]}
+for(const id of ['atlanta','cochise','phenix'])MEETING_OFFICIAL_NETWORKS[id]={summary:'Named votes are unavailable in this excerpt. Choose Greer for a roll call.',officials:[],edges:[]}
+for(const p of POSTS)if(!['greer','goochland','tuscaloosa'].includes(p.id))p.speakers=[]
+for(const r of REELS)if(r.postId==='goochland')r.captions=['News summary · Zoning changes recommended 3–2','Individual votes reported by 12 On Your Side']
 const across=MEETING_REEL_MAPS.across
 const greerIds=across.clips.filter(c=>/greer/i.test(JSON.stringify(c))).map(c=>c.id)
 if(!greerIds.length)across.clips.push({...MEETING_REEL_MAPS.greer.clips.at(-1),id:'greer-across',startMin:55,endMin:56})
@@ -10542,8 +10615,8 @@ function contactPanel(){
   const id=choice.value,record=POSTS.find(p=>p.id===id)
   const answer=document.createElement('div')
   let response=hasFigure(q)?figureWarning(q):/where|location|address|street|place/i.test(q)?
-   ({tuscaloosa:'1515 12th Avenue, just south of 15th Street.',greer:'This was a citywide policy. The record does not identify camera locations.',phenix:'The agreement covers roadway lights. The excerpt does not specify individual streets.'})[id]:
-   /who|member|roll call|yes|no vote/i.test(q)?id==='phenix'?'The vote was 5–0. This excerpt lacks a verified list of names.':(id==='greer'?'On the proposed ban. ':'On rezoning. ')+['Yes','No'].map(v=>v+' — '+(record.speakers.filter(m=>m.vote===v).map(m=>m.name).join(', ')||'none')).join('. '):
+   ({tuscaloosa:'The 12th Avenue area. Private addresses are hidden.',greer:'This was a citywide policy. The record does not identify camera locations.',phenix:'The agreement covers roadway lights. The excerpt does not specify individual streets.'})[id]:
+   /who|member|roll call|yes|no vote/i.test(q)?id==='tuscaloosa'?'The result was 7–0. Individual votes are unverified.':id==='phenix'?'The vote was 5–0. This excerpt lacks a verified list of names.':(id==='greer'?'On the proposed ban. ':'On rezoning. ')+['Yes','No'].map(v=>v+' — '+(record.speakers.filter(m=>m.vote===v).map(m=>m.name).join(', ')||'none')).join('. '):
    /pass|approv|vote|decision|decid|what|summary|happen|reject|result|when/i.test(q)?record.when+' · '+record.outcome+'. '+record.summary:'This preview can answer questions about the vote, the location and what the council decided.'
   answer.textContent=response
   const open=document.createElement('button');open.textContent='View meeting →'
@@ -10554,7 +10627,31 @@ function contactPanel(){
  chat.querySelectorAll('.askExamples button').forEach(b=>b.onclick=()=>ask(b.textContent))
 }
 
+  try{state.chosenTown=!!JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY)||'{}').chosenTown}catch{}
   restoreTownChoices();loadPersistedPrefs();townsReady.then(()=>{restoreTownChoices();loadPersistedPrefs();if(state.view==='feed'&&!state.searchQuery)renderAll()});
+async function shareRecord(id){
+ const url=location.href.split('#')[0]+'#decision/'+id
+ try{await navigator.clipboard.writeText(url);showToast('Decision link copied')}catch{prompt('Copy decision link',url)}
+}
+function isRecording(p){return ['tuscaloosa','phenix'].includes(p.id)}
+function compactPreview(p){
+ return `<button class="compact" style="background-image:linear-gradient(90deg,#0c0a09e0,#0c0a0940),url(${getTopicPhoto(p.topic)})" onclick="${isRecording(p)?p.id==='tuscaloosa'?"originalRecording(realVideo,441)":"originalRecording('Co-77g-EAZQ',1254)": "openMeetingDetail('"+p.id+"','timeline')"}">▶ &nbsp; ${isRecording(p)?'Play official clip':'Explore meeting'} · ${p.watchTime}<small>Illustrative photo</small></button>`
+}
+function followStrip(town,repeat=false){
+ return `${!repeat&&town.id==="tuscaloosa"&&!state.chosenTown&&!state.followedTowns[town.id]?'<p class="sampleTown">Tuscaloosa is an example. Choose your town above.</p>':""}<div class="quickActions"><button onclick="toggleFollowTown('${town.id}')" aria-pressed="${!!state.followedTowns[town.id]}">${state.followedTowns[town.id]?'✓ Following':'+ Follow'} ${town.name}</button><button onclick="state.tuneOpen=!state.tuneOpen;renderAll();document.querySelector('.hero')?.scrollIntoView({block:'nearest'})" aria-expanded="${!!state.tuneOpen}">Topics ${state.tuneOpen?'▴':'▾'}</button><button onclick="requestWeeklySubscription('${town.id}')">${state.user&&state.weeklySubscribedTowns[town.id]?'✓ Weekly on':'Free Weekly'}</button></div>`
+}
+function editionPanel(t){
+ const tabs=['News','Meetings','Events','Officials','Taxes','Resources'],key=state.edition||'News'
+ const records=POSTS.filter(a=>a.townId===t.id), events=EVENTS.filter(a=>a.townId===t.id),officials=OFFICIALS.filter(a=>a.townId===t.id)
+ let content=''
+ if(key==='Meetings')content=records.map(a=>`<button onclick="openMeetingDetail('${a.id}','timeline')">${a.body} · ${a.when}<br>${a.headline} →</button>`).join('')+`<button onclick="addEventReminder('${t.id}','Council meeting')">${state.reminders[t.id]?'✓ Reminder saved':'Set meeting reminder'} · Preview</button>`
+ if(key==='Events')content=events.length?'Illustrative calendar · Check the organizer’s notice before attending.'+events.map(a=>`<button onclick="addEventReminder('${a.id}','Event')">${a.title} · ${a.dateLabel} · ${state.reminders[a.id]?'✓ Reminder saved':'Remind me'}</button>`).join(''):`No upcoming events confirmed here. <button onclick="applyQuickSearch('','Events')">Browse all example events →</button>`
+ if(key==='Officials')content=officials.map(a=>`<button onclick="applyQuickSearch('${a.name.replaceAll("'","\\'")}','Officials')">${a.name} · ${a.role} →</button>`).join('')||'No verified roster available for this edition.'
+ if(key==='Taxes')content=`<p>Check current rates with your local assessor. A meeting about a tax proposal does not establish the rate on your bill.</p>${t.taxRate?'<button onclick="openTaxModal()">Explore an illustrative property tax breakdown →</button>':'No verified local rate is available here.'}<button onclick="applyQuickSearch('tax','Meetings')">Find tax discussions across towns →</button>`
+ if(key==='Resources')content=`<button onclick="applyQuickSearch(TOWNS[state.townId].name,'Nonprofits')">Community organizations in ${t.name} →</button><button onclick="setView('maps')">Explore community data →</button><button onclick="requestWeeklySubscription('${t.id}')">Get ${t.name} decisions every Sunday →</button><a href="https://www.211.org/" target="_blank" rel="noopener">211 · Find local services ↗</a>`
+ return `<nav class="editionTabs" aria-label="Town sections">${tabs.map(x=>`<button aria-pressed="${x===key}" onclick="state.edition='${x}';renderAll();document.querySelector('.editionTabs [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'})">${x}</button>`).join('')}</nav>${content?`<section class="edition"><h2>${key} · ${t.name}</h2>${content}</section>`:''}`
+}
+
   applyHashRoute(true);
   renderAll();
   startPlaybackTicker();
