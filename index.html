@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>CommunityOne Navigator · Version 13</title>
+<title>CommunityOne Navigator · Version 14</title>
 <meta name="description" content="Explore local government meetings, votes and decisions in the CommunityOne Navigator interactive mockup.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23fff' stroke='%230d9488' stroke-width='2'/%3E%3Cg fill='%230f766e'%3E%3Cpath transform='translate(9.200 21.537) scale(0.013000 -0.013000)' d='M316 -12Q176 -12 108.5 82.5Q41 177 41 349Q41 521 108.5 615.5Q176 710 316 710Q370 710 411.5 695.5Q453 681 483.0 655.0Q513 629 532.5 592.0Q552 555 563 509L423 475Q417 500 409.0 521.0Q401 542 388.5 557.0Q376 572 357.5 580.5Q339 589 313 589Q252 589 226.5 541.5Q201 494 201 410V288Q201 204 226.5 156.5Q252 109 313 109Q365 109 388.5 141.0Q412 173 423 223L563 189Q552 143 532.5 106.0Q513 69 483.0 42.5Q453 16 411.5 2.0Q370 -12 316 -12Z'/%3E%3Cpath transform='translate(17.000 21.537) scale(0.013000 -0.013000)' d='M94 0V121H282V589H273L131 403L35 478L202 698H432V121H580V0Z'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2335,6 +2335,18 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
 .digest13 .vweek{grid-column:2;grid-row:1/3}.digest13 .vweek button{margin:0;font-size:14px;padding:0 11px;max-width:150px}
 .digest13 .vweek svg{display:none}.digest13 p span{display:none}
 }
+</style><style>
+.body14{padding:19px 22px 6px;color:#57534e;font-size:15px}
+.body14 small{font-size:14px;font-weight:700;color:#115e59}
+.body14 h2{font:700 23px/1.2 'Playfair Display',Georgia,serif;margin:6px 0;color:#1c1917}
+.body14 h2 button{text-align:left}.out14{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#115e59}.out14 button{display:flex;gap:6px;align-items:center;min-height:44px;font-weight:700}
+.archive14{font-size:17px;font-weight:700;margin-top:10px;color:#57534e}
+.stream13 .vstory .vactions{border-top:1px solid #eee}
+@container(max-width:620px){.body14{padding:14px 14px 3px;font-size:14px}.body14 h2{font-size:20px}
+.stream13 .follow13{padding:0 10px;font-size:13px}.stream13 .vresult button{font-size:13px;padding:0 10px}
+.rail13 .digest13 p{font-size:13px}.rail13 .digest13 .vweek button{padding:0 10px}
+.stream13 .vtop b{max-width:54%;white-space:normal}.stream13 .vby{font-size:14px}
+}
 </style></head>
 <body>
 
@@ -2348,7 +2360,7 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
       <button id="btn-auth-guest" type="button" onclick="setPreviewAuthState(false)" class="px-2 py-1 rounded-full font-semibold transition text-[#d6d3d1] hover:text-white cursor-pointer border-0 bg-transparent">Signed out</button>
       <button id="btn-auth-signedin" type="button" onclick="setPreviewAuthState(true)" class="px-2 py-1 rounded-full font-semibold transition bg-[#0f766e] text-white cursor-pointer border-0">Profile</button>
     </div>
-    <button type="button" onclick="openUxModal()" aria-label="View UX notes" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#292524] hover:bg-[#3f3a36] text-[#5eead4] font-semibold border border-[#3f3a36] transition cursor-pointer">Notes</button><a href="versions.html" class="px-2 text-xs text-white">V13</a>
+    <button type="button" onclick="openUxModal()" aria-label="View UX notes" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#292524] hover:bg-[#3f3a36] text-[#5eead4] font-semibold border border-[#3f3a36] transition cursor-pointer">Notes</button><a href="versions.html" class="px-2 text-xs text-white">V14</a>
   </div>
 
   <!-- Main Interactive App Viewport -->
@@ -3841,7 +3853,7 @@ dismissSetupAndSubscribePrompts();
   function handleSearchInput(val) {
 state.searchQuery=val.replace(/[<>"&]/g,'');
     if (val.trim()) dismissSetupAndSubscribePrompts();
-    showSearchHints(!val);
+    showSearchHints(false);
     if (val.trim() && state.view !== 'feed') {history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);
       state.view = 'feed';
     }
@@ -3857,7 +3869,7 @@ state.searchQuery=val.replace(/[<>"&]/g,'');
     else renderAll();
   }
 
-  function clearSearch() {
+  function clearSearch() {showSearchHints(false);
     state.searchQuery = '';
     state.searchScope = 'All';
     syncSearchInputs();
@@ -4464,7 +4476,7 @@ const showBar=false;
     if(!state.user && state.postConversionDonate?.source==='weekly')state.postConversionDonate=null;
     state.followedTopics=state.user ? saved.followedTopics||{} : {};
     state.followedTowns=state.user ? {...(saved.followedTowns||{})} : {};
-    if(state.user&&!V.sample&&!state.chosenTown&&Object.keys(guest13).length){state.followedTowns={...guest13};state.townId=Object.keys(guest13)[0];state.chosenTown=true}
+
     if(V.sample&&!state.chosenTown){state.townId='tuscaloosa';state.chosenTown=true;state.followedTowns={tuscaloosa:true}}
     V.scope='town';V.pos={};V.reel=0;V.only='';V.tract=emailProfile11()?saved.tract||'':state.user?localStorage.getItem('nav8tract')||'':'';
     state.followedStates=state.user ? saved.followedStates||{} : {};
@@ -4514,6 +4526,9 @@ const showBar=false;
     const towns={...state.followedTowns},topics={};
     const search=el('followSearch');
     let latest=state.chosenTown?state.townId:null;
+    const requested14=state.requestedTown14;
+    if(requested14&&TOWNS[requested14]){latest=requested14;towns[latest]=true}
+    state.requestedTown14=null;state.resumeSetup=false;
     function button(box,text,action,on){
       const b=document.createElement('button');
       b.type='button';b.textContent=text;b.onclick=action;
@@ -4565,7 +4580,7 @@ const showBar=false;
       state.followedTopics=topics;state.followedTowns=towns;state.weeklySubscribedTowns.weekly=weekly.checked;
       state.chosenTown=!!latest;V.scope='town';V.pos={};state.townId=latest||'tuscaloosa';state.browseTownId=null;
       state.reelIndex=0;state.feedLimit=4;
-      V.reel=0;V.only='';V.xPick=null;savePersistedPrefs();d.close();refreshWeekly();showToast(weekly.checked?'Preferences saved · Weekly on (preview)':wasOn?'Preferences saved · Weekly off':'Preferences saved');
+      V.reel=0;V.only='';V.xPick=null;savePersistedPrefs();d.close();if(first&&latest)setView('feed');else refreshWeekly();showToast(weekly.checked?'Preferences saved · Weekly on (preview)':wasOn?'Preferences saved · Weekly off':'Preferences saved');
     };
     d.onclose=()=>d.remove();
     d.tabIndex=-1;d.showModal();d.focus({preventScroll:true});
@@ -4602,7 +4617,7 @@ const showBar=false;
     renderAuthControls();document.getElementById('authTitle11').setAttribute('tabindex','-1');document.getElementById(matchMedia('(pointer:coarse)').matches?'authTitle11':'account11').focus({preventScroll:true});
   }
 
-  function closeAuthModal() {
+  function closeAuthModal() {state.requestedTown14=null;state.resumeSetup=false;
     document.getElementById('auth-modal-body').replaceChildren();
     state.pendingWeeklyTownId = null;
     state.authContextMsg = '';
@@ -4661,8 +4676,8 @@ const showBar=false;
     const body = document.getElementById('auth-modal-body');
     if (!body) return;
     const town = state.pendingWeeklyTownId ? {id:state.pendingWeeklyTownId} : TOWNS[state.townId];
-    const heading = state.pendingWeeklyTownId ? 'Sign in for Our Town Weekly' : 'Sign in or register';
-    const benefitMsg=state.pendingWeeklyTownId
+    const heading = state.resumeSetup?'Register or sign in':state.pendingWeeklyTownId ? 'Sign in for Our Town Weekly' : 'Sign in or register';
+    const benefitMsg=state.resumeSetup?(state.requestedTown14?'Follow '+safe8(group8(state.requestedTown14))+' and choose your topics after sign-in.':'Choose your town and topics after sign-in. Weekly is optional.'):state.pendingWeeklyTownId
       ? "Register or log in first. The weekly email goes to that account's email."
       : 'New here? Choose towns, topics and an optional Sunday newsletter after you register.';
 
@@ -11766,35 +11781,40 @@ for(const r of records8){
  r.url='https://www.youtube.com/watch?v='+r.v+'&t='+r.t+'s';
  r.recap=r.place==='Auburn, AL'&&r.body==='City Council'
 }
+const king14=records8.find(r=>r.id==='ruralking');
+Object.assign(king14,{title:'Council approves 10 years of sales tax rebates for Rural King',result:'Approved 7–0',t:1170,url:'https://www.youtube.com/watch?v='+king14.v+'&t=1170s',summary:'The agreement would return 80% of the store’s sales tax revenue for the first five years and 75% for the next five. Rural King estimates the rebates at $5.8 million over ten years. The agreement supports renovating Wright Plaza South at McFarland and Skyland boulevards.',pic:'f-tusc-dec',cityCredit:null});
 const by8=id=>records8.find(r=>r.id===id),clips8=records8.filter(r=>r.clip);
 const quotes8=[['d5da6b96','there’s ways to build walking paths around oak trees'],['cdde3819','the short-term rentals just create a turnover of people in and out of the neighborhood.'],['047bc5f5','how do you know if they’re ready for repair?']];
 const group8=id=>TOWNS[id]?.name+', '+TOWNS[id]?.state;
 const example13='Tuscaloosa, AL';
-let guest13={},guestWeekly13=false;
-try{for(const entry of JSON.parse(localStorage.getItem('nav13places')||'[]')){if(entry&&entry.id&&entry.name&&entry.state){ensureTownLoaded(entry);guest13[entry.id]=true}}}catch{}
+let guestWeekly13=false;
+function registerTown14(id=null){
+ if(state.user)return editFollows();
+ state.resumeSetup=true;state.requestedTown14=id;
+ openAuthModal()
+}
 function townId13(place){
  const found=Object.values(TOWNS).find(t=>group8(t.id)===place)||lookupPlaces(place).find(t=>t.name+', '+t.state===place);
  return found?ensureTownLoaded(found):null
 }
 function townControl13(place){
  const id=townId13(place);if(!id)return '';
+ if(!state.user)return `<button class="follow13" data-town="${safe8(id)}" onclick="registerTown14(this.dataset.town)" aria-label="Register to follow ${safe8(place)}">Register to follow</button>`;
  const on=mine8().includes(id);
  return `<button class="follow13" data-town="${safe8(id)}" aria-pressed="${on}" aria-label="${on?'Unfollow':'Follow'} ${safe8(place)}" onclick="follow13(this.dataset.town)">${on?'✓ Following':'+ Follow'}</button>`
 }
 function follow13(id){
- const dict=state.user?state.followedTowns:guest13;
- const on=!dict[id];
+ if(!state.user)return registerTown14(id);
+ const dict=state.followedTowns,on=!dict[id];
  if(on)dict[id]=true;else delete dict[id];
- if(state.user){
- state.chosenTown=!!mine8().length;state.townId=on?id:mine8()[0]||'tuscaloosa';V.sample=false;savePersistedPrefs()
- }else try{localStorage.setItem('nav13places',JSON.stringify(mine8().map(k=>({id:k,name:TOWNS[k].name,state:TOWNS[k].state}))))}catch{}
+ state.chosenTown=!!mine8().length;state.townId=on?id:mine8()[0]||'tuscaloosa';V.sample=false;savePersistedPrefs();
  V.scope='town';V.pos={};V.only='';V.reel=0;
  if(searching8())setView('feed');else renderAll();
- showToast((on?'Following ':'Unfollowed ')+TOWNS[id].name+(on&&!state.user?' on this device':''))
+ showToast((on?'Following ':'Unfollowed ')+TOWNS[id].name)
 }
 function signup13(){
  state.profileMenuOpen=false;renderAuthControls();
- const d=popup8(`<h2>Our Town Weekly</h2><p>Local decisions and meeting highlights every Sunday. Free, no account needed. Unsubscribe anytime.</p>
+ const d=popup8(`<h2>Our Town Weekly</h2><p>See what passed, how the vote went and what’s on the next agenda when available. Free every Sunday. No account needed. Unsubscribe anytime.</p>
  <form class="mail13"><label for="weeklyEmail13">Email address</label><input type="email" id="weeklyEmail13" placeholder="you@example.com" required autocomplete="email" pattern=".+@.+[.].+" maxlength="254"><button class="vprimary">Subscribe free</button></form><small>Mockup only. No email is stored or sent.</small>`);
  d.querySelector('input').focus();d.querySelector('form').onsubmit=e=>{e.preventDefault();guestWeekly13=true;d.close();renderAll();showToast('Weekly on · Preview only, no email sent')};
 }
@@ -11805,7 +11825,13 @@ function next13(place){
  <p>${listed?'Tue, Dec 29, 2026 · 5 PM CT':'Usually Tuesdays at 5 PM CT'}<br><span>City Hall · Council Chambers</span></p><a href="https://www.tuscaloosa.com/meetings" target="_blank" rel="noopener">City schedule →</a>`:`<p>No confirmed date for ${safe8(place)} in this preview.</p>`}</section>`
 }
 function digest13(){
- return `<section class="digest13"><h2>Our Town Weekly</h2><p><span>Local votes and meeting highlights. </span>Free every Sunday. Unsubscribe anytime.</p><div class="vweek">${weeklyButton()}</div></section>`
+ return `<section class="digest13"><h2>Our Town Weekly</h2><p>Votes and upcoming meetings.<br>Free every Sunday. Unsubscribe anytime.</p><div class="vweek">${weeklyButton()}</div></section>`
+}
+function priority14(r){return ({ruralking:4,warehouse10:3,tuscaloosa:2,river10:1})[r.id]||0}
+function topicMatches14(){
+ const selected=new Set((state.user?getFollowedTopicList():[]).map(x=>x.toLowerCase()));
+ const links={'housing & zoning':['housing','zoning'],'housing':['housing & zoning'],'zoning':['housing & zoning'],'taxes and spending':['budget & taxes'],'water and sewer':['water & utilities'],'license plate cameras':['flock cameras']};
+ return r=>[r.topic.toLowerCase(),...(links[r.topic.toLowerCase()]||[])].some(t=>selected.has(t))
 }
 function home13(townPage=false){
  const names=townPage&&V.place?[V.place]:chosen8();
@@ -11813,9 +11839,11 @@ function home13(townPage=false){
  const scope=townPage||!state.user?'town':V.scope;
  const local=scope==='town';
  const list=local?records8.filter(r=>names.length?names.includes(r.place):r.place===place):scoped8(records8);
+ const matches=topicMatches14();
+ list.sort((a,b)=>b.date.localeCompare(a.date)||Number(matches(b))-Number(matches(a))||priority14(b)-priority14(a));
  const n=V.limits[scope]||5;
  const title=local?(names.length>1?'My towns':place):scope==='block'?'My block':'National';
- const head=`<div class="local13"><div>${local&&sample?'<small>Example town</small>':''}<h1>${safe8(title)}</h1></div>${local&&names.length<=1?townControl13(place):''}</div>`;
+ const head=`<div class="local13"><div>${local&&sample?'<small>Example town</small>':''}<h1>${safe8(title)}</h1></div>${local&&sample?`<button class="follow13" onclick="registerTown14()">${state.user?'Set my town':'Register to pick yours'}</button>`:local&&names.length===1?townControl13(place):''}</div>`;
  const note=scope==='block'&&!V.tract?coverage8():'';
  const noRecord=`<section class="vempty">No recorded decisions for ${safe8(title)} in this preview.</section>`;
  const row=names.length>1&&local?'<div class="own13">'+names.map(p=>`<button onclick="setView('town',{place:this.textContent})">${safe8(p)}</button>`).join('')+'</div>':'';
@@ -11824,11 +11852,11 @@ function home13(townPage=false){
  <div class="vmain">${state.user&&!townPage?filters8():''}${head}${row}${note}
  ${list.length?story8(list[0]):note?'':noRecord}
  <div class="small13">${rail}</div>
- ${list.slice(1,n).map(r=>story8(r)).join('')}
+ ${list.slice(1,n).map((r,j)=>(list[j].date!==r.date?'<h2 class=archive14>Earlier examples · '+r.when+'</h2>':'')+compact14(r,matches(r))).join('')}
  ${list.length>n?'<button class="vmore" onclick="more8()">Load more</button>':''}
  </div><div class="wide13">${rail}</div></main>`
 }
-function mine8(){const d=state.user?state.followedTowns:guest13;return Object.keys(d).filter(id=>d[id]&&TOWNS[id])}
+function mine8(){const d=state.user?state.followedTowns:{};return Object.keys(d).filter(id=>d[id]&&TOWNS[id])}
 function townLabel(){return mine8().length>1?'My Towns':'My Town'}
 const following8=r=>mine8().some(id=>group8(id).toLowerCase()===r.place.toLowerCase());
 function scoped8(src){return src.filter(r=>V.scope==='national'||(V.scope==='town'?following8(r):V.tract&&r.tracts.includes(V.tract)))}
@@ -11860,12 +11888,20 @@ function scope8(k){
 }
 const searching8=()=>!!state.searchQuery.trim()||state.searchScope!=='All';
 function saved8(r){return state.savedPosts[r.id]?'Saved':'Save'}
+function compact14(r,matched){
+ return `<article class="vstory compact14" data-id="${r.id}">
+ <div class="body14"><small>${matched?'Following · ':''}${r.topic} · ${r.when}</small>
+ <h2><button onclick="detail8('${r.id}')">${r.title}</button></h2>
+ <div>${r.place} · ${r.body}</div>
+ <div class="out14"><strong>${r.result}</strong><button onclick="play8('${r.id}')">${ico8('play')}${r.recap?'Play recap':r.t?'Watch from '+xClock(r.t):'Play meeting'}</button></div></div>
+  <div class="vactions"><button onclick="detail8('${r.id}')">${ico8('details')}Details</button><button aria-pressed="${!!state.savedPosts[r.id]}" onclick="save8('${r.id}',this)">${ico8('save')}${saved8(r)}</button><button onclick="share8('${r.id}')">${ico8('share')}Share</button><a target="_blank" rel="noopener" href="${r.source||r.url}">Source</a></div></article>`
+}
 function story8(r){
  return `<article class="vstory" data-id="${r.id}">
- <div class="vimage"><img src="${pic8(r.pic)}" alt="${r.cityCredit?safe8(r.cityCredit[1]):''}" decoding="async"><div class="vtop"><span>${ico8(1)} ${r.recap?'Recap':'Meeting'} · Example</span><b>${r.topic}</b>${r.cityCredit?`<a class="cityBy9" href="${r.cityCredit[4]}" target="_blank" rel="noopener" aria-label="City photo by ${r.cityCredit[2]} · View credit" title="City view · ${r.cityCredit[2]}"><span class="wide9">City view · ${r.cityCredit[2]}</span><span class="small9">i</span></a>`:''}</div>
+ <div class="vimage"><img src="${pic8(r.pic)}" alt="${r.cityCredit?safe8(r.cityCredit[1]):''}" decoding="async"><div class="vtop"><span>${ico8(1)} ${r.recap?'Recap':'Meeting'} · Example</span><b>${topicMatches14()(r)?'Following · ':''}${r.topic}</b>${r.cityCredit?`<a class="cityBy9" href="${r.cityCredit[4]}" target="_blank" rel="noopener" aria-label="City photo by ${r.cityCredit[2]} · View credit" title="City view · ${r.cityCredit[2]}"><span class="wide9">City view · ${r.cityCredit[2]}</span><span class="small9">i</span></a>`:''}</div>
  <div class="vtitle"><h2><button onclick="detail8('${r.id}')">${r.title}</button></h2>
  <button class="vby" onclick="browse8('${r.id}')">${r.place} · ${r.body} · ${r.when}</button>
- <div class="vresult"><strong>${r.result}</strong><button onclick="play8('${r.id}')">${ico8('play')} ${r.recap?'Play recap':r.t?'Meeting · '+xClock(r.t):'Play meeting'}</button></div></div></div>
+ <div class="vresult"><strong>${r.result}</strong><button onclick="play8('${r.id}')">${ico8('play')} ${r.recap?'Play recap':r.t?'Watch from '+xClock(r.t):'Play meeting'}</button></div></div></div>
  <div class="vactions"><button onclick="detail8('${r.id}')">${ico8('details')}Details</button><button aria-pressed="${!!state.savedPosts[r.id]}" onclick="save8('${r.id}',this)">${ico8('save')}${saved8(r)}</button><button onclick="share8('${r.id}')">${ico8('share')}Share</button><a target="_blank" rel="noopener" href="${r.source||r.url}">Source</a></div></article>`
 }
 function save8(id,b){state.savedPosts[id]=!state.savedPosts[id];savePersistedPrefs();b.innerHTML=ico8('save')+saved8(by8(id));b.setAttribute('aria-pressed',!!state.savedPosts[id]);if($8('saved9'))$8('saved9').textContent=records8.filter(x=>state.savedPosts[x.id]).length||'';showToast(state.savedPosts[id]?'Decision saved':'Removed from saved decisions');renderNav()}
@@ -11879,7 +11915,7 @@ function detail8(id){
  ${q?`<button class="q8" onclick="play8('${id}',true)">“${q[1]}” · Open recording</button>`:''}
  <p><button class="vprimary" onclick="play8('${id}')">${ico8('play')} Play recording</button></p>
  <a target="_blank" href="${r.url}">Recording ↗</a> · <a target="_blank" href="${r.source||'https://www.communityone.com/decisions/'+r.key}">Source record ↗</a>
- ${r.cityCredit?`<p class="photoBy9"><a target="_blank" rel="noopener" href="${r.cityCredit[4]}">${r.cityCredit[1]} · ${r.cityCredit[2]}</a> · ${r.cityCredit[3]==='public domain'?'Public domain':`<a target="_blank" href="https://creativecommons.org/licenses/${r.cityCredit[3].includes('SA')?'by-sa/3.0':'by/2.0'}/">${r.cityCredit[3]}</a>`} · Cropped for display</p>`:''}${excerpt8(r)}<h3>From this meeting</h3>${rows8([...records8,...xMore].filter(a=>a.v===r.v&&a!==r&&a.id!=="ruralking"&&!(r.id==="ruralking"&&a.id==="king10")))||'<p>No other decisions in this preview.</p>'}`);
+ ${r.cityCredit?`<p class="photoBy9"><a target="_blank" rel="noopener" href="${r.cityCredit[4]}">${r.cityCredit[1]} · ${r.cityCredit[2]}</a> · ${r.cityCredit[3]==='public domain'?'Public domain':`<a target="_blank" href="https://creativecommons.org/licenses/${r.cityCredit[3].includes('SA')?'by-sa/3.0':'by/2.0'}/">${r.cityCredit[3]}</a>`} · Cropped for display</p>`:''}${excerpt8(r)}<h3>From this meeting</h3>${rows8(records8.filter(a=>a.v===r.v&&a!==r&&a.id!=="ruralking"&&!(r.id==="ruralking"&&a.id==="king10")))||'<p>No other decisions in this preview.</p>'}`);
  d.addEventListener('click',e=>{if(e.target.closest('.vrow'))d.close()})
 }
 function rows8(list){return list.map(r=>`<button class="vrow" onclick="detail8('${r.id}')"><small>${r.place} · ${r.when}</small>${r.title}</button>`).join('')}
@@ -11934,6 +11970,8 @@ addMoment('warehouse10','tuscaloosa',1620,'City approves a $1.5 million warehous
 addMoment('generator10','bcc5edc4',684,'Generator for the Municipal Building','City property','Approved','Resolution 2026-149 authorizes up to $125,000 for the generator.',cityMinutes);
 addMoment('light10','bcc5edc4',1294,'New LED street light on Knowles Road','Street lights','Approved','The council approved a new light on Knowles Road under resolution 2026-152.',cityMinutes);
 addMoment('appointment10','tuscaloosa',1683,'Council president appointed to animal shelter advisory committee','Appointments','Approved 7–0','The council appointed Raevan Howard to the advisory committee.',citySource);
+records8.push(...xMore.filter(r=>r.id!=='king10'));
+records8.sort((a,b)=>b.date.localeCompare(a.date));
 const xAll=[...clips8,...xMore].sort((a,b)=>b.date.localeCompare(a.date)||a.clip-b.clip)
 const xSites={
  tuscaloosa:['12th Avenue','12th Avenue near 15th Street',33.198962,-87.55379],
@@ -12137,14 +12175,14 @@ renderAlertsModal=()=>{
  $8('alerts-modal-body').innerHTML=a?(rows8(l)||'Select Save on a decision to keep it here.'):'<div class="vweek">'+weeklyButton()+'</div>';
  $8('alerts-modal-body').onclick=e=>{if(e.target.closest('button'))closeAlertsModal()}
 }
-openUxModal=()=>popup8('<h2>Version 13</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
+openUxModal=()=>popup8('<h2>Version 14</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
 openMissionPage=()=>setView('mission');exitMissionPage=()=>history.state?.nav8?history.back():setView('feed');
 history.scrollRestoration='manual';
 function route8(v,opts={}){V.xPick=null;
  if(v==='feed'&&state.view==='reels'&&!mine8().length&&V.scope==='national')V.scope='town';state.view=v;state.profileMenuOpen=false;state.searchQuery='';state.searchScope='All';V.place=opts.place||'';if(v==='reels'){if(V.scope==='town'&&!mine8().length)V.scope='national';V.only=opts.clip||'';V.reel=Math.max(0,queue8().findIndex(x=>x.id===opts.clip))}if(v==='maps'){V.mapMode='local';V.topic='';V.us=(V.place||chosen8()[0]||'AL').slice(-2)}
  syncSearchInputs();showSearchHints(false);renderAll();scroll8(v==='feed'?V.pos[V.scope]||0:0)
 }
-setView=(v,opts={})=>{
+setView=(v,opts={})=>{if(v==='town'&&!opts.place&&!state.user)return registerTown14();
  remember8();history.pushState({nav8:true,v,opts},'',location.pathname+location.search+(v==='feed'?'':'#'+v));route8(v,opts)
 }
 function sync13(){
