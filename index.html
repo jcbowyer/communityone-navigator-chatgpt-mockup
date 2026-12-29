@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>CommunityOne Navigator · Version 10</title>
+<title>CommunityOne Navigator · Version 11</title>
 <meta name="description" content="Explore local government meetings, votes and decisions in the CommunityOne Navigator interactive mockup.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23fff' stroke='%230d9488' stroke-width='2'/%3E%3Cg fill='%230f766e'%3E%3Cpath transform='translate(9.200 21.537) scale(0.013000 -0.013000)' d='M316 -12Q176 -12 108.5 82.5Q41 177 41 349Q41 521 108.5 615.5Q176 710 316 710Q370 710 411.5 695.5Q453 681 483.0 655.0Q513 629 532.5 592.0Q552 555 563 509L423 475Q417 500 409.0 521.0Q401 542 388.5 557.0Q376 572 357.5 580.5Q339 589 313 589Q252 589 226.5 541.5Q201 494 201 410V288Q201 204 226.5 156.5Q252 109 313 109Q365 109 388.5 141.0Q412 173 423 223L563 189Q552 143 532.5 106.0Q513 69 483.0 42.5Q453 16 411.5 2.0Q370 -12 316 -12Z'/%3E%3Cpath transform='translate(17.000 21.537) scale(0.013000 -0.013000)' d='M94 0V121H282V589H273L131 403L35 478L202 698H432V121H580V0Z'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2253,6 +2253,25 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
 .xmodal kbd{color:#a1b4b6;font:13px monospace;border:1px solid #475658;border-radius:5px;padding:3px 6px}
 @container(max-width:740px){.xmodal kbd{display:none}}
 .vtags button:last-child{white-space:nowrap}.vtags{gap:4px}.vtags button.xchip{overflow-wrap:anywhere;font-size:13px}
+</style><style>body:has(#auth-modal:not(.hidden),#followSetup[open]){overflow:hidden}
+#auth-modal>div{max-height:94dvh}
+#form11{display:grid;gap:8px;font-size:16px;font-weight:700}
+#account11{width:100%;border:1px solid #a8a29e;border-radius:10px;padding:10px 12px;font-weight:400;min-height:46px}
+#form11 p{font-size:13px;color:#57534e;font-weight:400;line-height:1.35}
+#auth-modal-body .or11{display:flex;align-items:center;gap:12px;color:#78716c;font-size:14px;margin:9px 0 -9px}
+.or11:before,.or11:after{content:"";height:1px;background:#e7e5e4;flex:1}
+#followSetup{padding:20px 20px 0;max-height:94dvh;overscroll-behavior:contain;width:min(470px,95vw)}
+#followSetup .digest11{cursor:pointer;display:flex;align-items:flex-start;gap:10px;padding:13px;background:#fafaf9;border:1px solid #d6d3d1;border-radius:14px;margin-top:18px;line-height:1.3}
+#followSetup .digest11:has(:checked){background:#f0fdfa;border-color:#0f766e}
+#followSetup #weekly11{width:20px;height:20px;flex:none;accent-color:#0f766e;padding:0;margin:1px 0 0}
+.digest11 small{display:block;color:#57534e;font-weight:400;overflow-wrap:anywhere;font-size:14px;margin-top:4px}
+#status11{color:#115e59;font-weight:600;font-size:13px}
+.actions11{display:flex;gap:10px;position:sticky;bottom:0;background:white;padding:14px 0 max(16px,env(safe-area-inset-bottom));z-index:2}
+#followSetup #pickedTopics button[aria-pressed=true]:before{content:"✓ "}
+#followSetup #pickedPlaces:not(:empty){margin-bottom:8px}
+#placeOptions{max-height:145px;overflow:auto}
+#followSetup input:focus-visible,#account11:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+@media(max-width:480px){#auth-modal{padding:10px}#followSetup{padding:16px 15px 0}#followSetup #pickedTopics button{padding:7px 10px}#auth-modal-body{padding:16px}}
 </style></head>
 <body>
 
@@ -2516,7 +2535,7 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
   </div>
 
   <!-- Modal: Sign in / Register (Matches communityone.com OAuth flow — no separate Create Account page) -->
-  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] flex items-center justify-center p-4" onclick="if(event.target===this) closeAuthModal()">
+  <div id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle11" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] flex items-center justify-center p-4" onclick="if(event.target===this) closeAuthModal()">
     <div class="w-full max-w-[400px] bg-white rounded-2xl shadow-2xl border border-[#e7e5e4] overflow-hidden max-h-[92vh] flex flex-col">
       <div class="px-5 py-4 border-b border-[#e7e5e4] flex items-center justify-between gap-3 bg-[#fafaf9]">
         <div style="display:flex;align-items:center;gap:10px;color:#1c1917">
@@ -3810,6 +3829,17 @@ state.searchQuery=val.replace(/[<>"&]/g,'');
     openAuthModal();
   }
 
+  // Email registration is simulated. Email profiles live only in this tab's memory.
+  const emailProfiles11=new Map();
+  const emailProfile11=()=>state.user?.provider==='Email';
+  function accountEmail11(form){
+    const address=form.elements.address.value.trim().toLowerCase();
+    if(!form.reportValidity())return;
+    const first=!emailProfiles11.has(address);
+    const profile={provider:'Email',email:address,shortName:'Member',name:'Navigator member',initials:(address.split('@')[0].replace(/[^a-z0-9]/g,'').slice(0,2)||'ME').toUpperCase()};
+    if(first)emailProfiles11.set(address,{});
+    signInWithProvider('Email',state.pendingWeeklyTownId,profile,first);
+  }
   const PREFS_STORAGE_KEY = 'c1_navigator_prefs_v8';
   const DONATE_URLS = {
     zeffy: 'https://www.zeffy.com/en-US/donation-form/your-town-is-deciding-are-you-in-the-room',
@@ -3817,6 +3847,7 @@ state.searchQuery=val.replace(/[<>"&]/g,'');
   };
 
   function loadPersistedPrefs() {
+    if(emailProfile11())return;
     try {
       const raw = localStorage.getItem(PREFS_STORAGE_KEY);
       if (!raw) return;
@@ -3836,6 +3867,10 @@ state.searchQuery=val.replace(/[<>"&]/g,'');
   }
 
   function savePersistedPrefs() {
+    if(emailProfile11()){
+      emailProfiles11.set(state.user.email,structuredClone({accountTown:state.chosenTown?state.townId:null,followedTowns:state.followedTowns,followedTopics:state.followedTopics,followedStates:state.followedStates,weeklySubscribedTowns:state.weeklySubscribedTowns,tract:V.tract}));
+      return;
+    }
     try {
       localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({
         accountTown:state.user ? (state.chosenTown?state.townId:null) : readFollowPrefs().accountTown,
@@ -4358,6 +4393,7 @@ const showBar=false;
   ========================= */
   function switchFollowSession(){V.xPick=null;
     const saved=readFollowPrefs();
+    state.weeklySubscribedTowns={...saved.weeklySubscribedTowns};
     state.browseTownId=null;
     state.chosenTown=!!(state.user&&saved.accountTown&&TOWNS[saved.accountTown]);
     state.townId=state.chosenTown?saved.accountTown:'tuscaloosa';
@@ -4366,13 +4402,14 @@ const showBar=false;
     state.followedTopics=state.user ? saved.followedTopics||{} : {};
     state.followedTowns=state.user ? saved.followedTowns||{} : {};
     if(V.sample&&!state.chosenTown){state.townId='tuscaloosa';state.chosenTown=true;state.followedTowns={tuscaloosa:true}}
-    V.scope=state.chosenTown?'town':'national';V.pos={};V.reel=0;V.only='';V.tract=state.user?localStorage.getItem('nav8tract')||'':'';
+    V.scope=state.chosenTown?'town':'national';V.pos={};V.reel=0;V.only='';V.tract=emailProfile11()?saved.tract||'':state.user?localStorage.getItem('nav8tract')||'':'';
     state.followedStates=state.user ? saved.followedStates||{} : {};
     state.tuneOpen=false;
     state.reelTab='for_you';
     document.querySelector('#followSetup')?.close();
   }
   function readFollowPrefs(){
+    if(emailProfile11())return emailProfiles11.get(state.user.email)||{};
     try{return JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY))||{}}catch{return {}}
   }
   const followChoices=['Data centers','Flock cameras','Street lights','Housing & Zoning','Water & Utilities'];
@@ -4384,20 +4421,20 @@ const showBar=false;
     d.id='followSetup';
     d.setAttribute('aria-labelledby','followHeading');
     d.innerHTML=`<h2 id="followHeading" class="font-editorial text-2xl font-bold">${first?'Make Navigator yours':'Towns and topics'}</h2>
-    <p class="text-sm text-stone-600 mt-1">Follow one or more towns. Topics are optional. Weekly email is separate.</p>
-    <p id="weeklyStatus" class="font-bold text-teal-800"></p>
-    <label for="followSearch">Towns</label>
+    <p class="text-sm text-stone-600 mt-1">All choices are optional. You can change them in your profile.</p>
+    
+    <label for="followSearch">Towns to follow</label>
     <div id="pickedPlaces"></div>
     <input id="followSearch" type="search" autocomplete="off" placeholder="City, county, or ZIP" aria-label="Search for your town">
     <div id="placeOptions"></div>
-    <fieldset><legend>Topics you follow</legend><div id="pickedTopics"></div></fieldset>
-    <div class="flex gap-2 mt-5"><button id="cancelFollows" class="c1-btn-outline">${first?'Skip':'Cancel'}</button><button id="applyFollows" class="c1-btn-primary flex-1">Save preferences</button></div>`;
+    <fieldset><legend>Topics to follow</legend><div id="pickedTopics"></div></fieldset>
+    <label class="digest11" for="weekly11"><input id="weekly11" type="checkbox" ${weeklyOn('weekly')?'checked':''}><span>Subscribe to Our Town Weekly<small>Sunday highlights from local meetings and votes, sent to <b>${safe8(state.user.email)}</b>.</small><small id="status11"></small></span></label>
+    <div class="actions11"><button id="cancelFollows" class="c1-btn-outline">${first?'Skip':'Cancel'}</button><button id="applyFollows" class="c1-btn-primary flex-1">${first?'Finish setup':'Save preferences'}</button></div>`;
     document.body.append(d);
     const el=id=>d.querySelector('#'+id);
-    if(weeklyId){
-      el('weeklyStatus').textContent='Weekly is on. ';
-      button('weeklyStatus','Turn it off',()=>{weekly8(false);el('weeklyStatus').textContent='Weekly is off.'}).className='underline';
-    }
+    const weekly=el('weekly11'),wasOn=weeklyOn('weekly');
+    const updateStatus=()=>el('status11').textContent=weekly.checked?(wasOn?'Weekly is on · Uncheck to turn it off':'Selected · Preview only, no email sent'):(wasOn?'Save to turn it off':'Optional · Preview only');
+    weekly.onchange=updateStatus;updateStatus();
     const towns={...state.followedTowns},topics={...state.followedTopics};
     const search=el('followSearch');
     let latest=state.chosenTown?state.townId:null;
@@ -4436,13 +4473,13 @@ const showBar=false;
         search.focus();
         el('placeOptions').prepend(Object.assign(document.createElement('p'),{textContent:'Choose a town below or clear your search.'}));return
       }
-      state.followedTopics=topics;state.followedTowns=towns;
+      state.followedTopics=topics;state.followedTowns=towns;state.weeklySubscribedTowns.weekly=weekly.checked;
       state.chosenTown=!!latest;V.scope=latest?'town':'national';V.pos={};state.townId=latest||'tuscaloosa';state.browseTownId=null;
       state.reelIndex=0;state.feedLimit=4;
-      savePersistedPrefs();d.close();refreshWeekly();showToast('Town and topic preferences saved');
+      V.reel=0;V.only='';V.xPick=null;savePersistedPrefs();d.close();refreshWeekly();showToast(weekly.checked?'Preferences saved · Weekly on (preview)':wasOn?'Preferences saved · Weekly off':'Preferences saved');
     };
     d.onclose=()=>d.remove();
-    d.showModal();el('cancelFollows').focus({preventScroll:true});
+    d.tabIndex=-1;d.showModal();d.focus({preventScroll:true});
   }
   function setPreviewAuthState(signedIn) {
     closeAuthModal();state.user = signedIn ? { ...DEMO_USER } : null;V.sample=signedIn;
@@ -4473,17 +4510,18 @@ const showBar=false;
     state.profileMenuOpen = false;
     document.getElementById('auth-modal').classList.remove('hidden');
     renderAuthModal();
-    document.querySelector("#auth-modal-body button")?.focus({preventScroll:true});
+    renderAuthControls();document.getElementById('authTitle11').setAttribute('tabindex','-1');document.getElementById(matchMedia('(pointer:coarse)').matches?'authTitle11':'account11').focus({preventScroll:true});
   }
 
   function closeAuthModal() {
+    document.getElementById('auth-modal-body').replaceChildren();
     state.pendingWeeklyTownId = null;
     state.authContextMsg = '';
     document.getElementById('auth-modal').classList.add('hidden');
   }
 
-  function signInWithProvider(provider = 'Google',weeklyId=null) {
-    state.user = { ...DEMO_USER, provider };V.sample=false;
+  function signInWithProvider(provider = 'Google',weeklyId=null,profile=null,first=false) {
+    state.user = profile||{ ...DEMO_USER, provider };V.sample=false;
     switchFollowSession();
     state.profileMenuOpen = false;
     state.reelWeeklyOpen = false;
@@ -4493,11 +4531,12 @@ const showBar=false;
     state.pendingWeeklyTownId = null;
     state.authContextMsg = '';
     document.getElementById('auth-modal').classList.add('hidden');
-    if(pendingTownId)weekly8(true);
+    document.getElementById('auth-modal-body').replaceChildren();
+    if(pendingTownId&&!weeklyOn('weekly'))weekly8(true);
     else {refreshWeekly();showToast('Signed in to the local preview · '+provider)}
     try{
-      if(localStorage.getItem('navigator-follow-v8')&&!state.resumeSetup)return;state.resumeSetup=false;
-      localStorage.setItem('navigator-follow-v8','1');
+      if((profile?!first:localStorage.getItem('navigator-follow-v11'))&&!state.resumeSetup)return;state.resumeSetup=false;
+      if(!profile)localStorage.setItem('navigator-follow-v11','1');
     }catch{}
     editFollows(true,pendingTownId);
   }
@@ -4533,19 +4572,25 @@ const showBar=false;
     const body = document.getElementById('auth-modal-body');
     if (!body) return;
     const town = state.pendingWeeklyTownId ? {id:state.pendingWeeklyTownId} : TOWNS[state.townId];
-    const heading = state.pendingWeeklyTownId ? 'Sign in for Our Town Weekly' : 'Sign in / Register';
+    const heading = state.pendingWeeklyTownId ? 'Sign in for Our Town Weekly' : 'Sign in or register';
     const benefitMsg=state.pendingWeeklyTownId
       ? "Register or log in first. The weekly email goes to that account's email."
-      : 'Signing in does not turn on Our Town Weekly.';
+      : 'New here? Choose towns, topics and an optional Sunday newsletter after you register.';
 
     body.innerHTML = `
       <div class="space-y-1">
-        <h2 class="font-editorial font-bold text-2xl text-[#1c1917]">${heading}</h2>
+        <h2 id="authTitle11" class="font-editorial font-bold text-2xl text-[#1c1917]">${heading}</h2>
         <p class="text-sm text-[#57534e]">${benefitMsg}</p>
       </div>
 
+      <form id="form11" onsubmit="event.preventDefault();accountEmail11(this)">
+        <label for="account11">Account email</label>
+        <input type="email" id="account11" name="address" autocomplete="email" maxlength="254" placeholder="you@example.com" required pattern=".+@.+[.].+" title="Enter an email like you@example.com">
+        <button class="c1-btn-primary w-full" type="submit">Continue with email →</button>
+        <p>Preview only. Try a sample email. No messages are sent and the email profile resets on reload.</p>
+      </form>
+      <div class="or11">or</div>
       <div class="space-y-2.5 pt-1">
-
         ${OAUTH_PROVIDERS.map(p => `
           <button type="button" onclick="signInWithProvider('${p.name}',${state.pendingWeeklyTownId?`'${town.id}'`:'null'})" class="c1-btn-outline w-full !min-h-[44px] !justify-start !px-4 gap-3">
             ${p.icon}
@@ -4554,7 +4599,7 @@ const showBar=false;
           </button>`).join('')}
       </div>
 
-      <p class="previewLabel">Preview only · No account is created and no email is sent.</p>
+      
 
 
 
@@ -4562,7 +4607,7 @@ const showBar=false;
 
 
 
-      <div class="mobile-block pt-4 mt-2 border-t border-[#e7e5e4]">${renderMobileAccountFooter()}</div>`;
+      `;
   }
 
   function renderGuestAuthMenuHtml() {
@@ -4571,13 +4616,14 @@ const showBar=false;
       <div id="profile-menu-popover" role="menu" aria-label="Register or login menu" onclick="event.stopPropagation()" class="absolute right-0 top-12 w-[280px] max-w-[calc(100vw-24px)] max-h-[min(78vh,540px)] overflow-y-auto bg-white border border-[#e7e5e4] rounded-2xl shadow-[0_14px_36px_rgba(15,23,42,0.14)] z-50 text-left">
         <div class="p-2.5 space-y-1.5 bg-[#fafaf9]/70">
 <div class="px-2 text-xs font-bold text-stone-600">Sign in / Register</div>
+          <button class="c1-btn-primary w-full gap-2" onclick="openAuthModal()">${ico8('mail')} Continue with email</button>
           ${OAUTH_PROVIDERS.map(p => `
             <button type="button" onclick="signInWithProvider('${p.name}')" class="w-full min-h-[44px] px-3 rounded-[10px] bg-white hover:bg-[#f0fdfa] border border-[#d6d3d1] hover:border-[#0d9488] text-sm font-semibold text-[#1c1917] flex items-center gap-2.5 transition cursor-pointer">
               ${p.icon}
               <span class="flex-1 text-left">${p.name}</span>
               <span class="text-xs text-[#78716c]">→</span>
             </button>`).join('')}
-<p class="previewLabel">Set your town and follow topics after sign-in. Preview only · no account is created and no email is sent.</p>
+<p class="previewLabel">Choose towns, topics and Weekly at registration. Preview only.</p>
         </div>
         <div class="border-t border-[#e7e5e4] p-1.5 space-y-0.5 text-sm bg-white">
           <button type="button" onclick="state.profileMenuOpen=false;renderAuthControls();openAlertsModal('saved')" class="w-full min-h-[40px] text-left px-3 py-2 rounded-lg hover:bg-[#f5f5f4] font-semibold text-[#1c1917] flex items-center justify-between bg-transparent border-0 cursor-pointer">
@@ -4608,7 +4654,7 @@ const showBar=false;
           <div style="width:40px;height:40px;border-radius:50%;border:2px solid #0d9488;background:#f0fdfa;display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;color:#0f766e;flex-shrink:0">${state.user.initials}</div>
           <div class="min-w-0">
             <div class="font-bold text-sm text-[#1c1917] truncate">${state.user.name}</div>
-            <div class="text-xs text-[#57534e] truncate">${state.user.email}</div>
+            <div class="text-xs text-[#57534e] truncate">${safe8(state.user.email)}</div>
             <div class="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-[#0f766e]">
               <span class="w-1.5 h-1.5 rounded-full bg-[#0d9488]"></span>
               <span>${state.chosenTown?town.name+', '+town.state:'National'}${state.user.provider ? ' · ' + state.user.provider : ''}</span>
@@ -11530,7 +11576,7 @@ function contactPanel(){
  <form hidden id="draftContact"><label for="helpNote">Message preview · nothing will be sent</label><textarea id="helpNote" required maxlength="800" rows="3" placeholder="Question or feedback"></textarea>
  <button type="submit" class="helpAction">Preview message</button><div role="status"></div></form></section>
  <section><h3>Ask the meeting chat</h3>
- ${!state.user?`<p>Sign in to ask about local votes and meeting records. This preview uses a sample profile.</p>${OAUTH_PROVIDERS.map((p,j)=>`<button class="helpProvider" data-provider="${j}">${p.icon} Sign in with ${p.name}</button>`).join('')}`:
+ ${!state.user?`<p>Sign in to ask about local votes and meeting records.</p><button class="helpProvider" id="chatEmail11">Sign in with email</button>${OAUTH_PROVIDERS.map((p,j)=>`<button class="helpProvider" data-provider="${j}">${p.icon} Sign in with ${p.name}</button>`).join('')}`:
  `<p>Signed in as ${state.user.shortName} · Local preview</p><label for="chatMeeting">Meeting</label><select id="chatMeeting"><option value="tuscaloosa">Tuscaloosa · 12th Avenue zoning</option><option value="greer">Greer · License plate readers</option><option value="phenix">Phenix City · Street lights</option></select>
  <div id="chatHistory" aria-live="polite"></div><div class="askExamples"><button>What passed?</button><button>Who voted yes?</button><button>Where?</button></div>
  <form id="askLocal"><label for="askText">Ask a question</label><div class="askRow"><input id="askText" required maxlength="200" autocomplete="off" placeholder="Ask about this meeting"><button class="helpAction">Ask</button></div></form>`}
@@ -11541,6 +11587,18 @@ function contactPanel(){
   const line=e.currentTarget.querySelector('[role=status]')
   line.textContent='To support@communityone.com · Preview only, not sent.\n'+chat.querySelector('#helpNote').value
  }
+ if(!state.user)chat.querySelector('#chatEmail11').onclick=()=>{
+   const draft=chat.querySelector('textarea').value;
+   chat.close();openAuthModal();
+   const modal=document.getElementById('auth-modal');
+   const observer=new MutationObserver(()=>{
+    if(!modal.classList.contains('hidden'))return;
+    observer.disconnect();
+    const resume=()=>{contactPanel();if(draft){chat.querySelector('textarea').value=draft;chat.querySelector('#draftContact').hidden=false}};
+    const setup=document.querySelector('#followSetup[open]');
+    if(setup)setup.addEventListener('close',resume,{once:true});else resume();
+   });observer.observe(modal,{attributes:true,attributeFilter:['class']})
+ };
  for(const btn of chat.querySelectorAll('[data-provider]'))btn.onclick=()=>{
   const draft=chat.querySelector('textarea').value
   signInWithProvider(OAUTH_PROVIDERS[Number(btn.dataset.provider)].name)
@@ -11697,7 +11755,7 @@ function coverage8(){
  if(V.scope==='town'&&!mine8().length)return setupPrompt8()
  return ''
 }
-function tract8(code){if(!state.user||!/^([0-9]{11})?$/.test(code))return;localStorage.setItem('nav8tract',code);V.tract=code;V.reel=0;V.pos.block=0;renderAll()}
+function tract8(code){if(!state.user||!/^([0-9]{11})?$/.test(code))return;V.tract=code;if(emailProfile11())savePersistedPrefs();else localStorage.setItem('nav8tract',code);V.reel=0;V.pos.block=0;renderAll()}
 function setupPrompt8(){return `<section class="vempty"><h2>My Town</h2><p>${state.user?'Follow towns to see their meetings here.':'Sign in or register to set your town.'}</p><button class="vprimary" onclick="setup8()">${state.user?'Manage towns and topics':'Sign in / Register'}</button></section>`}
 function reelMix9(){
  const order=[...V.mix].sort((a,b)=>Number(following8(b))-Number(following8(a)));
@@ -11970,7 +12028,7 @@ renderAlertsModal=()=>{
  $8('alerts-modal-body').innerHTML=a?(rows8(l)||'Select Save on a decision to keep it here.'):'<div class="vweek">'+weeklyButton()+'</div>';
  $8('alerts-modal-body').onclick=e=>{if(e.target.closest('button'))closeAlertsModal()}
 }
-openUxModal=()=>popup8('<h2>Version 10</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
+openUxModal=()=>popup8('<h2>Version 11</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
 openMissionPage=()=>setView('mission');exitMissionPage=()=>history.state?.nav8?history.back():setView('feed');
 history.scrollRestoration='manual';
 function route8(v,opts={}){V.xPick=null;
@@ -12026,8 +12084,19 @@ clearSearch=()=>{clear8();scroll8(V.pos[V.scope]||0)};
 document.addEventListener('click',e=>{
  if(e.target.closest('.vstory .vactions button,.vtitle button,.vmix button'))remember8()
 },true);
+document.addEventListener('keydown',e=>{
+ const modal=document.getElementById('auth-modal');
+ if(modal.classList.contains('hidden'))return;
+ if(e.key==='Escape'){e.stopImmediatePropagation();closeAuthModal()}
+ if(e.key==='Tab'){
+ const items=[...modal.querySelectorAll('button,input,a[href]')].filter(x=>x.getClientRects().length);
+ const end=e.shiftKey?items[0]:items.at(-1);
+ if(document.activeElement===end){e.preventDefault();(e.shiftKey?items.at(-1):items[0]).focus()}
+ }
+},true);
 const initial8=location.hash==='#topic-map'?'reels':location.hash.slice(1);route8(['town','reels','maps','mission','voices'].includes(initial8)?initial8:'feed');
 if(location.hash==='#topic-map')reelBrowse8();
+if(location.hash==='#register'&&!state.user)openAuthModal();
 if(initial8.startsWith('decision/'))detail8(initial8.split('/')[1]);
 
 </script>
