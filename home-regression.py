@@ -125,6 +125,58 @@ def guest_flows(page,url):
     assert page.locator('#weeklyEmail13').is_visible()
     click(page,'.vclose')
 
+def block_checks(page,url):
+    page_at(page,url,'guest')
+    assert page.locator('.blockentry18').count()==0
+    page.goto(url+'?as=guest#block')
+    assert page.locator('.block18 h1').inner_text()=='My Block'
+    assert page.locator('.blockquestions18').count()==0
+    assert page.get_by_role('button',name='Sign in / Register',exact=True).filter(visible=True).count()>=1
+    page_at(page,url,'member')
+    assert above(page,'.membersearch17 input')
+    assert above(page,'.blockentry18')
+    click(page,'.blockentry18')
+    assert page.locator('.block18 h1').inner_text()=='My Block'
+    assert page.locator('.blockquestion18').count()==5
+    assert 'Tuscaloosa, AL' in page.locator('.blocktown18').inner_text()
+    assert page.locator('.blockrecord18').count()==0
+    assert 'No address saved' in page.locator('.blockloc18').inner_text()
+    assert layout_ok(page)
+    for i in range(5):
+        q=page.locator('.blockquestion18').nth(i)
+        q.locator('summary').click()
+        assert q.locator('a:visible').count()>=1
+        assert all(a.startswith('https://') for a in q.locator('a:visible').evaluate_all('a=>a.map(x=>x.href)'))
+        q.locator('summary').click()
+    before=page.evaluate("localStorage.getItem('nav8tract')")
+    page.get_by_role('button',name='Preview an example block in Auburn').click()
+    assert 'Example block · Auburn, AL' in page.locator('.blockexample18').inner_text()
+    assert page.locator('.blockrecord18').count()==2
+    rows=page.locator('.blockrecord18').all_text_contents()
+    assert all('Auburn, AL' in row for row in rows)
+    assert any('Kroger' in row for row in rows)
+    assert any('Noble Hall' in row for row in rows)
+    assert page.evaluate("localStorage.getItem('nav8tract')")==before
+    page.get_by_role('button',name='Exit example').click()
+    assert page.locator('.blockexample18').count()==0
+    assert page.locator('.blockrecord18').count()==0
+    page.get_by_role('button',name='Set location',exact=True).click()
+    page.locator('.blockmanual18 summary').click()
+    page.get_by_role('textbox',name='Census tract GEOID').fill('01081040901')
+    page.get_by_role('button',name='Save tract').click()
+    assert page.locator('.blockrecord18').count()==2
+    assert page.evaluate("localStorage.getItem('nav8tract')")=='01081040901'
+    page.reload()
+    assert page.locator('.blockrecord18').count()==2
+    assert '01081040901' in page.locator('.blockloc18').inner_text()
+    page.get_by_role('button',name='Change',exact=True).click()
+    page.get_by_role('button',name='Clear saved tract').click()
+    assert page.locator('.blockrecord18').count()==0
+    assert not page.evaluate("localStorage.getItem('nav8tract')")
+    click(page,'.block18>.memberback17')
+    assert page.locator('.member17').is_visible()
+    print('My Block access, five questions, official links, exact tract matching, example isolation, save/clear and Home return passed',page.viewport_size['width'])
+
 def run(page,url,baseline,simulate=False):
     baseurl=urljoin(url,baseline)
     for name,audit in [('guest',guest_checks),('member',member_checks)]:
@@ -135,12 +187,13 @@ def run(page,url,baseline,simulate=False):
         if not all(new.values()) or any(old[k] and not new[k] for k in old):
             raise RuntimeError('Hold release: '+name+' '+str([k for k,v in new.items() if not v]))
     guest_flows(page,url)
+    block_checks(page,url)
     print('Guest search, registration and Weekly passed',page.viewport_size['width'])
 
 def stage(version,directory):
     assert Path('index.html').read_bytes()==Path(f'v{version}.html').read_bytes()
     files=['index.html','versions.html',f'v{version}.html',f'comparison{version}.html','home-regression.py','home-review.json','RELEASE-CHECK.md']
-    files.extend(f'new{version}-{state}-{width}.png' for state in ['guest','member'] for width in [390,1440])
+    files.extend(f'new{version}-{state}-{width}.png' for state in ['guest','member','block','blockexample'] for width in [390,1440])
     assert all(Path(f).is_file() for f in files)
     Path(directory).mkdir()
     for f in files:shutil.copy2(f,directory)
