@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>CommunityOne Navigator · Version 12</title>
+<title>CommunityOne Navigator · Version 13</title>
 <meta name="description" content="Explore local government meetings, votes and decisions in the CommunityOne Navigator interactive mockup.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23fff' stroke='%230d9488' stroke-width='2'/%3E%3Cg fill='%230f766e'%3E%3Cpath transform='translate(9.200 21.537) scale(0.013000 -0.013000)' d='M316 -12Q176 -12 108.5 82.5Q41 177 41 349Q41 521 108.5 615.5Q176 710 316 710Q370 710 411.5 695.5Q453 681 483.0 655.0Q513 629 532.5 592.0Q552 555 563 509L423 475Q417 500 409.0 521.0Q401 542 388.5 557.0Q376 572 357.5 580.5Q339 589 313 589Q252 589 226.5 541.5Q201 494 201 410V288Q201 204 226.5 156.5Q252 109 313 109Q365 109 388.5 141.0Q412 173 423 223L563 189Q552 143 532.5 106.0Q513 69 483.0 42.5Q453 16 411.5 2.0Q370 -12 316 -12Z'/%3E%3Cpath transform='translate(17.000 21.537) scale(0.013000 -0.013000)' d='M94 0V121H282V589H273L131 403L35 478L202 698H432V121H580V0Z'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2287,6 +2287,54 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
 #followSetup{scroll-padding-bottom:86px;scrollbar-width:thin}
 #followSetup .digest11{margin-top:12px}
 @media(max-width:365px){#followSetup .topics12 #pickedTopics button{font-size:14px;padding:6px;gap:5px}}
+</style><style>#app-header :is(#desktop-auth-slot,#mobile-auth-slot)>button[aria-haspopup=menu]{color:#115e59!important;background:none!important;border:none!important;padding:0 3px!important;font-size:14px!important;box-shadow:none!important;font-weight:600!important;white-space:nowrap}
+.donate13,.next13 a,.edit13,.own13 button{color:#0f766e;display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.donate13:hover,.next13 a:hover,.edit13:hover{text-decoration:underline}
+#profile-menu-popover .donate13{padding:0 12px}
+#app-header #desktop-search-form,#mobile-search-bar form{border:1.5px solid #0f766e;border-radius:14px}
+.local13,.tools13{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.local13 h1,.rail13 h2{font:700 33px/1.14 "Playfair Display",Georgia,serif;color:#1c1917}
+.local13 small{display:block;color:#0f766e;text-transform:uppercase;font-size:12px;font-weight:750;letter-spacing:.09em;margin-bottom:3px}
+.stream13{padding-top:20px;margin-bottom:32px}
+.stream13 .vfilters{padding-top:4px;margin-bottom:-5px}
+.follow13{color:#115e59;font-size:15px;font-weight:700;min-height:44px;border:1px solid #78afa9;border-radius:22px;padding:0 16px;white-space:nowrap;background:white}
+.follow13[aria-pressed=true]{background:#e3f6f1}
+.rail13{display:grid;gap:16px}.wide13{padding-top:4px}
+.rail13 section{background:white;border:1px solid #dcdedb;border-radius:16px;padding:21px}
+.rail13 h2{font-size:23px;margin-bottom:12px}.rail13 p{line-height:1.45;color:#57534e;margin-top:5px}
+.rail13 .digest13{background:#f0fdfa;border-color:#aedbd3}
+.digest13 .vweek button,.mail13 button{width:100%;margin-top:14px;min-height:46px}
+.mail13 label{font-weight:700}.mail13 input{display:block;width:100%;border:1px solid #0f766e;border-radius:10px;font-size:16px;padding:12px;margin-top:6px}
+.mail13+small{display:block;margin-top:12px;color:#57534e}
+.small13,.foot13{display:none}.own13{display:flex;gap:18px;overflow:auto;white-space:nowrap}.tools13{border-bottom:1px solid #dededb}.tools13 .vrow{border:0}
+.stream13 .vimage{min-height:326px}.stream13 .vby{color:white}
+.stream13 .vtop{flex-wrap:wrap}
+@container(max-width:960px){.wide13{display:none}.small13{display:block}.stream13{display:block;max-width:660px}.stream13 .vmain{gap:12px}.foot13{display:flex;gap:25px;justify-content:center;padding-bottom:100px}}
+@container(max-width:620px){
+.local13 h1{font-size:23px}.follow13{font-size:14px;padding:0 12px}
+.stream13{padding-top:10px;margin-bottom:16px}.stream13 .vimage{min-height:248px;gap:22px;padding:13px}.stream13 .vtitle h2{font-size:22px}.stream13 .vby{margin:1px 0 3px}.stream13 .vresult button{font-size:13px;padding:0 10px}
+.stream13 .vtop b,.stream13 .vtop span{font-size:11px}
+.rail13{gap:10px}.rail13 section{padding:13px 15px}.rail13 h2{font-size:19px;margin-bottom:5px}.rail13 p,.rail13 strong,.next13 a{font-size:14px}
+.rail13 .next13{position:relative}.rail13 .next13 a{position:absolute;right:12px;top:2px;font-size:13px}
+.digest13 .vweek button{margin-top:9px}
+#app-header .donate13{font-size:14px}#mobile-auth-slot>button[aria-haspopup=menu] svg{display:none}
+#app-header .mobile-only [aria-label="Saved and alerts"]{display:none}
+}
+@media(max-width:760px){#app-header .donate13{font-size:14px}#mobile-auth-slot>button[aria-haspopup=menu] svg{display:none}#app-header .mobile-only [aria-label="Saved and alerts"]{display:none}}
+#app-header form.c1-search-pill{border-color:#38918b!important;background:#fff!important;box-shadow:0 1px 4px #115e5910}
+#app-header form.c1-search-pill:focus-within{outline:2px solid #0f766e}
+#app-header form.c1-search-pill button[type=submit]{background:#0f766e!important;color:white!important;border-radius:9px;margin-right:3px;width:38px;height:36px;display:grid;place-items:center}
+@container(max-width:620px){
+.stream13 .vmain{gap:9px}.stream13 .vimage{min-height:238px;gap:16px}
+.rail13 .next13{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px;padding:8px 13px}
+.rail13 .next13 h2{font-size:17px;margin:0}.rail13 .next13 a{position:static;grid-column:2;grid-row:1/3;font-size:14px}
+.rail13 .next13 p{margin:0;font-size:14px;grid-column:1}.rail13 .next13 strong,.next13 p br,.next13 p span{display:none}
+.rail13 .next13.noDate13 p{grid-column:1/-1}
+.rail13 .digest13{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:2px 5px;padding:12px}
+.rail13 .digest13 h2{margin:0;font-size:17px}.rail13 .digest13 p{grid-column:1;margin:0;line-height:1.3;font-size:13px}
+.digest13 .vweek{grid-column:2;grid-row:1/3}.digest13 .vweek button{margin:0;font-size:14px;padding:0 11px;max-width:150px}
+.digest13 .vweek svg{display:none}.digest13 p span{display:none}
+}
 </style></head>
 <body>
 
@@ -2300,7 +2348,7 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
       <button id="btn-auth-guest" type="button" onclick="setPreviewAuthState(false)" class="px-2 py-1 rounded-full font-semibold transition text-[#d6d3d1] hover:text-white cursor-pointer border-0 bg-transparent">Signed out</button>
       <button id="btn-auth-signedin" type="button" onclick="setPreviewAuthState(true)" class="px-2 py-1 rounded-full font-semibold transition bg-[#0f766e] text-white cursor-pointer border-0">Profile</button>
     </div>
-    <button type="button" onclick="openUxModal()" aria-label="View UX notes" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#292524] hover:bg-[#3f3a36] text-[#5eead4] font-semibold border border-[#3f3a36] transition cursor-pointer">Notes</button><a href="versions.html" class="px-2 text-xs text-white">V9</a>
+    <button type="button" onclick="openUxModal()" aria-label="View UX notes" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#292524] hover:bg-[#3f3a36] text-[#5eead4] font-semibold border border-[#3f3a36] transition cursor-pointer">Notes</button><a href="versions.html" class="px-2 text-xs text-white">V13</a>
   </div>
 
   <!-- Main Interactive App Viewport -->
@@ -2342,7 +2390,7 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1c1917" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute right-2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </div>
             <label for="desktop-search" class="sr-only">Search meetings, decisions, officials, events, towns, topics, or nonprofits</label>
-            <input id="desktop-search" type="text" autocomplete="off" oninput="handleSearchInput(this.value)" onfocus="showSearchHints(true)" placeholder="Search meetings, officials, events..." class="w-full min-w-0 bg-transparent border-0 outline-none text-[14.5px] text-[#0f172a] placeholder:text-[#78716c] pl-3.5 pr-1" />
+            <input id="desktop-search" type="text" autocomplete="off" oninput="handleSearchInput(this.value)" onfocus="showSearchHints(true)" placeholder="Search town, ZIP or meeting" class="w-full min-w-0 bg-transparent border-0 outline-none text-[14.5px] text-[#0f172a] placeholder:text-[#78716c] pl-3.5 pr-1" />
             <button id="desktop-search-clear" type="button" onclick="clearSearch()" aria-label="Clear search" class="hidden text-xs font-bold text-[#78716c] hover:text-[#1c1917] px-2 shrink-0 cursor-pointer bg-transparent border-0">✕</button>
             <button type="submit" aria-label="Run search" class="h-full px-3.5 flex items-center justify-center text-[#44403c] hover:text-[#0f766e] bg-transparent border-0 cursor-pointer shrink-0">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -2380,7 +2428,7 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
           </button>
 
           <!-- Dynamic Sign in / Register Dropdown OR Brand-Ringed Profile Badge -->
-          <div id="desktop-auth-slot" class="relative flex items-center gap-2"></div>
+          <a class="donate13" target="_blank" rel="noopener" href="https://www.zeffy.com/en-US/donation-form/your-town-is-deciding-are-you-in-the-room">Donate</a><div id="desktop-auth-slot" class="relative flex items-center gap-2"></div>
         </div>
       </div>
 
@@ -2401,7 +2449,7 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
               <span id="mobile-hub-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#b91c1c] text-white text-[10px] font-mono-civic font-bold flex items-center justify-center">0</span>
             </button>
             <!-- Mobile Login Dropdown OR #0d9488-Ringed Profile Badge -->
-            <div id="mobile-auth-slot" class="relative flex items-center"></div>
+            <a class="donate13" target="_blank" rel="noopener" href="https://www.zeffy.com/en-US/donation-form/your-town-is-deciding-are-you-in-the-room">Donate</a><div id="mobile-auth-slot" class="relative flex items-center"></div>
           </div>
         </div>
 
@@ -2422,7 +2470,7 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
               </select>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1c1917" stroke-width="2.4" class="pointer-events-none absolute right-1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </div>
-            <input id="mobile-search" type="search" autocomplete="off" oninput="handleSearchInput(this.value)" onfocus="document.getElementById('mobile-search-chips')?.classList.remove('hidden');document.getElementById('search-backdrop')?.classList.remove('hidden')" placeholder="Search records…" class="w-full min-w-0 bg-transparent border-0 outline-none text-sm text-[#0f172a] placeholder:text-[#78716c] pl-3 pr-1" />
+            <input id="mobile-search" type="search" autocomplete="off" oninput="handleSearchInput(this.value)" onfocus="document.getElementById('mobile-search-chips')?.classList.remove('hidden');document.getElementById('search-backdrop')?.classList.remove('hidden')" placeholder="Town, ZIP or meeting" class="w-full min-w-0 bg-transparent border-0 outline-none text-sm text-[#0f172a] placeholder:text-[#78716c] pl-3 pr-1" />
             <button id="mobile-search-clear" type="button" onclick="clearSearch()" aria-label="Clear search" class="hidden text-xs font-bold text-[#78716c] px-2 min-h-[40px] bg-transparent border-0 cursor-pointer">✕</button>
             <button type="submit" aria-label="Search" class="px-3 min-h-[40px] text-[#44403c] bg-transparent border-0 cursor-pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
           </form>
@@ -3322,7 +3370,7 @@ email:'jordan@example.com',
   ];
 
   const SEARCH_PLACEHOLDERS = {
-    All: 'Search meetings, officials, events, towns...',
+    All: 'Search town, ZIP or meeting',
     Officials: 'Search officials',
     Meetings: 'Search meetings',
     Events: 'Search events',
@@ -3712,7 +3760,7 @@ reminders:{},
     const dt = document.getElementById('desktop-search-type');
     const mt = document.getElementById('mobile-search-type');
     const ph = SEARCH_PLACEHOLDERS[state.searchScope] || SEARCH_PLACEHOLDERS.All;
-    const mobilePh = state.searchScope === 'All' ? 'Search records…' : ph;
+    const mobilePh = state.searchScope === 'All' ? 'Town, ZIP or meeting' : ph;
     if (d) {
       if (d.value !== state.searchQuery) d.value = state.searchQuery;
       d.placeholder = ph;
@@ -4415,9 +4463,10 @@ const showBar=false;
     closeTownPicker();
     if(!state.user && state.postConversionDonate?.source==='weekly')state.postConversionDonate=null;
     state.followedTopics=state.user ? saved.followedTopics||{} : {};
-    state.followedTowns=state.user ? saved.followedTowns||{} : {};
+    state.followedTowns=state.user ? {...(saved.followedTowns||{})} : {};
+    if(state.user&&!V.sample&&!state.chosenTown&&Object.keys(guest13).length){state.followedTowns={...guest13};state.townId=Object.keys(guest13)[0];state.chosenTown=true}
     if(V.sample&&!state.chosenTown){state.townId='tuscaloosa';state.chosenTown=true;state.followedTowns={tuscaloosa:true}}
-    V.scope=state.chosenTown?'town':'national';V.pos={};V.reel=0;V.only='';V.tract=emailProfile11()?saved.tract||'':state.user?localStorage.getItem('nav8tract')||'':'';
+    V.scope='town';V.pos={};V.reel=0;V.only='';V.tract=emailProfile11()?saved.tract||'':state.user?localStorage.getItem('nav8tract')||'':'';
     state.followedStates=state.user ? saved.followedStates||{} : {};
     state.tuneOpen=false;
     state.reelTab='for_you';
@@ -4514,7 +4563,7 @@ const showBar=false;
         el('placeOptions').prepend(Object.assign(document.createElement('p'),{textContent:'Choose a town below or clear your search.'}));return
       }
       state.followedTopics=topics;state.followedTowns=towns;state.weeklySubscribedTowns.weekly=weekly.checked;
-      state.chosenTown=!!latest;V.scope=latest?'town':'national';V.pos={};state.townId=latest||'tuscaloosa';state.browseTownId=null;
+      state.chosenTown=!!latest;V.scope='town';V.pos={};state.townId=latest||'tuscaloosa';state.browseTownId=null;
       state.reelIndex=0;state.feedLimit=4;
       V.reel=0;V.only='';V.xPick=null;savePersistedPrefs();d.close();refreshWeekly();showToast(weekly.checked?'Preferences saved · Weekly on (preview)':wasOn?'Preferences saved · Weekly off':'Preferences saved');
     };
@@ -4719,7 +4768,7 @@ const showBar=false;
           <button type="button" onclick="state.profileMenuOpen=false;openAlertsModal('saved')" class="w-full min-h-[40px] text-left px-3 py-2 rounded-lg hover:bg-[#f5f5f4] font-semibold text-[#1c1917] flex items-center justify-between bg-transparent border-0 cursor-pointer">
             <span>Saved Decisions &amp; Alerts</span><span class="text-xs text-[#0f766e] font-bold">→</span>
           </button>
-          <button onclick="setup8()" class="w-full min-h-[44px] px-3 text-left font-bold text-teal-800">Manage towns and topics</button><div class="vweek">${weeklyButton()}</div>
+          <button onclick="setup8()" class="w-full min-h-[44px] px-3 text-left font-bold text-teal-800">Manage towns and topics</button><a class="donate13" target="_blank" rel="noopener" href="https://www.zeffy.com/en-US/donation-form/your-town-is-deciding-are-you-in-the-room">Donate</a><div class="vweek">${weeklyButton()}</div>
           <button type="button" onclick="state.profileMenuOpen=false;openMissionModal()" class="w-full min-h-[40px] text-left px-3 py-2 rounded-lg hover:bg-[#f5f5f4] font-semibold text-[#1c1917] flex items-center justify-between bg-transparent border-0 cursor-pointer">
             <span>About &amp; Mission</span><span class="text-xs text-[#57534e]">501(c)(3)</span>
           </button><button class="hidden md:flex w-full min-h-[44px] items-center px-3 font-semibold" onclick="contactPanel()">Chat &amp; Contact</button>
@@ -5577,7 +5626,7 @@ if(hasFigure(q))feedCardsHtml=`<section class="p-5 bg-white rounded-xl border"><
         // Surface Our Town Weekly + Reels high on mobile right after Decision #1 (hide subscribe card once user searches/explores)
         if (idx === 0) {
           feedCardsHtml += renderInlineMobileReelsShelf(0,5,'Meeting moments','Watch Reels');if (showSubscribePromo || isWeeklySub) {
-            feedCardsHtml += `<div class="inline-mobile-modules hidden">${renderWeeklySignupCard(town, 'inline')}</div>`;
+            feedCardsHtml += `<div class="inline-mobile-modules hidden">${digest13()}</div>`;
           }
           if(!showSubscribePromo && !isWeeklySub)feedCardsHtml += `<div class="quickActions">${weeklyControl(town.id)}</div>`
         }
@@ -11109,11 +11158,11 @@ locateCommunity()
   }
 
   function renderBrandFooter() {
-    return `
+    return `<footer class="foot13"><a class="donate13" target="_blank" rel="noopener" href="https://www.zeffy.com/en-US/donation-form/your-town-is-deciding-are-you-in-the-room">Donate</a><button onclick="contactPanel()">Contact</button><button onclick="setView('mission')">Our mission</button></footer>
       <footer class="desktop-block" style="background:#ffffff;border-top:1px solid #e7e5e4;margin-top:24px">
         <div class="max-w-[1280px] mx-auto px-5 py-6 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-4">
-            <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2"><a class="donate13" target="_blank" rel="noopener" href="https://www.zeffy.com/en-US/donation-form/your-town-is-deciding-are-you-in-the-room">Donate</a>
               <button type="button" onclick="contactPanel()" style="font-size:13px;font-weight:600;color:#57534e;text-decoration:underline;text-underline-offset:2px;background:transparent;border:0;padding:0;cursor:pointer">Chat &amp; Contact</button>
               <button type="button" onclick="openMissionModal()" style="font-size:13px;font-weight:600;color:#57534e;text-decoration:underline;text-underline-offset:2px;background:transparent;border:0;padding:0;cursor:pointer">Our mission</button>
               <button type="button" onclick="showToast('Privacy Policy · CommunityOne never sells resident data')" style="font-size:13px;font-weight:600;color:#57534e;text-decoration:underline;text-underline-offset:2px;background:transparent;border:0;padding:0;cursor:pointer">Privacy Policy</button>
@@ -11229,7 +11278,7 @@ locateCommunity()
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f0fdfa] border border-[#99f6e4] text-[11px] font-bold uppercase tracking-wider text-[#0f766e]">
               501(c)(3) Nonprofit · Nonpartisan
             </div>
-            <h1 class="font-editorial font-extrabold text-3xl sm:text-5xl text-[#1c1917] leading-tight">Our Impact</h1>
+            <h1 class="font-editorial font-extrabold text-3xl sm:text-5xl text-[#1c1917] leading-tight">Our Mission &amp; Impact</h1>
             <p class="text-base sm:text-lg text-[#44403c] leading-relaxed">
               One platform connecting residents, leaders, and funders to what's really happening on the ground.
             </p>
@@ -11244,7 +11293,7 @@ locateCommunity()
           </section>
 
           <!-- Our Mission Editorial Card -->
-          <section id="mission" class="bg-white border border-[#e7e5e4] rounded-[18px] p-6 sm:p-9 space-y-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+          <section id="mission-statement" class="bg-white border border-[#e7e5e4] rounded-[18px] p-6 sm:p-9 space-y-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
             <div class="space-y-1">
               <h2 class="font-editorial font-bold text-2xl sm:text-3xl text-[#1c1917]">Our Mission</h2>
               <p class="text-sm font-bold text-[#0f766e]">CommunityOne: One Map for Every Community</p>
@@ -11720,7 +11769,66 @@ for(const r of records8){
 const by8=id=>records8.find(r=>r.id===id),clips8=records8.filter(r=>r.clip);
 const quotes8=[['d5da6b96','there’s ways to build walking paths around oak trees'],['cdde3819','the short-term rentals just create a turnover of people in and out of the neighborhood.'],['047bc5f5','how do you know if they’re ready for repair?']];
 const group8=id=>TOWNS[id]?.name+', '+TOWNS[id]?.state;
-function mine8(){return state.user?Object.keys(state.followedTowns).filter(id=>state.followedTowns[id]&&TOWNS[id]):[]}
+const example13='Tuscaloosa, AL';
+let guest13={},guestWeekly13=false;
+try{for(const entry of JSON.parse(localStorage.getItem('nav13places')||'[]')){if(entry&&entry.id&&entry.name&&entry.state){ensureTownLoaded(entry);guest13[entry.id]=true}}}catch{}
+function townId13(place){
+ const found=Object.values(TOWNS).find(t=>group8(t.id)===place)||lookupPlaces(place).find(t=>t.name+', '+t.state===place);
+ return found?ensureTownLoaded(found):null
+}
+function townControl13(place){
+ const id=townId13(place);if(!id)return '';
+ const on=mine8().includes(id);
+ return `<button class="follow13" data-town="${safe8(id)}" aria-pressed="${on}" aria-label="${on?'Unfollow':'Follow'} ${safe8(place)}" onclick="follow13(this.dataset.town)">${on?'✓ Following':'+ Follow'}</button>`
+}
+function follow13(id){
+ const dict=state.user?state.followedTowns:guest13;
+ const on=!dict[id];
+ if(on)dict[id]=true;else delete dict[id];
+ if(state.user){
+ state.chosenTown=!!mine8().length;state.townId=on?id:mine8()[0]||'tuscaloosa';V.sample=false;savePersistedPrefs()
+ }else try{localStorage.setItem('nav13places',JSON.stringify(mine8().map(k=>({id:k,name:TOWNS[k].name,state:TOWNS[k].state}))))}catch{}
+ V.scope='town';V.pos={};V.only='';V.reel=0;
+ if(searching8())setView('feed');else renderAll();
+ showToast((on?'Following ':'Unfollowed ')+TOWNS[id].name+(on&&!state.user?' on this device':''))
+}
+function signup13(){
+ state.profileMenuOpen=false;renderAuthControls();
+ const d=popup8(`<h2>Our Town Weekly</h2><p>Local decisions and meeting highlights every Sunday. Free, no account needed. Unsubscribe anytime.</p>
+ <form class="mail13"><label for="weeklyEmail13">Email address</label><input type="email" id="weeklyEmail13" placeholder="you@example.com" required autocomplete="email" pattern=".+@.+[.].+" maxlength="254"><button class="vprimary">Subscribe free</button></form><small>Mockup only. No email is stored or sent.</small>`);
+ d.querySelector('input').focus();d.querySelector('form').onsubmit=e=>{e.preventDefault();guestWeekly13=true;d.close();renderAll();showToast('Weekly on · Preview only, no email sent')};
+}
+function next13(place){
+ const tusc=place===example13;
+ const listed=tusc&&Date.now()<Date.parse('2026-12-29T17:00:00-06:00');
+ return `<section class="next13 ${tusc?"":"noDate13"}"><h2>${tusc?"Next council meeting":"Next meeting"}</h2>${tusc?`<strong>Tuscaloosa City Council</strong>
+ <p>${listed?'Tue, Dec 29, 2026 · 5 PM CT':'Usually Tuesdays at 5 PM CT'}<br><span>City Hall · Council Chambers</span></p><a href="https://www.tuscaloosa.com/meetings" target="_blank" rel="noopener">City schedule →</a>`:`<p>No confirmed date for ${safe8(place)} in this preview.</p>`}</section>`
+}
+function digest13(){
+ return `<section class="digest13"><h2>Our Town Weekly</h2><p><span>Local votes and meeting highlights. </span>Free every Sunday. Unsubscribe anytime.</p><div class="vweek">${weeklyButton()}</div></section>`
+}
+function home13(townPage=false){
+ const names=townPage&&V.place?[V.place]:chosen8();
+ const sample=!names.length,place=names[0]||example13;
+ const scope=townPage||!state.user?'town':V.scope;
+ const local=scope==='town';
+ const list=local?records8.filter(r=>names.length?names.includes(r.place):r.place===place):scoped8(records8);
+ const n=V.limits[scope]||5;
+ const title=local?(names.length>1?'My towns':place):scope==='block'?'My block':'National';
+ const head=`<div class="local13"><div>${local&&sample?'<small>Example town</small>':''}<h1>${safe8(title)}</h1></div>${local&&names.length<=1?townControl13(place):''}</div>`;
+ const note=scope==='block'&&!V.tract?coverage8():'';
+ const noRecord=`<section class="vempty">No recorded decisions for ${safe8(title)} in this preview.</section>`;
+ const row=names.length>1&&local?'<div class="own13">'+names.map(p=>`<button onclick="setView('town',{place:this.textContent})">${safe8(p)}</button>`).join('')+'</div>':'';
+ const rail=`<aside class="rail13">${local?next13(place):''}${digest13()}${state.user?'<button class="edit13" onclick="setup8()">Manage towns and topics →</button>':''}</aside>`;
+ return (!townPage&&!state.user?purpose8:'')+`<main class="vstream stream13">
+ <div class="vmain">${state.user&&!townPage?filters8():''}${head}${row}${note}
+ ${list.length?story8(list[0]):note?'':noRecord}
+ <div class="small13">${rail}</div>
+ ${list.slice(1,n).map(r=>story8(r)).join('')}
+ ${list.length>n?'<button class="vmore" onclick="more8()">Load more</button>':''}
+ </div><div class="wide13">${rail}</div></main>`
+}
+function mine8(){const d=state.user?state.followedTowns:guest13;return Object.keys(d).filter(id=>d[id]&&TOWNS[id])}
 function townLabel(){return mine8().length>1?'My Towns':'My Town'}
 const following8=r=>mine8().some(id=>group8(id).toLowerCase()===r.place.toLowerCase());
 function scoped8(src){return src.filter(r=>V.scope==='national'||(V.scope==='town'?following8(r):V.tract&&r.tracts.includes(V.tract)))}
@@ -11729,25 +11837,15 @@ function ico8(key){return '<svg aria-hidden="true" width="18" height="18" viewBo
 const purpose8='<div class="purpose"><div><span>A nonprofit, nonpartisan navigator for your local government.</span><a href="#mission" onclick="event.preventDefault();setView(\'mission\')">Our mission →</a></div></div>';
 function setup8(){state.profileMenuOpen=false;renderAuthControls();if(state.user)editFollows();else openAuthModal()}
 function weekly8(on){
- if(!state.user)return openAuthModal('weekly');
+ if(!state.user){if(on)return signup13();guestWeekly13=false;renderAll();showToast('Weekly turned off');return}
  if(state.weeklySubscribedTowns.weekly===on)return;
  state.weeklySubscribedTowns.weekly=on;state.profileMenuOpen=false;savePersistedPrefs();renderAll();showToast(on?'Weekly on · Preview only, no email sent':'Weekly turned off')
 }
-function weeklyButton(label='Get the weekly email'){
- return weeklyOn('weekly')?`<button onclick="weekly8(false)">Weekly on · Turn it off</button>`:`<button onclick="weekly8(true)">${ico8('mail')}${label}</button>`
+function weeklyButton(label='Get weekly email'){
+ return (state.user?weeklyOn('weekly'):guestWeekly13)?`<button onclick="weekly8(false)">Weekly on · Turn it off</button>`:`<button onclick="weekly8(true)">${ico8('mail')}${label}</button>`
 }
 focusWeeklySignup=()=>weekly8(true);
-function landing8(){
- return purpose8+`<main class="vlanding">
- <section class="vhero"><img alt="" src="${pic8('birmingham-town')}"><div><h1>What is your local government deciding?</h1><p><span class="introWide9">Search recorded meetings, votes, and quotes from local councils — free, from CommunityOne, a nonprofit.</span><span class="introSmall9">Free access to meetings, votes and quotes.</span></p>
- <form onsubmit="event.preventDefault();searchLanding(this.elements.q.value)"><input type="search" name="q" placeholder="Town, meeting or topic" aria-label="Search towns, meetings or topics" required><button aria-label="Search">${ico8('search')}</button></form>
- <div class="vweek">${weeklyButton()}</div></div></section>
- <button class="vvoices" onclick="setView('voices')"><b>“</b><span>What people say at meetings<small>Hear residents and officials in their own words</small></span>${ico8('arrow')}</button>
- <div class="vquotes">${quoteCards()}</div>
- <div class="vtiles">${[['Reels','birmingham-reel',"setView('reels')",1],['Maps','us-map',"setView('maps')",3],['Weekly email','stillwater-town','weekly8(true)','mail']].map(([name,img,action,icon])=>`<button onclick="${action}"><img src="${pic8(img)}" alt=""><span>${ico8(icon)}${name}</span></button>`).join('')}</div>
- <p class="credits8">Birmingham · Polk540, public domain &nbsp; · &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Downtown_Stillwater.JPG">Stillwater · Fletcherspears</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
- </main>`+renderBrandFooter()
-}
+
 function searchLanding(q){if(!q.trim())return;applyQuickSearch(q.trim(),'All');const input=[$8('mobile-search'),$8('desktop-search')].find(e=>e.offsetWidth);input?.focus();showSearchHints(false)}
 function quoteCards(){return quotes8.map(([id,q])=>{let r=by8(id);return `<button onclick="play8('${id}',true)"><span class="qpic9" aria-hidden="true"><img src="${pic8(r.poster)}" alt="">${ico8('play')}</span><small>${r.topic}</small><q>${q}</q><span class="qmeta9">${r.place} · ${r.when}</span></button>`}).join('')}
 function filters8(){
@@ -11764,10 +11862,10 @@ const searching8=()=>!!state.searchQuery.trim()||state.searchScope!=='All';
 function saved8(r){return state.savedPosts[r.id]?'Saved':'Save'}
 function story8(r){
  return `<article class="vstory" data-id="${r.id}">
- <div class="vimage"><img src="${pic8(r.pic)}" alt="${r.cityCredit?safe8(r.cityCredit[1]):''}" decoding="async"><div class="vtop"><span>${ico8(1)} ${r.recap?'Meeting recap':'Public meeting'}</span><b>${r.topic}</b>${r.cityCredit?`<a class="cityBy9" href="${r.cityCredit[4]}" target="_blank" rel="noopener" aria-label="City photo by ${r.cityCredit[2]} · View credit" title="City view · ${r.cityCredit[2]}"><span class="wide9">City view · ${r.cityCredit[2]}</span><span class="small9">i</span></a>`:''}</div>
+ <div class="vimage"><img src="${pic8(r.pic)}" alt="${r.cityCredit?safe8(r.cityCredit[1]):''}" decoding="async"><div class="vtop"><span>${ico8(1)} ${r.recap?'Recap':'Meeting'} · Example</span><b>${r.topic}</b>${r.cityCredit?`<a class="cityBy9" href="${r.cityCredit[4]}" target="_blank" rel="noopener" aria-label="City photo by ${r.cityCredit[2]} · View credit" title="City view · ${r.cityCredit[2]}"><span class="wide9">City view · ${r.cityCredit[2]}</span><span class="small9">i</span></a>`:''}</div>
  <div class="vtitle"><h2><button onclick="detail8('${r.id}')">${r.title}</button></h2>
  <button class="vby" onclick="browse8('${r.id}')">${r.place} · ${r.body} · ${r.when}</button>
- <div class="vresult"><strong>${r.result}</strong><button onclick="play8('${r.id}')">${ico8('play')} ${r.t?'Play clip':r.recap?'Play recap':'Play meeting'}</button></div></div></div>
+ <div class="vresult"><strong>${r.result}</strong><button onclick="play8('${r.id}')">${ico8('play')} ${r.recap?'Play recap':r.t?'Meeting · '+xClock(r.t):'Play meeting'}</button></div></div></div>
  <div class="vactions"><button onclick="detail8('${r.id}')">${ico8('details')}Details</button><button aria-pressed="${!!state.savedPosts[r.id]}" onclick="save8('${r.id}',this)">${ico8('save')}${saved8(r)}</button><button onclick="share8('${r.id}')">${ico8('share')}Share</button><a target="_blank" rel="noopener" href="${r.source||r.url}">Source</a></div></article>`
 }
 function save8(id,b){state.savedPosts[id]=!state.savedPosts[id];savePersistedPrefs();b.innerHTML=ico8('save')+saved8(by8(id));b.setAttribute('aria-pressed',!!state.savedPosts[id]);if($8('saved9'))$8('saved9').textContent=records8.filter(x=>state.savedPosts[x.id]).length||'';showToast(state.savedPosts[id]?'Decision saved':'Removed from saved decisions');renderNav()}
@@ -11778,7 +11876,7 @@ function detail8(id){
  const r=by8(id)||xMore.find(a=>a.id===id);if(!r)return;
  const q=quotes8.find(x=>x[0]===id);
  const d=popup8(`<small>${r.place} · ${r.when}</small><h2>${r.title}</h2><p>${r.body} · <b>${r.result}</b></p><p>${r.summary}</p>
- ${q?`<button class="q8" onclick="play8('${id}',true)">“${q[1]}” · Play excerpt</button>`:''}
+ ${q?`<button class="q8" onclick="play8('${id}',true)">“${q[1]}” · Open recording</button>`:''}
  <p><button class="vprimary" onclick="play8('${id}')">${ico8('play')} Play recording</button></p>
  <a target="_blank" href="${r.url}">Recording ↗</a> · <a target="_blank" href="${r.source||'https://www.communityone.com/decisions/'+r.key}">Source record ↗</a>
  ${r.cityCredit?`<p class="photoBy9"><a target="_blank" rel="noopener" href="${r.cityCredit[4]}">${r.cityCredit[1]} · ${r.cityCredit[2]}</a> · ${r.cityCredit[3]==='public domain'?'Public domain':`<a target="_blank" href="https://creativecommons.org/licenses/${r.cityCredit[3].includes('SA')?'by-sa/3.0':'by/2.0'}/">${r.cityCredit[3]}</a>`} · Cropped for display</p>`:''}${excerpt8(r)}<h3>From this meeting</h3>${rows8([...records8,...xMore].filter(a=>a.v===r.v&&a!==r&&a.id!=="ruralking"&&!(r.id==="ruralking"&&a.id==="king10")))||'<p>No other decisions in this preview.</p>'}`);
@@ -11805,32 +11903,8 @@ function reelMix9(){
  for(const r of order)if(!seen.has(r.poster)){seen.add(r.poster);pick.push(r)}
  return [...pick,...order.filter(r=>!pick.includes(r))].slice(0,4)
 }
-function rail9(){
- const ids=mine8(),saved=records8.filter(r=>state.savedPosts[r.id]);
- const list=reelMix9().slice(0,2);
- return `<aside class="vaside">
- <section class="vlocal"><h3>${ico8(2)}${townLabel()}</h3>
- ${ids.length?ids.map(id=>`<button class="localLink" onclick="browsePlace8('${id}')"><span>${safe8(group8(id))}</span>${ico8('arrow')}</button>`).join(''):`<button class="localLink" onclick="setup8()">Manage towns ${ico8('arrow')}</button>`}
- <button class="savedLink" onclick="openAlertsModal('saved')">${ico8('save')}Saved decisions <span id="saved9">${saved.length||''}</span></button>
- </section>
- <section class="preview9"><h3>${ico8(1)}Reels<button onclick="setView('reels')">See all →</button></h3>
- ${list.map(r=>`<button class="watch9" data-id="${r.id}" onclick="jump8('${r.id}')"><span><img src="${pic8(r.poster)}" alt="">${ico8('play')}</span><span><small>${r.place}</small>${r.title}</span></button>`).join('')}
- </section>
- <section class="digest9"><h3>Our Town Weekly</h3><p>${weeklyOn('weekly')?'Using your account email. No messages are sent in this preview.':'Catch up on local votes and meeting highlights each Sunday.'}</p><div class="vweek">${weeklyButton()}</div></section>
- <div class="railLinks"><button onclick="setView('voices')">Meeting quotes</button><button onclick="setView('mission')">Our mission</button></div>
- </aside>`
-}
 
-function stream8(){
- const list=scoped8(records8),n=V.limits[V.scope]||5;
- return `<main class="vstream"><div class="vmain">${filters8()}${coverage8()}
- ${list.slice(0,n).map((r,i)=>story8(r)+(i===2?strip8():'')).join('')}
- ${!list.length&&!(V.scope==='block'&&!V.tract)?'<p class="vempty">No matching meeting records in this preview.</p>':''}
- ${n<list.length?'<button class="vmore" onclick="more8()">Load more</button>':list.length?`<p class="vend">You're all caught up.</p>`:''}
- <div class="vweek vmobile">${weeklyButton()}</div></div>
- ${rail9()}</main>`
-}
-function more8(){const y=scroll8();V.limits[V.scope]=(V.limits[V.scope]||5)+5;renderAll();scroll8(y)}
+function more8(){const y=scroll8(),scope=state.view==='town'||!state.user?'town':V.scope;V.limits[scope]=(V.limits[scope]||5)+5;renderAll();scroll8(y)}
 function jump8(id){V.only=id;V.reel=0;setView('reels',{clip:id});play8(id,true)}
 function queue8(){if(V.xPick)return V.xPick.list;return V.only&&!scoped8([...clips8,...xMore]).includes(by8(V.only))?[by8(V.only),...scoped8([...clips8,...xMore])]:scoped8([...clips8,...xMore])}
 function step8(delta){let n=queue8().length;if(!n)return;V.reel=(V.reel+delta+n)%n;renderAll()}
@@ -11839,8 +11913,8 @@ function reel8(){
  return `<main class="vreel">${filters8()}${!r?coverage8()+'<p class="vend">No matching clips here. Try National.</p>':`
  <section id="reel8" style="background-image:linear-gradient(#0008,transparent 33%,#0002 42%,#000e 92%),url(${pic8(r.poster)})">
  <div class="vtags">${V.xPick?`<button class="xchip" onclick="xReset()">${safe8(V.xPick.label)} · ✕ All</button>`:`<span>${r.topic}</span>`}<button onclick="reelBrowse8('Timeline')">${xIcon('Timeline')} Timeline · ${xClock(r.clip)}</button></div>
-  <button class="vplay" aria-label="Play clip" onclick="play8('${r.id}',true)">${ico8('play')}</button>
- <div class="vbottom"><small>${r.place} · ${r.when}</small><h2>${r.title}</h2><p>${r.body} · ${r.result}</p>${xTabs(true)}
+  <button class="vplay" aria-label="Play meeting at ${xClock(r.clip)}" onclick="play8('${r.id}',true)">${ico8('play')}</button>
+ <div class="vbottom"><small>Example · ${r.place} · ${r.when}</small><h2>${r.title}</h2><p>${r.body} · ${r.result}</p>${xTabs(true)}
  <div>${list.length>1?'<button onclick="step8(-1)">← Prev</button>':''}<button onclick="detail8('${r.id}')">Details</button>${list.length>1?`<button onclick="step8(1)">Next →</button>`:'<button onclick="reelBrowse8(\'Timeline\')">Timeline</button>'}</div></div></section>`}
  </main>`
 }
@@ -12016,17 +12090,10 @@ function browse8(id){setView('town',{place:by8(id).place})}
 function browsePlace8(id){setView('town',{place:group8(id)})}
 function look8(id){
  const t=[...getAllDirectoryPlaces(),...townIndex].find(x=>x.id===id);
- if(t){ensureTownLoaded(t);browsePlace8(id)}
+ if(t){ensureTownLoaded(t);browsePlace8(id)}else if(TOWNS[id])browsePlace8(id)
 }
 function chosen8(){return mine8().map(group8)}
-function town8(){
- const names=V.place?[V.place]:chosen8();
- if(!names.length)return setupPrompt8();
- const l=records8.filter(r=>names.includes(r.place));
- return `<main class="vnarrow"><h1>${names.length===1?safe8(names[0]):'My Towns'}</h1>
- ${names.length>1?mine8().map(i=>`<button class="vrow" onclick="browsePlace8('${i}')">${group8(i)} →</button>`).join(''):''}
- <div class="vtown"><button onclick="setView('maps',{place:V.place})">Open map →</button><div class="vweek">${weeklyButton()}</div></div><h3>Meeting decisions</h3>${l.map(story8).join('')||'<p>No recordings for this town in this preview.</p>'}</main>`
-}
+function town8(){return home13(true)}
 function map8(id){setView('maps',{place:by8(id).place})}
 function maps8(){
  const p=V.place||(chosen8().length===1?chosen8()[0]:'');
@@ -12058,7 +12125,7 @@ updateCounts=()=>{
 function results8(){
  const a=matches8(),sc=state.searchScope,q=state.searchQuery;
  const sections=Object.entries(a).filter(([k,v])=>(sc==='All'||sc===k)&&v.length).sort(([k])=>k==='Towns'?-1:0).map(([k,v])=>{
- let html=k==='Towns'?v.map(t=>`<button class="vrow" onclick="look8('${t.id}')">${safe8(t.name)}, ${t.state} →</button>`).join(''):k==='Topics'?v.map(t=>`<button class="vrow" onclick="applyQuickSearch(this.textContent,'Decisions')">${t}</button>`).join(''):k==='Officials'?v.map(n=>`<a class="vrow" href="${greerSource}">${n} · Greer council record ↗</a>`).join(''):k==='Nonprofits'?'<button class="vrow" onclick="setView(\'mission\')">CommunityOne Navigator →</button>':k==='Meetings'?v.map(r=>`<button class="vrow" onclick="detail8('${r.id}')">${r.place} · ${r.body} · ${r.when}</button>`).join(''):v.map(story8).join('');
+ let html=k==='Towns'?v.map(t=>{ensureTownLoaded(t);return `<div class="tools13"><button class="vrow" onclick="look8('${t.id}')">${safe8(t.name)}, ${t.state} →</button>${townControl13(t.name+', '+t.state)}</div>`}).join(''):k==='Topics'?v.map(t=>`<button class="vrow" onclick="applyQuickSearch(this.textContent,'Decisions')">${t}</button>`).join(''):k==='Officials'?v.map(n=>`<a class="vrow" href="${greerSource}">${n} · Greer council record ↗</a>`).join(''):k==='Nonprofits'?'<button class="vrow" onclick="setView(\'mission\')">CommunityOne Navigator →</button>':k==='Meetings'?v.map(r=>`<button class="vrow" onclick="detail8('${r.id}')">${r.place} · ${r.body} · ${r.when}</button>`).join(''):v.map(story8).join('');
  return '<h3>'+k+'</h3>'+html
  }).join('');
  return `<main class="vnarrow"><button onclick="clearSearch()">← Home</button><h1>${safe8(q||sc)}</h1>${hasFigure(q)?figureWarning(q):sections||(sc==='Towns'&&!q?'Enter a town, county or ZIP above.':'No matching records in this preview. Try a town or another topic.')}</main>`
@@ -12070,23 +12137,28 @@ renderAlertsModal=()=>{
  $8('alerts-modal-body').innerHTML=a?(rows8(l)||'Select Save on a decision to keep it here.'):'<div class="vweek">'+weeklyButton()+'</div>';
  $8('alerts-modal-body').onclick=e=>{if(e.target.closest('button'))closeAlertsModal()}
 }
-openUxModal=()=>popup8('<h2>Version 12</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
+openUxModal=()=>popup8('<h2>Version 13</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
 openMissionPage=()=>setView('mission');exitMissionPage=()=>history.state?.nav8?history.back():setView('feed');
 history.scrollRestoration='manual';
 function route8(v,opts={}){V.xPick=null;
- state.view=v;state.profileMenuOpen=false;state.searchQuery='';state.searchScope='All';V.place=opts.place||'';if(v==='reels'){V.only=opts.clip||'';V.reel=Math.max(0,queue8().findIndex(x=>x.id===opts.clip))}if(v==='maps'){V.mapMode='local';V.topic='';V.us=(V.place||chosen8()[0]||'AL').slice(-2)}
+ if(v==='feed'&&state.view==='reels'&&!mine8().length&&V.scope==='national')V.scope='town';state.view=v;state.profileMenuOpen=false;state.searchQuery='';state.searchScope='All';V.place=opts.place||'';if(v==='reels'){if(V.scope==='town'&&!mine8().length)V.scope='national';V.only=opts.clip||'';V.reel=Math.max(0,queue8().findIndex(x=>x.id===opts.clip))}if(v==='maps'){V.mapMode='local';V.topic='';V.us=(V.place||chosen8()[0]||'AL').slice(-2)}
  syncSearchInputs();showSearchHints(false);renderAll();scroll8(v==='feed'?V.pos[V.scope]||0:0)
 }
 setView=(v,opts={})=>{
  remember8();history.pushState({nav8:true,v,opts},'',location.pathname+location.search+(v==='feed'?'':'#'+v));route8(v,opts)
 }
-window.addEventListener('popstate',e=>{remember8();route8(e.state?.v||'feed',e.state?.opts)})
+function sync13(){
+ const hash=location.hash.slice(1),v=['town','reels','maps','mission','voices'].includes(hash)?hash:'feed';
+ if(state.view!==v||v==='town'){remember8();route8(v,history.state?.opts||{})}
+}
+window.addEventListener('hashchange',sync13);window.addEventListener('popstate',sync13)
 let observer8;
 renderAll=()=>{
  const guest=!state.user,reel=state.view==='reels',home=state.view==='feed',landing=guest&&home&&!searching8();
- document.body.classList.toggle('guest',guest);document.body.classList.toggle('is-reel',reel);document.body.classList.toggle('vguest',landing);
+ document.body.classList.toggle('guest',guest);document.body.classList.toggle('is-reel',reel);document.body.classList.remove('vguest');
  renderNav();observer8?.disconnect();
- root8.innerHTML=home?(searching8()?results8():landing?landing8():stream8()):reel?reel8():state.view==='town'?town8():state.view==='maps'?maps8():state.view==='voices'?voices8():renderMissionView();
+ root8.innerHTML=home?(searching8()?results8():home13()):reel?reel8():state.view==='town'?town8():state.view==='maps'?maps8():state.view==='voices'?voices8():renderMissionView();
+ if(!reel&&state.view!=='mission')root8.insertAdjacentHTML('beforeend',renderBrandFooter());
  document.body.style.setProperty('--header8',$8('app-header').offsetHeight+'px');
  const end=root8.querySelector('.vmore');
  if(end){observer8=new IntersectionObserver(es=>{if(es[0].isIntersecting&&end.isConnected)more8()},{rootMargin:'250px'});observer8.observe(end)}
@@ -12136,9 +12208,11 @@ document.addEventListener('keydown',e=>{
  if(document.activeElement===end){e.preventDefault();(e.shiftKey?items.at(-1):items[0]).focus()}
  }
 },true);
+if(mine8().length||!state.user)V.scope='town';
 const initial8=location.hash==='#topic-map'?'reels':location.hash.slice(1);route8(['town','reels','maps','mission','voices'].includes(initial8)?initial8:'feed');
 if(location.hash==='#topic-map')reelBrowse8();
 if(location.hash==='#register'&&!state.user)openAuthModal();
+if(initial8==='mission')history.replaceState({v:'mission'},'',location.href);
 if(initial8.startsWith('decision/'))detail8(initial8.split('/')[1]);
 
 </script>
