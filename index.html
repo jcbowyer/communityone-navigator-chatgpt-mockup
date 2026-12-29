@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>CommunityOne Navigator · Version 16</title>
+<title>CommunityOne Navigator · Version 17</title>
 <meta name="description" content="Explore local government meetings, votes and decisions in the CommunityOne Navigator interactive mockup.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23fff' stroke='%230d9488' stroke-width='2'/%3E%3Cg fill='%230f766e'%3E%3Cpath transform='translate(9.200 21.537) scale(0.013000 -0.013000)' d='M316 -12Q176 -12 108.5 82.5Q41 177 41 349Q41 521 108.5 615.5Q176 710 316 710Q370 710 411.5 695.5Q453 681 483.0 655.0Q513 629 532.5 592.0Q552 555 563 509L423 475Q417 500 409.0 521.0Q401 542 388.5 557.0Q376 572 357.5 580.5Q339 589 313 589Q252 589 226.5 541.5Q201 494 201 410V288Q201 204 226.5 156.5Q252 109 313 109Q365 109 388.5 141.0Q412 173 423 223L563 189Q552 143 532.5 106.0Q513 69 483.0 42.5Q453 16 411.5 2.0Q370 -12 316 -12Z'/%3E%3Cpath transform='translate(17.000 21.537) scale(0.013000 -0.013000)' d='M94 0V121H282V589H273L131 403L35 478L202 698H432V121H580V0Z'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2351,6 +2351,19 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
 .vvoices{cursor:pointer;text-decoration:none}.vvoices:hover span{text-decoration:underline}.vvoices svg{flex:none}
 .voices16 article{padding:20px}.voices16 article small{color:#115e59;font-weight:bold;font-size:14px}.voices16 h2{font:bold 23px/1.25 'Playfair Display',Georgia,serif;margin:7px 0}.listen16{display:flex;align-items:center;text-align:left;background:#f0fdfa;color:#134e4a;border-radius:12px;gap:14px;padding:12px;margin:16px 0;width:100%}.listen16 img{width:24%;max-width:120px;aspect-ratio:1.2;object-fit:cover;border-radius:9px}.listen16 strong{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:14px}.record16{min-height:44px;color:#0f766e;font-weight:700}
 @container(max-width:620px){.vvoices{gap:5px;padding:11px}.vvoices span{font-size:clamp(15px,4.3cqi,19px)}.voices16 article{padding:15px}.listen16 img{aspect-ratio:.78}.voices16 h2{font-size:21px}}
+</style><style>
+.memberhero17{border:1px solid #d9e0df;border-top:4px solid #0f766e;background:white;color:#1c1917;border-radius:15px;padding:24px 28px}.memberhero17 h1{font-size:clamp(27px,4cqi,40px);color:#1c1917}.memberhero17 p{font-size:17px;margin:8px 0 18px;color:#44403c}.memberhero17 .membercta17{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.memberhero17 .vprimary{background:#0f766e;color:#fff}.memberhero17 .memberlink17{color:#115e59;min-height:44px;font-weight:650;text-decoration:underline;display:inline-flex;gap:6px;align-items:center}.memberhero17>div{max-width:760px}.memberlinks17{display:grid;grid-template-columns:1fr;background:white;border:1px solid #deded8;border-radius:14px;overflow:hidden}.memberlinks17 button{display:flex;gap:12px;align-items:center;padding:15px 20px;color:#115e59;text-align:left;font-weight:650;min-height:54px}.memberlinks17 button+button{border-left:1px solid #deded8}.memberlinks17 button span{flex:1}.memberlinks17 button:hover{background:#ecfdf8}.memberback17{align-self:flex-start;text-decoration:underline;color:#115e59;padding:8px 0}
+@container(max-width:620px){.memberhero17{padding:18px 16px}.memberhero17 p{font-size:16px}.memberhero17 .membercta17{align-items:stretch;flex-direction:column;gap:1px}.memberhero17 .memberlink17{justify-content:center}.memberlinks17{grid-template-columns:1fr}.memberlinks17 button+button{border-left:0;border-top:1px solid #deded8}.memberhero17 .membercta17>.vprimary{min-height:46px}}
+</style><style>
+.discussions17{border:1px solid #b1e5d9;background:white;border-radius:15px;overflow:hidden}.discussions17 .vvoices{border:0;border-radius:0;border-bottom:1px solid #b1e5d9;box-shadow:none}.topics17{display:grid;grid-template-columns:repeat(3,1fr)}.topics17 button{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:12px 18px;text-align:left;color:#115e59;font-weight:650;gap:10px}.topics17 button+button{border-left:1px solid #e4e4de}.topics17 button:hover{background:#ecfdf8}.voices16 article{scroll-margin-top:calc(var(--header8, 80px) + 18px)}
+@container(max-width:620px){.topics17{grid-template-columns:1fr}.topics17 button+button{border-left:0;border-top:1px solid #e4e4de}.topics17 button{min-height:46px;padding:10px 14px}}
+</style><style>
+.memberhome17 #mobile-search-bar,.memberhome17 #app-header div:has(>#desktop-search-form){display:none!important}
+.memberhome17 #app-header .desktop-only{justify-content:space-between}
+.memberhome17 #app-header .desktop-only>div:first-child{flex:1;justify-content:space-between;min-width:0}
+.memberhome17 #desktop-nav{margin:auto}.memberhero17>div{max-width:780px}
+.membersearch17{display:flex;align-items:center;gap:6px;padding:4px;border:1.5px solid #0f766e;border-radius:12px;background:white}.membersearch17 input{font:inherit;padding:9px 12px;min-width:0;flex:1;color:#1c1917;background:white;outline:none}.membersearch17:focus-within{box-shadow:0 0 0 3px #99f6e4}.membersearch17 .vprimary{min-width:108px;min-height:44px}.weekly17{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border:1px solid #deded8;border-radius:14px;padding:17px 20px}.weekly17 h2{font-size:19px;font-weight:700;color:#115e59}.weekly17 p{font-size:15px;color:#57534e}.weekly17 .vweek button{background:#fff;color:#115e59;border:1px solid #0f766e;white-space:nowrap}.followed17{font-size:14px!important;margin-bottom:0!important}
+@container(max-width:620px){.membersearch17 .vprimary{min-width:52px;font-size:14px;padding:0 12px;gap:4px}.membersearch17 input{font-size:16px;padding:8px}.weekly17{flex-wrap:wrap;padding:13px 15px}.weekly17 .vweek{width:100%}.weekly17 .vweek button{width:100%}.weekly17 h2{font-size:18px}}
 </style></head>
 <body>
 
@@ -2364,7 +2377,7 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
       <button id="btn-auth-guest" type="button" onclick="setPreviewAuthState(false)" class="px-2 py-1 rounded-full font-semibold transition text-[#d6d3d1] hover:text-white cursor-pointer border-0 bg-transparent">Signed out</button>
       <button id="btn-auth-signedin" type="button" onclick="setPreviewAuthState(true)" class="px-2 py-1 rounded-full font-semibold transition bg-[#0f766e] text-white cursor-pointer border-0">Profile</button>
     </div>
-    <button type="button" onclick="openUxModal()" aria-label="View UX notes" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#292524] hover:bg-[#3f3a36] text-[#5eead4] font-semibold border border-[#3f3a36] transition cursor-pointer">Notes</button><a href="versions.html" class="px-2 text-xs text-white">V16</a>
+    <button type="button" onclick="openUxModal()" aria-label="View UX notes" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#292524] hover:bg-[#3f3a36] text-[#5eead4] font-semibold border border-[#3f3a36] transition cursor-pointer">Notes</button><a href="versions.html" class="px-2 text-xs text-white">V17</a>
   </div>
 
   <!-- Main Interactive App Viewport -->
@@ -3873,7 +3886,7 @@ state.searchQuery=val.replace(/[<>"&]/g,'');
     else renderAll();
   }
 
-  function clearSearch() {showSearchHints(false);
+  function clearSearch() {memberSearchOnly17=false;memberFeed17=false;showSearchHints(false);
     state.searchQuery = '';
     state.searchScope = 'All';
     syncSearchInputs();
@@ -11848,29 +11861,52 @@ function guestHome15(){
  <section class="vhero"><img alt="" src="${pic8('birmingham-town')}"><div><h1>What is your local government deciding?</h1><p><span class="introWide9">Search recorded meetings, votes, and quotes from local councils — free, from CommunityOne, a nonprofit.</span><span class="introSmall9">Free access to meetings, votes and quotes.</span></p>
  <form onsubmit="event.preventDefault();searchLanding(this.elements.q.value)"><input type="search" name="q" placeholder="Town, meeting or topic" aria-label="Search towns, meetings or topics" required><button aria-label="Search">${ico8('search')}</button></form>
  <div class="vweek">${weeklyButton("Get the weekly email")}</div></div></section>
- <a class="vvoices" href="#voices" onclick="if(!event.ctrlKey&&!event.metaKey){event.preventDefault();setView('voices')}"><b aria-hidden="true">“</b><span>What are people talking about?<small>What people say at meetings · Selected recordings from May 2026</small></span>${ico8('arrow')}</a>
- <div class="vquotes">${quoteCards()}</div>
- <div class="vtiles">${[['Reels','birmingham-reel',"setView('reels')",1],['Maps','us-map',"setView('maps')",3],[guestWeekly13?'Weekly on · Turn it off':'Weekly email','stillwater-town','weekly8(!guestWeekly13)','mail']].map(([name,img,action,icon])=>`<button onclick="${action}"><img src="${pic8(img)}" alt=""><span>${ico8(icon)}${name}</span></button>`).join('')}</div>
- <p class="credits8">Birmingham · Polk540, public domain &nbsp; · &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Downtown_Stillwater.JPG">Stillwater · Fletcherspears</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+ <section class="discussions17" aria-label="Meeting discussions">
+ <a class="vvoices" href="#voices" onclick="event.preventDefault();setView('voices')"><b aria-hidden="true">“</b><span>What are people talking about?<small>Explore the issues discussed at public meetings</small></span>${ico8('arrow')}</a>
+ <div class="topics17">${quotes8.map(([id,q,t,topic])=>`<button data-topic="${safe8(topic)}" onclick="openVoice17('${id}')"><span>${safe8(topic)}</span>${ico8('arrow')}</button>`).join('')}</div>
+ </section><p class="credits8">Birmingham · Polk540, public domain</p>
  </main>`
 }
+function openVoice17(id){setView("voices");document.querySelector("#voice17-"+id)?.scrollIntoView({block:"start"})}
+function memberHome17(){
+ const towns=chosen8(), hasTown=towns.length>0;
+ const place=towns.length===1?towns[0]:'your towns';
+ const title=hasTown?'Search meetings in '+place:'Choose a town to get started';
+ return purpose8+`<main class="vlanding member17">
+ <section class="memberhero17"><div>
+ <h1>${safe8(title)}</h1><p>${hasTown?'Search by topic or keyword. Leave blank to see all meetings.':'Follow towns to search their recorded meetings.'}</p>
+ ${hasTown?`<form class="membersearch17" onsubmit="event.preventDefault();searchTownMeetings17(this.elements.q.value)"><input type="search" name="q" placeholder="Topic or keyword" aria-label="Search meetings in my towns"><button class="vprimary" aria-label="Search my town’s meetings">${ico8('search')} Search</button></form>`:'<button class="vprimary" onclick="setup8()">Choose my town '+ico8('arrow')+'</button>'}
+ ${hasTown&&towns.length>1?`<p class="followed17">${towns.map(safe8).join(' · ')}</p>`:''}
+ </div></section>
+ <section class="weekly17"><div><h2>Our Town Weekly</h2><p>Votes and upcoming meetings. Free every Sunday.</p></div><div class="vweek">${weeklyButton("Turn on weekly email")}</div></section>
+ <section class="discussions17" aria-label="Meeting discussions">
+ <a class="vvoices" href="#voices" onclick="event.preventDefault();setView('voices')"><b aria-hidden="true">“</b><span>What are people talking about?<small>Explore the issues discussed at public meetings</small></span>${ico8('arrow')}</a>
+ <div class="topics17">${quotes8.map(([id,q,t,topic])=>`<button data-topic="${safe8(topic)}" onclick="openVoice17('${id}')"><span>${safe8(topic)}</span>${ico8('arrow')}</button>`).join('')}</div>
+ </section>
+ <section class="memberlinks17"><button onclick="showMemberFeed17()">${ico8(0)}<span>Browse decisions</span>${ico8('arrow')}</button></section>
+ </main>`
+}
+let memberFeed17=false,memberSearchOnly17=false;
+function searchTownMeetings17(q){memberSearchOnly17=true;memberFeed17=false;applyQuickSearch(q.trim(),'Meetings')}
+function showMemberFeed17(){memberFeed17=true;V.pos={};renderAll();scroll8(0)}
+function closeMemberFeed17(){memberFeed17=false;renderAll();scroll8(0)}
 function home13(townPage=false){
  const names=townPage&&V.place?[V.place]:chosen8();
  const sample=!names.length,place=names[0]||example13;
  const scope=townPage||!state.user?'town':V.scope;
  const local=scope==='town';
- const list=local?records8.filter(r=>names.length?names.includes(r.place):r.place===place):scoped8(records8);
+ const list=local?records8.filter(r=>names.length?names.includes(r.place):!state.user&&r.place===place):scoped8(records8);
  const matches=topicMatches14();
  list.sort((a,b)=>b.date.localeCompare(a.date)||Number(matches(b))-Number(matches(a))||priority14(b)-priority14(a));
  const n=V.limits[scope]||5;
- const title=local?(names.length>1?'My towns':place):scope==='block'?'My block':'National';
- const head=`<div class="local13"><div>${local&&sample?'<small>Example town</small>':''}<h1>${safe8(title)}</h1></div>${local&&sample?`<button class="follow13" onclick="registerTown14()">${state.user?'Set my town':'Register to pick yours'}</button>`:local&&names.length===1?townControl13(place):''}</div>`;
+ const title=local?(names.length>1?'My towns':sample&&state.user?'My town':place):scope==='block'?'My block':'National';
+ const head=`<div class="local13"><div>${local&&sample&&!state.user?'<small>Example town</small>':''}<h1>${safe8(title)}</h1></div>${local&&sample?`<button class="follow13" onclick="registerTown14()">${state.user?'Set my town':'Register to pick yours'}</button>`:local&&names.length===1?townControl13(place):''}</div>`;
  const note=scope==='block'&&!V.tract?coverage8():'';
  const noRecord=`<section class="vempty">No recorded decisions for ${safe8(title)} in this preview.</section>`;
  const row=names.length>1&&local?'<div class="own13">'+names.map(p=>`<button onclick="setView('town',{place:this.textContent})">${safe8(p)}</button>`).join('')+'</div>':'';
- const rail=`<aside class="rail13">${local?next13(place):''}${digest13()}${state.user?'<button class="edit13" onclick="setup8()">Manage towns and topics →</button>':''}</aside>`;
+ const rail=`<aside class="rail13">${local&&!sample?next13(place):''}${digest13()}${state.user?'<button class="edit13" onclick="setup8()">Manage towns and topics →</button>':''}</aside>`;
  return `<main class="vstream stream13">
- <div class="vmain">${state.user&&!townPage?filters8():''}${head}${row}${note}
+ <div class="vmain">${state.user&&!townPage?'<button class=memberback17 onclick=closeMemberFeed17()>← Home</button>'+filters8():''}${head}${row}${note}
  ${list.length?story8(list[0]):note?'':noRecord}
  <div class="small13">${rail}</div>
  ${list.slice(1,n).map((r,j)=>(list[j].date!==r.date?'<h2 class=archive14>Earlier examples · '+r.when+'</h2>':'')+compact14(r,matches(r))).join('')}
@@ -12173,7 +12209,7 @@ function maps8(){
  ${data?'<a href="https://data.census.gov/" target="_blank">Census data ↗</a>':rows8(list.filter(r=>r.place.endsWith(', '+u)))||'No matching meeting records in this preview.'}`}</main>`
 }
 function matches8(){
- const q=state.searchQuery.toLowerCase().trim(),m=t=>t.toLowerCase().includes(q),a=records8.filter(r=>m([r.title,r.body,r.place,r.topic,r.summary,r.when].join(' ')));
+ const q=state.searchQuery.toLowerCase().trim(),m=t=>t.toLowerCase().includes(q),a=records8.filter(r=>(!memberSearchOnly17||!state.user||state.searchScope!=='Meetings'||following8(r))&&m([r.title,r.body,r.place,r.topic,r.summary,r.when,...quotes8.filter(q=>q[0]===r.id).flatMap(q=>[q[1],q[3]])].join(' ')));
  return {Decisions:a,Meetings:[...new Map(a.map(r=>[r.v,r])).values()],Towns:q?lookupPlaces(q).slice(0,20):[],Topics:[...new Set(records8.map(r=>r.topic))].filter(m),Officials:greerRoll.filter(n=>m(n+' Greer')),Events:[],Nonprofits:m('CommunityOne Navigator')?['CommunityOne Navigator']:[]}
 }
 updateCounts=()=>{
@@ -12187,10 +12223,10 @@ function results8(){
  let html=k==='Towns'?v.map(t=>{ensureTownLoaded(t);return `<div class="tools13"><button class="vrow" onclick="look8('${t.id}')">${safe8(t.name)}, ${t.state} →</button>${townControl13(t.name+', '+t.state)}</div>`}).join(''):k==='Topics'?v.map(t=>`<button class="vrow" onclick="applyQuickSearch(this.textContent,'Decisions')">${t}</button>`).join(''):k==='Officials'?v.map(n=>`<a class="vrow" href="${greerSource}">${n} · Greer council record ↗</a>`).join(''):k==='Nonprofits'?'<button class="vrow" onclick="setView(\'mission\')">CommunityOne Navigator →</button>':k==='Meetings'?v.map(r=>`<button class="vrow" onclick="detail8('${r.id}')">${r.place} · ${r.body} · ${r.when}</button>`).join(''):v.map(story8).join('');
  return '<h3>'+k+'</h3>'+html
  }).join('');
- return `<main class="vnarrow"><button onclick="clearSearch()">← Home</button><h1>${safe8(q||sc)}</h1>${hasFigure(q)?figureWarning(q):sections||(sc==='Towns'&&!q?'Enter a town, county or ZIP above.':'No matching records in this preview. Try a town or another topic.')}</main>`
+ return `<main class="vnarrow"><button onclick="clearSearch()">← Home</button><h1>${safe8(memberSearchOnly17&&state.user&&sc==="Meetings"?"Meetings in "+(chosen8().length===1?chosen8()[0]:"your towns")+(q?" · "+q:""):q||sc)}</h1>${memberSearchOnly17&&state.user&&sc==="Meetings"?`<p>Search is limited to your followed towns. <button class="memberback17" onclick="memberSearchOnly17=false;renderAll()">Search all towns</button></p>`:''}${hasFigure(q)?figureWarning(q):sections||(sc==='Towns'&&!q?'Enter a town, county or ZIP above.':'No matching records in this preview. Try a town or another topic.')}</main>`
 }
 function voices8(){return `<main class="vnarrow voices16"><button onclick="setView('feed')">← Home</button><h1>What people say at meetings</h1><p>Three questions from the May 2026 archive. Hear the discussion and see what the vote changed.</p>
- ${quotes8.map(([id,q,t,topic,question,outcome])=>{const r=by8(id);return `<article class="vstory"><small>${topic} · ${r.place} · ${r.when}</small><h2>${question}</h2><button class="listen16" onclick="playQuote16('${id}')"><img src="${pic8(r.poster)}" alt=""><span><q>${q}</q><strong>${ico8('play')} Listen from ${xClock(t)}</strong></span></button><p><b>${r.body}</b> · ${outcome}</p><button class="record16" onclick="detail8('${id}')">View decision and source →</button></article>`}).join('')}</main>` }
+ ${quotes8.map(([id,q,t,topic,question,outcome])=>{const r=by8(id);return `<article class="vstory" id="voice17-${id}"><small>${topic} · ${r.place} · ${r.when}</small><h2>${question}</h2><button class="listen16" onclick="playQuote16('${id}')"><img src="${pic8(r.poster)}" alt=""><span><q>${q}</q><strong>${ico8('play')} Listen from ${xClock(t)}</strong></span></button><p><b>${r.body}</b> · ${outcome}</p><button class="record16" onclick="detail8('${id}')">View decision and source →</button></article>`}).join('')}</main>` }
 
 renderAlertsModal=()=>{
  const a=state.alertsTab==='saved',l=records8.filter(r=>state.savedPosts[r.id]);
@@ -12198,15 +12234,15 @@ renderAlertsModal=()=>{
  $8('alerts-modal-body').innerHTML=a?(rows8(l)||'Select Save on a decision to keep it here.'):'<div class="vweek">'+weeklyButton()+'</div>';
  $8('alerts-modal-body').onclick=e=>{if(e.target.closest('button'))closeAlertsModal()}
 }
-openUxModal=()=>popup8('<h2>Version 16</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
+openUxModal=()=>popup8('<h2>Version 17</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
 openMissionPage=()=>setView('mission');exitMissionPage=()=>history.state?.nav8?history.back():setView('feed');
 history.scrollRestoration='manual';
 function route8(v,opts={}){V.xPick=null;
  if(v==='feed'&&state.view==='reels'&&!mine8().length&&V.scope==='national')V.scope='town';state.view=v;state.profileMenuOpen=false;state.searchQuery='';state.searchScope='All';V.place=opts.place||'';if(v==='reels'){if(V.scope==='town'&&!mine8().length)V.scope='national';V.only=opts.clip||'';V.reel=Math.max(0,queue8().findIndex(x=>x.id===opts.clip))}if(v==='maps'){V.mapMode='local';V.topic='';V.us=(V.place||chosen8()[0]||'AL').slice(-2)}
  syncSearchInputs();showSearchHints(false);renderAll();scroll8(v==='feed'?V.pos[V.scope]||0:0)
 }
-setView=(v,opts={})=>{if(v==='town'&&!opts.place&&!state.user)return registerTown14();
- remember8();history.pushState({nav8:true,v,opts},'',location.pathname+location.search+(v==='feed'?'':'#'+v));route8(v,opts)
+setView=(v,opts={})=>{if(v==='town'&&!opts.place&&!mine8().length)return registerTown14();
+ memberFeed17=false;memberSearchOnly17=false;remember8();history.pushState({nav8:true,v,opts},'',location.pathname+location.search+(v==='feed'?'':'#'+v));route8(v,opts)
 }
 function sync13(){
  const hash=location.hash.slice(1),v=['town','reels','maps','mission','voices'].includes(hash)?hash:'feed';
@@ -12216,9 +12252,9 @@ window.addEventListener('hashchange',sync13);window.addEventListener('popstate',
 let observer8;
 renderAll=()=>{
  const guest=!state.user,reel=state.view==='reels',home=state.view==='feed',landing=guest&&home&&!searching8();
- document.body.classList.toggle('guest',guest);document.body.classList.toggle('is-reel',reel);document.body.classList.toggle('vguest',landing);
+ document.body.classList.toggle('guest',guest);document.body.classList.toggle('is-reel',reel);document.body.classList.toggle('vguest',landing);document.body.classList.toggle('memberhome17',!guest&&home&&!searching8()&&!memberFeed17);
  renderNav();observer8?.disconnect();
- root8.innerHTML=home?(searching8()?results8():landing?guestHome15():home13()):reel?reel8():state.view==='town'?town8():state.view==='maps'?maps8():state.view==='voices'?voices8():renderMissionView();
+ root8.innerHTML=home?(searching8()?results8():landing?guestHome15():memberFeed17?home13():memberHome17()):reel?reel8():state.view==='town'?town8():state.view==='maps'?maps8():state.view==='voices'?voices8():renderMissionView();
  if(!reel&&state.view!=='mission')root8.insertAdjacentHTML('beforeend',renderBrandFooter());
  document.body.style.setProperty('--header8',$8('app-header').offsetHeight+'px');
  const end=root8.querySelector('.vmore');

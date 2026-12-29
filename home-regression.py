@@ -1,103 +1,141 @@
-"""Run with Playwright for Python against a local server, e.g. python home-regression.py http://localhost:8000/index.html"""
-from playwright.sync_api import sync_playwright
-import sys
-
-def check(page, url):
-    def click(selector):
-        page.locator(selector).filter(visible=True).first.click()
-    def home():
-        assert page.locator('.vhero h1').inner_text()=='What is your local government deciding?'
-        assert page.locator('.vhero input:visible').count()==1
-        assert page.locator('#app-header input:visible').count()==0
-        assert page.locator('.vhero .vweek button').is_visible()
-        assert 'What are people talking about?' in page.locator('.vvoices').inner_text()
-        assert page.locator('.vquotes button:visible').count()==3
-        assert page.locator('.local13,.vstory').count()==0
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    page.goto(url+'?as=guest')
-    home()
-    click('.vquotes button')
-    assert page.locator('#sourcePlayer[open] iframe').is_visible()
-    click('#sourcePlayer button')
-    click('.vvoices')
-    click('.vnarrow button')
-    home()
-    page.fill('.vhero input','Auburn')
-    click('.vhero form button')
-    assert page.locator('.tools13').first.is_visible()
-    click('.tools13 .follow13')
-    assert page.locator('#account11').is_visible()
-    click('[aria-label="Close sign in dialog"]')
-    click('.vnarrow button')
-    home()
-    click('.vhero .vweek button')
-    assert page.locator('#weeklyEmail13').is_visible()
-    click('.vclose')
-    page.goto(url+'?as=member')
-    assert page.locator('.vhero,.vquotes').count()==0
-    assert page.locator('.vstory').first.is_visible()
-    assert page.locator('#app-header input:visible').count()==1
-    click('#mobile-auth-slot>button,#desktop-auth-slot>button')
-    click('[onclick="signOutUser()"]')
-    home()
-
-from urllib.parse import urljoin, urlparse, parse_qs
+"""Validate the previous version and candidate on two widths. Install Playwright and Chromium first."""
+import argparse
+import json
+import shutil
 from pathlib import Path
-import json, shutil
-review=json.loads(Path(__file__).with_name('home-review.json').read_text())
+from urllib.parse import urljoin, urlparse, parse_qs
+from playwright.sync_api import sync_playwright
 
-def audit(page,url,simulate=False):
-    page.goto(url+'?as=guest')
-    page.wait_for_selector('.vhero, .vstory')
-    def above(css):
-        el=page.locator(css).first
-        box=el.bounding_box() if el.is_visible() else None
-        return bool(box and box['y']>=0 and box['y']+box['height']<=page.viewport_size['height']-55)
+REVIEW=json.loads(Path(__file__).with_name('home-review.json').read_text())
+TOPICS=[r[0] for r in REVIEW]
+
+def page_at(page,url,who):
+    page.goto(url+'?as='+who)
+    page.wait_for_selector('#view-root main')
+
+def click(page,selector):
+    page.locator(selector).filter(visible=True).first.click()
+
+def above(page,selector):
+    el=page.locator(selector).first
+    box=el.bounding_box() if el.is_visible() else None
+    return bool(box and box['y']>=0 and box['y']+box['height']<=page.viewport_size['height']-55)
+
+def layout_ok(page):
+    return page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+def guest_checks(page,url,simulate=False):
+    page_at(page,url,'guest')
     def landing():
-        cards=page.locator('.vquotes button:visible')
         return {
-          'banner':above('.vhero h1') and page.locator('.vhero h1').inner_text()=='What is your local government deciding?' and page.locator('.vhero img:visible').evaluate_all('a=>a.some(i=>i.naturalWidth>0)'),
+          'banner':above(page,'.vhero h1') and page.locator('.vhero h1').inner_text()=='What is your local government deciding?' and page.locator('.vhero img:visible').evaluate_all('a=>a.some(i=>i.naturalWidth>0)'),
           'mission':'A nonprofit, nonpartisan navigator for your local government.' in page.locator('body').inner_text() and page.get_by_text('Our mission',exact=False).first.is_visible(),
-          'search':above('.vhero input') and page.locator('input:visible:not([type=range])').count()==1,
-          'weekly':above('.vhero .vweek button'),
-          'discussion':above('.vvoices') and 'What are people talking about?' in page.locator('.vvoices').inner_text() and page.locator('.vvoices').get_attribute('href')=='#voices',
-          'guest layout':page.locator('.local13,.vstory').count()==0 and page.evaluate('document.documentElement.scrollWidth<=innerWidth'),
-          'dated cards':cards.count()==3 and cards.evaluate_all("""a=>a.every(b=>b.querySelector('img')?.naturalWidth>0 && /202[0-9]/.test(b.querySelector('.qmeta9')?.innerText))"""),
-          'reviewed topics':cards.evaluate_all("""a=>a.map(b=>[b.querySelector('small')?.textContent,b.querySelector('q')?.textContent,b.querySelector('.qmeta9')?.textContent])""")==[r[:3] for r in review]
+          'search':above(page,'.vhero input') and page.locator('input:visible:not([type=range])').count()==1,
+          'weekly':above(page,'.vhero .vweek button'),
+          'discussion':above(page,'.vvoices') and 'What are people talking about?' in page.locator('.vvoices').inner_text() and page.locator('.vvoices').get_attribute('href')=='#voices',
+          'no irrelevant cards':page.locator('.local13,.vstory,.vquotes,.vtiles').count()==0,
+          'topic links':page.locator('.topics17 button:visible').all_text_contents()==TOPICS,
+          'layout':layout_ok(page),
         }
     result=landing()
     if simulate:
-        for css,field in [('.vhero','banner'),('.vvoices','discussion'),('.vquotes q','reviewed topics')]:
+        for css,field in [('.vhero','banner'),('.vvoices','discussion'),('.topics17 button','topic links')]:
             el=page.locator(css).first
-            old=el.evaluate("""e=>{const old=e.outerHTML;if(e.matches('q'))e.textContent='How do you know?';else e.style.display='none';return old}""")
-            damaged=landing()
-            assert not damaged[field] and (field!='reviewed topics' or damaged['dated cards']),field
+            old=el.evaluate("""e=>{const old=e.outerHTML;if(e.matches('button'))e.textContent='Unrelated headline';else e.style.display='none';return old}""")
+            assert not landing()[field],field
             el.evaluate('(e,s)=>e.outerHTML=s',old)
-            print('Rejected simulated regression:', field)
-    matches=[]
-    for i,(_,_,_,video,second) in enumerate(review):
-        btn=page.locator('.vquotes button').nth(i)
+        page.locator('main').evaluate("e=>e.insertAdjacentHTML('beforeend','<article class=vstory>Random unrelated local news</article>')")
+        assert not landing()['no irrelevant cards']
+        page.locator('main .vstory').evaluate('e=>e.remove()')
+        print('Rejected missing banner, missing discussion, changed topic and unrelated story')
+    click(page,'.vvoices')
+    articles=page.locator('.voices16 article')
+    result['reviewed discussions']=articles.count()==3 and page.locator('.listen16 q').all_text_contents()==[r[1] for r in REVIEW] and articles.locator('small').all_text_contents()==[r[0]+' · '+r[2] for r in REVIEW] and articles.locator('.record16:visible').count()==3
+    records=[]
+    for i,(_,_,_,video,second) in enumerate(REVIEW):
+        btn=page.locator('.listen16').nth(i)
         if not btn.is_visible():break
         btn.click()
         src=urlparse(page.locator('#sourcePlayer[open] iframe').get_attribute('src'))
-        matches.append(src.path=='/embed/'+video and parse_qs(src.query).get('start')==[str(second)])
-        page.locator('#sourcePlayer button').first.click()
-    result['recordings']=len(matches)==3 and all(matches)
-    result['decision context']=False
-    if page.locator('.vvoices').is_visible():
-        page.locator('.vvoices').click()
-        result['decision context']=page.locator('.voices16 article .record16:visible').count()==3 and page.locator('.listen16 q').all_text_contents()==[r[1] for r in review]
-    print(url,page.viewport_size['width'],sum(result.values()),'/10. Missing:',[k for k,v in result.items() if not v])
+        records.append(src.path=='/embed/'+video and parse_qs(src.query).get('start')==[str(second)])
+        click(page,'#sourcePlayer button')
+    result['recordings']=len(records)==3 and all(records)
     return result
 
-def run(page,url,base,simulate):
-    previous=audit(page,urljoin(url,base))
-    candidate=audit(page,url,simulate)
-    lost=[k for k in previous if previous[k] and not candidate[k]]
-    if lost or not all(candidate.values()):
-        raise RuntimeError('Hold release. Lost checks: '+str(lost)+'; failed: '+str([k for k,v in candidate.items() if not v]))
-    check(page,url)
-    print('Guest and member flows passed',page.viewport_size['width'])
+def member_checks(page,url,simulate=False,baseline=False):
+    page_at(page,url,'member')
+    def landing():
+        return {
+            'personalized':page.locator('.member17 h1').first.is_visible() and 'Tuscaloosa' in page.locator('.member17 h1').inner_text(),
+            'one search':above(page,'.membersearch17 input') and page.locator('input:visible:not([type=range])').count()==1,
+            'no irrelevant cards':page.locator('.vstory,.vquotes,.vtiles').count()==0,
+            'weekly secondary':page.locator('.weekly17 .vweek button:visible').count()==1,
+            'discussion':above(page,'.member17 .vvoices'),
+            'layout':layout_ok(page),
+        }
+    result=landing()
+    result.update({'scoped meetings':False,'weekly toggle':False,'decisions available':False,'town and profile':False})
+    if not page.locator('.member17').is_visible():return result
+    if simulate:
+        page.locator('main').evaluate("e=>e.insertAdjacentHTML('beforeend','<article class=vstory>Unrelated decision</article>')")
+        assert not landing()['no irrelevant cards']
+        page.locator('main .vstory').evaluate('e=>e.remove()')
+        print('Rejected unrelated story on member landing')
+    click(page,'.membersearch17 button')
+    rows=page.locator('.vnarrow .vrow:visible').all_text_contents()
+    result['scoped meetings']=bool(rows) and all('Tuscaloosa, AL' in r for r in rows) and 'Meetings in Tuscaloosa' in page.locator('.vnarrow h1').inner_text()
+    click(page,'.vnarrow>button')
+    page.fill('.membersearch17 input','Flock')
+    click(page,'.membersearch17 button')
+    result['scoped meetings'] &= page.locator('.vnarrow .vrow:visible').count()==0
+    page.get_by_role('button',name='Search all towns').click()
+    result['scoped meetings'] &= page.locator('.vnarrow .vrow:visible').count()>0
+    click(page,'.vnarrow>button')
+    before=page.locator('.weekly17 .vweek button').inner_text()
+    click(page,'.weekly17 .vweek button')
+    after=page.locator('.weekly17 .vweek button').inner_text()
+    click(page,'.weekly17 .vweek button')
+    result['weekly toggle']=before!=after and page.locator('.weekly17 .vweek button').inner_text()==before
+    click(page,'.memberlinks17 button')
+    result['decisions available']=page.locator('.vstory:visible').count()>0 and page.locator('.vfilters').is_visible()
+    click(page,'.memberback17')
+    page.get_by_role('button',name='My Town',exact=True).filter(visible=True).first.click()
+    town=page.locator('.vstory').first.is_visible()
+    page.get_by_role('button',name='Home',exact=True).filter(visible=True).first.click()
+    profile=page.locator('#mobile-auth-slot>button:visible,#desktop-auth-slot>button:visible').first
+    result['town and profile']=town and page.locator('.member17').is_visible() and profile.is_visible()
+    profile.click()
+    click(page,'[onclick="signOutUser()"]')
+    assert page.locator('.vhero h1').inner_text()=='What is your local government deciding?'
+    return result
+
+def guest_flows(page,url):
+    page_at(page,url,'guest')
+    click(page,'.topics17 button')
+    assert page.locator('.voices16 article').count()==3
+    click(page,'.vnarrow>button')
+    page.fill('.vhero input','Auburn')
+    click(page,'.vhero form button')
+    assert page.locator('.tools13').first.is_visible()
+    click(page,'.tools13 .follow13')
+    assert page.locator('#account11').is_visible()
+    click(page,'[aria-label="Close sign in dialog"]')
+    click(page,'.vnarrow>button')
+    click(page,'.vhero .vweek button')
+    assert page.locator('#weeklyEmail13').is_visible()
+    click(page,'.vclose')
+
+def run(page,url,baseline,simulate=False):
+    baseurl=urljoin(url,baseline)
+    for name,audit in [('guest',guest_checks),('member',member_checks)]:
+        old=audit(page,baseurl)
+        new=audit(page,url,simulate)
+        # New rubric measures the explicit V17 simplification; never overwrite an old score.
+        print(name,page.viewport_size['width'],'baseline',sum(old.values()),'/10; candidate',sum(new.values()),'/10. Missing:',[k for k,v in new.items() if not v])
+        if not all(new.values()) or any(old[k] and not new[k] for k in old):
+            raise RuntimeError('Hold release: '+name+' '+str([k for k,v in new.items() if not v]))
+    guest_flows(page,url)
+    print('Guest search, registration and Weekly passed',page.viewport_size['width'])
 
 def stage(version,directory):
     assert Path('index.html').read_bytes()==Path(f'v{version}.html').read_bytes()
@@ -108,10 +146,9 @@ def stage(version,directory):
     for f in files:shutil.copy2(f,directory)
 
 if __name__=='__main__':
-    import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument('url')
-    parser.add_argument('baseline',help='previous published HTML, e.g. v15.html')
+    parser.add_argument('baseline')
     parser.add_argument('--self-test',action='store_true')
     parser.add_argument('--stage',nargs=2,metavar=('VERSION','NEW_DIRECTORY'))
     args=parser.parse_args()
