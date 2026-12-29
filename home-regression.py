@@ -177,6 +177,45 @@ def block_checks(page,url):
     assert page.locator('.member17').is_visible()
     print('My Block access, five questions, official links, exact tract matching, example isolation, save/clear and Home return passed',page.viewport_size['width'])
 
+def personal_checks19(page,url):
+    page_at(page,url,'guest')
+    assert page.locator('.local19').count()==0
+    assert above(page,'.weeklybenefit19')
+    assert page.locator('.impact19:visible').count()==1
+    page_at(page,url,'member')
+    assert above(page,'.localdecision19')
+    assert 'Tuscaloosa, AL · Dec 15, 2026' in page.locator('.localdecision19').inner_text()
+    assert page.locator('.localdecision19').count()==1
+    click(page,'.localdecision19')
+    assert 'Rural King' in page.locator('.vdialog[open] h2').inner_text()
+    assert page.locator('.vdialog[open] a',has_text='Source record').count()==1
+    click(page,'.vdialog[open] .vclose')
+    assert page.locator('.weekly19status').inner_text()=='Off'
+    click(page,'.weekly17 .vweek button')
+    assert page.locator('.weekly19status').inner_text()=='On'
+    click(page,'.weekly17 .vweek button')
+    assert page.locator('.weekly19status').inner_text()=='Off'
+    page.evaluate("state.followedTopics={'Data centers':true};renderAll()")
+    assert page.locator('.localdecision19').count()==0
+    assert 'No matching decisions' in page.locator('.localempty19').inner_text()
+    page.evaluate("state.followedTopics={'Taxes and spending':true};renderAll()")
+    assert 'Tuscaloosa, AL' in page.locator('.localdecision19').inner_text()
+    assert page.locator('.localhead19 h2').inner_text()=='Your followed topics'
+    page.evaluate("V.tract='01081040901';renderAll()")
+    assert 'Near your block' in page.locator('.localhead19 h2').inner_text()
+    assert 'Auburn, AL' in page.locator('.localdecision19').inner_text()
+    assert 'Earlier record' in page.locator('.localdecision19').inner_text()
+    page.evaluate("V.tract='';V.scope='national';state.followedTopics={};renderAll()")
+    assert 'Tuscaloosa, AL' in page.locator('.localdecision19').inner_text()
+    click(page,'.memberlinks17 button')
+    assert page.evaluate("V.scope==='town'")
+    click(page,'.memberback17')
+    page.evaluate("state.followedTowns={};V.tract='';renderAll()")
+    assert page.locator('.local19').count()==0
+    assert 'Choose a town' in page.locator('.member17 h1').inner_text()
+    assert layout_ok(page)
+    print('Relevant-only record, source detail, Weekly on/off, empty topics, exact tract, dated archive, scoped Browse and no-town state passed',page.viewport_size['width'])
+
 def run(page,url,baseline,simulate=False):
     baseurl=urljoin(url,baseline)
     for name,audit in [('guest',guest_checks),('member',member_checks)]:
@@ -188,6 +227,7 @@ def run(page,url,baseline,simulate=False):
             raise RuntimeError('Hold release: '+name+' '+str([k for k,v in new.items() if not v]))
     guest_flows(page,url)
     block_checks(page,url)
+    personal_checks19(page,url)
     print('Guest search, registration and Weekly passed',page.viewport_size['width'])
 
 def stage(version,directory):
