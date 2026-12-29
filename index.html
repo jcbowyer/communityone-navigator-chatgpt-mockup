@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>CommunityOne Navigator · Version 11</title>
+<title>CommunityOne Navigator · Version 12</title>
 <meta name="description" content="Explore local government meetings, votes and decisions in the CommunityOne Navigator interactive mockup.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23fff' stroke='%230d9488' stroke-width='2'/%3E%3Cg fill='%230f766e'%3E%3Cpath transform='translate(9.200 21.537) scale(0.013000 -0.013000)' d='M316 -12Q176 -12 108.5 82.5Q41 177 41 349Q41 521 108.5 615.5Q176 710 316 710Q370 710 411.5 695.5Q453 681 483.0 655.0Q513 629 532.5 592.0Q552 555 563 509L423 475Q417 500 409.0 521.0Q401 542 388.5 557.0Q376 572 357.5 580.5Q339 589 313 589Q252 589 226.5 541.5Q201 494 201 410V288Q201 204 226.5 156.5Q252 109 313 109Q365 109 388.5 141.0Q412 173 423 223L563 189Q552 143 532.5 106.0Q513 69 483.0 42.5Q453 16 411.5 2.0Q370 -12 316 -12Z'/%3E%3Cpath transform='translate(17.000 21.537) scale(0.013000 -0.013000)' d='M94 0V121H282V589H273L131 403L35 478L202 698H432V121H580V0Z'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2272,6 +2272,21 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
 #placeOptions{max-height:145px;overflow:auto}
 #followSetup input:focus-visible,#account11:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
 @media(max-width:480px){#auth-modal{padding:10px}#followSetup{padding:16px 15px 0}#followSetup #pickedTopics button{padding:7px 10px}#auth-modal-body{padding:16px}}
+</style><style>
+#followSetup .topics12{min-width:0;margin:0;padding:0;border:0}
+#followSetup .topics12 legend{padding-bottom:0}
+.tools12{display:flex;align-items:center;font-size:14px;color:#57534e;gap:5px;margin-bottom:4px}
+.tools12 span{margin-right:auto}.tools12 button{color:#0f766e;font-weight:700;padding:0 7px}
+.tools12 button:disabled{color:#78716c;font-weight:400}
+#followSetup .topics12 #pickedTopics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#followSetup .topics12 #pickedTopics button{display:flex;align-items:center;gap:7px;text-align:left;line-height:1.15;border-radius:11px;padding:8px;min-height:48px;font-size:15px}
+#followSetup .topics12 #pickedTopics button:before{content:'';display:grid;place-items:center;width:17px;height:17px;border:1px solid #a8a29e;border-radius:5px;flex:none}
+#followSetup .topics12 #pickedTopics button[aria-pressed=true]{background:#f0fdfa;border-color:#0f766e;color:#115e59}
+#followSetup .topics12 #pickedTopics button[aria-pressed=true]:before{content:'✓';color:white;background:#0f766e;border-color:#0f766e;font-weight:bold;font-size:13px}
+#followSetup .actions11{border-top:1px solid #e7e5e4;margin-top:14px}
+#followSetup{scroll-padding-bottom:86px;scrollbar-width:thin}
+#followSetup .digest11{margin-top:12px}
+@media(max-width:365px){#followSetup .topics12 #pickedTopics button{font-size:14px;padding:6px;gap:5px}}
 </style></head>
 <body>
 
@@ -4412,7 +4427,16 @@ const showBar=false;
     if(emailProfile11())return emailProfiles11.get(state.user.email)||{};
     try{return JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY))||{}}catch{return {}}
   }
-  const followChoices=['Data centers','Flock cameras','Street lights','Housing & Zoning','Water & Utilities'];
+  function topicCatalog12(saved={}){
+    const labels=new Map();
+    const clips=Object.values(MEETING_REEL_MAPS).flatMap(m=>(m.clips||[]).filter(c=>!c.procedural));
+    for(const name of [...Object.keys(TOPIC_PHOTOS).filter(k=>k!=='default'),...MAP_TOPICS.map(t=>t.id).filter(k=>k!=='Meetings'),...[...records8,...xAll,...POSTS,...REELS,...clips].map(r=>r.topic),...Object.keys(saved)]){
+      if(!name||name==='All'||name==='Roll call')continue;
+      const key=name.trim().toLowerCase();
+      if(!labels.has(key))labels.set(key,name.trim());
+    }
+    return [...labels.values()].sort((a,b)=>a.localeCompare(b));
+  }
   function editFollows(first=false,weeklyId=null){
     if(!state.user)return openAuthModal();
     state.profileMenuOpen=false;
@@ -4427,15 +4451,18 @@ const showBar=false;
     <div id="pickedPlaces"></div>
     <input id="followSearch" type="search" autocomplete="off" placeholder="City, county, or ZIP" aria-label="Search for your town">
     <div id="placeOptions"></div>
-    <fieldset><legend>Topics to follow</legend><div id="pickedTopics"></div></fieldset>
+
     <label class="digest11" for="weekly11"><input id="weekly11" type="checkbox" ${weeklyOn('weekly')?'checked':''}><span>Subscribe to Our Town Weekly<small>Sunday highlights from local meetings and votes, sent to <b>${safe8(state.user.email)}</b>.</small><small id="status11"></small></span></label>
+    <fieldset class="topics12"><legend>Topics to follow</legend>
+    <div class="tools12"><span id="count12" role="status"></span><button type="button" id="all12">Select all</button><button type="button" id="none12">Clear</button></div>
+    <div id="pickedTopics"></div></fieldset>
     <div class="actions11"><button id="cancelFollows" class="c1-btn-outline">${first?'Skip':'Cancel'}</button><button id="applyFollows" class="c1-btn-primary flex-1">${first?'Finish setup':'Save preferences'}</button></div>`;
     document.body.append(d);
     const el=id=>d.querySelector('#'+id);
     const weekly=el('weekly11'),wasOn=weeklyOn('weekly');
     const updateStatus=()=>el('status11').textContent=weekly.checked?(wasOn?'Weekly is on · Uncheck to turn it off':'Selected · Preview only, no email sent'):(wasOn?'Save to turn it off':'Optional · Preview only');
     weekly.onchange=updateStatus;updateStatus();
-    const towns={...state.followedTowns},topics={...state.followedTopics};
+    const towns={...state.followedTowns},topics={};
     const search=el('followSearch');
     let latest=state.chosenTown?state.townId:null;
     function button(box,text,action,on){
@@ -4461,11 +4488,24 @@ const showBar=false;
     }
     search.oninput=drawPlaces;drawPlaces();
     townsReady.then(()=>{if(d.open)drawPlaces()});
-    for(const topic of new Set([...followChoices,...Object.keys(topics)])){
-      const b=button('pickedTopics',topic,()=>{
-        topics[topic]=!topics[topic];b.setAttribute('aria-pressed',topics[topic]);
+    const available=topicCatalog12(state.followedTopics),selected=new Set(getFollowedTopicList().map(t=>t.toLowerCase()));
+    const controls=available.map(topic=>{
+      if(selected.has(topic.toLowerCase()))topics[topic]=true;
+      return button('pickedTopics',topic,()=>{
+        if(topics[topic])delete topics[topic];else topics[topic]=true;
+        displayTopics();
       },!!topics[topic]);
+    });
+    function displayTopics(){
+      controls.forEach((b,i)=>b.setAttribute('aria-pressed',!!topics[available[i]]));
+      const count=Object.keys(topics).length;
+      el('count12').textContent=count+' of '+available.length+' selected';
+      el('all12').disabled=count===available.length;
+      el('none12').disabled=!count;
     }
+    el('all12').onclick=()=>{available.forEach(t=>topics[t]=true);displayTopics()};
+    el('none12').onclick=()=>{available.forEach(t=>delete topics[t]);displayTopics()};
+    displayTopics();
     el('cancelFollows').onclick=()=>d.close();
     el('applyFollows').onclick=()=>{
       if(!state.user)return d.close();
@@ -11758,7 +11798,9 @@ function coverage8(){
 function tract8(code){if(!state.user||!/^([0-9]{11})?$/.test(code))return;V.tract=code;if(emailProfile11())savePersistedPrefs();else localStorage.setItem('nav8tract',code);V.reel=0;V.pos.block=0;renderAll()}
 function setupPrompt8(){return `<section class="vempty"><h2>My Town</h2><p>${state.user?'Follow towns to see their meetings here.':'Sign in or register to set your town.'}</p><button class="vprimary" onclick="setup8()">${state.user?'Manage towns and topics':'Sign in / Register'}</button></section>`}
 function reelMix9(){
- const order=[...V.mix].sort((a,b)=>Number(following8(b))-Number(following8(a)));
+ const liked=new Set(getFollowedTopicList().map(t=>t.toLowerCase()));
+ const rank=r=>2*Number(following8(r))+Number(liked.has(r.topic.toLowerCase()));
+ const order=[...V.mix].sort((a,b)=>rank(b)-rank(a));
  const pick=[],seen=new Set();
  for(const r of order)if(!seen.has(r.poster)){seen.add(r.poster);pick.push(r)}
  return [...pick,...order.filter(r=>!pick.includes(r))].slice(0,4)
@@ -12028,7 +12070,7 @@ renderAlertsModal=()=>{
  $8('alerts-modal-body').innerHTML=a?(rows8(l)||'Select Save on a decision to keep it here.'):'<div class="vweek">'+weeklyButton()+'</div>';
  $8('alerts-modal-body').onclick=e=>{if(e.target.closest('button'))closeAlertsModal()}
 }
-openUxModal=()=>popup8('<h2>Version 11</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
+openUxModal=()=>popup8('<h2>Version 12</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
 openMissionPage=()=>setView('mission');exitMissionPage=()=>history.state?.nav8?history.back():setView('feed');
 history.scrollRestoration='manual';
 function route8(v,opts={}){V.xPick=null;
