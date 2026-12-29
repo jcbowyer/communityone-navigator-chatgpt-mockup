@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>CommunityOne Navigator · Version 15</title>
+<title>CommunityOne Navigator · Version 16</title>
 <meta name="description" content="Explore local government meetings, votes and decisions in the CommunityOne Navigator interactive mockup.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23fff' stroke='%230d9488' stroke-width='2'/%3E%3Cg fill='%230f766e'%3E%3Cpath transform='translate(9.200 21.537) scale(0.013000 -0.013000)' d='M316 -12Q176 -12 108.5 82.5Q41 177 41 349Q41 521 108.5 615.5Q176 710 316 710Q370 710 411.5 695.5Q453 681 483.0 655.0Q513 629 532.5 592.0Q552 555 563 509L423 475Q417 500 409.0 521.0Q401 542 388.5 557.0Q376 572 357.5 580.5Q339 589 313 589Q252 589 226.5 541.5Q201 494 201 410V288Q201 204 226.5 156.5Q252 109 313 109Q365 109 388.5 141.0Q412 173 423 223L563 189Q552 143 532.5 106.0Q513 69 483.0 42.5Q453 16 411.5 2.0Q370 -12 316 -12Z'/%3E%3Cpath transform='translate(17.000 21.537) scale(0.013000 -0.013000)' d='M94 0V121H282V589H273L131 403L35 478L202 698H432V121H580V0Z'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2347,7 +2347,11 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
 .rail13 .digest13 p{font-size:13px}.rail13 .digest13 .vweek button{padding:0 10px}
 .stream13 .vtop b{max-width:54%;white-space:normal}.stream13 .vby{font-size:14px}
 }
-</style><style>@media(min-width:375px) and (max-width:760px){body.vguest #app-header .mobile-only [aria-label="Saved and alerts"]{display:flex}}</style></head>
+</style><style>@media(min-width:375px) and (max-width:760px){body.vguest #app-header .mobile-only [aria-label="Saved and alerts"]{display:flex}}</style><style>
+.vvoices{cursor:pointer;text-decoration:none}.vvoices:hover span{text-decoration:underline}.vvoices svg{flex:none}
+.voices16 article{padding:20px}.voices16 article small{color:#115e59;font-weight:bold;font-size:14px}.voices16 h2{font:bold 23px/1.25 'Playfair Display',Georgia,serif;margin:7px 0}.listen16{display:flex;align-items:center;text-align:left;background:#f0fdfa;color:#134e4a;border-radius:12px;gap:14px;padding:12px;margin:16px 0;width:100%}.listen16 img{width:24%;max-width:120px;aspect-ratio:1.2;object-fit:cover;border-radius:9px}.listen16 strong{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:14px}.record16{min-height:44px;color:#0f766e;font-weight:700}
+@container(max-width:620px){.vvoices{gap:5px;padding:11px}.vvoices span{font-size:clamp(15px,4.3cqi,19px)}.voices16 article{padding:15px}.listen16 img{aspect-ratio:.78}.voices16 h2{font-size:21px}}
+</style></head>
 <body>
 
   <!-- Unobtrusive Floating Desktop-Only Preview Controls (Never eats top space or renders on real mobile) -->
@@ -2360,7 +2364,7 @@ dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max
       <button id="btn-auth-guest" type="button" onclick="setPreviewAuthState(false)" class="px-2 py-1 rounded-full font-semibold transition text-[#d6d3d1] hover:text-white cursor-pointer border-0 bg-transparent">Signed out</button>
       <button id="btn-auth-signedin" type="button" onclick="setPreviewAuthState(true)" class="px-2 py-1 rounded-full font-semibold transition bg-[#0f766e] text-white cursor-pointer border-0">Profile</button>
     </div>
-    <button type="button" onclick="openUxModal()" aria-label="View UX notes" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#292524] hover:bg-[#3f3a36] text-[#5eead4] font-semibold border border-[#3f3a36] transition cursor-pointer">Notes</button><a href="versions.html" class="px-2 text-xs text-white">V15</a>
+    <button type="button" onclick="openUxModal()" aria-label="View UX notes" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#292524] hover:bg-[#3f3a36] text-[#5eead4] font-semibold border border-[#3f3a36] transition cursor-pointer">Notes</button><a href="versions.html" class="px-2 text-xs text-white">V16</a>
   </div>
 
   <!-- Main Interactive App Viewport -->
@@ -11784,7 +11788,12 @@ for(const r of records8){
 const king14=records8.find(r=>r.id==='ruralking');
 Object.assign(king14,{title:'Council approves 10 years of sales tax rebates for Rural King',result:'Approved 7–0',t:1170,url:'https://www.youtube.com/watch?v='+king14.v+'&t=1170s',summary:'The agreement would return 80% of the store’s sales tax revenue for the first five years and 75% for the next five. Rural King estimates the rebates at $5.8 million over ten years. The agreement supports renovating Wright Plaza South at McFarland and Skyland boulevards.',pic:'f-tusc-dec',cityCredit:null});
 const by8=id=>records8.find(r=>r.id===id),clips8=records8.filter(r=>r.clip);
-const quotes8=[['d5da6b96','there’s ways to build walking paths around oak trees'],['cdde3819','the short-term rentals just create a turnover of people in and out of the neighborhood.'],['047bc5f5','how do you know if they’re ready for repair?']];
+const quotes8=[
+ ['8ddf262c','My motion is to direct staff to create an ordinance banning data centers.',4479,'Data centers','Can the county ban data centers?','The commission asked staff to draft a ban. This vote did not enact one.'],
+ ['2d3f21df','I’d like to make a motion to restart the Flock cameras.',9186,'License plate readers','Should the city restart its license plate cameras?','After reviewing the policy, the council voted 5–0 to switch the cameras back on.'],
+ ['cdde3819','The short-term rentals just create a turnover of people in and out of the neighborhood.',1241,'Short-term rentals','Should a neighborhood home be rented by the night?','Neighbors raised concerns about turnover. The planning commission approved this rental 5–0.']
+];
+function playQuote16(id){const entry=quotes8.find(a=>a[0]===id);if(entry)originalRecording(by8(id).v,entry[2])}
 const group8=id=>TOWNS[id]?.name+', '+TOWNS[id]?.state;
 const example13='Tuscaloosa, AL';
 let guestWeekly13=false;
@@ -11839,7 +11848,7 @@ function guestHome15(){
  <section class="vhero"><img alt="" src="${pic8('birmingham-town')}"><div><h1>What is your local government deciding?</h1><p><span class="introWide9">Search recorded meetings, votes, and quotes from local councils — free, from CommunityOne, a nonprofit.</span><span class="introSmall9">Free access to meetings, votes and quotes.</span></p>
  <form onsubmit="event.preventDefault();searchLanding(this.elements.q.value)"><input type="search" name="q" placeholder="Town, meeting or topic" aria-label="Search towns, meetings or topics" required><button aria-label="Search">${ico8('search')}</button></form>
  <div class="vweek">${weeklyButton("Get the weekly email")}</div></div></section>
- <button class="vvoices" onclick="setView('voices')"><b>“</b><span>What people say at meetings<small>Hear residents and officials in their own words</small></span>${ico8('arrow')}</button>
+ <a class="vvoices" href="#voices" onclick="if(!event.ctrlKey&&!event.metaKey){event.preventDefault();setView('voices')}"><b aria-hidden="true">“</b><span>What are people talking about?<small>What people say at meetings · Selected recordings from May 2026</small></span>${ico8('arrow')}</a>
  <div class="vquotes">${quoteCards()}</div>
  <div class="vtiles">${[['Reels','birmingham-reel',"setView('reels')",1],['Maps','us-map',"setView('maps')",3],[guestWeekly13?'Weekly on · Turn it off':'Weekly email','stillwater-town','weekly8(!guestWeekly13)','mail']].map(([name,img,action,icon])=>`<button onclick="${action}"><img src="${pic8(img)}" alt=""><span>${ico8(icon)}${name}</span></button>`).join('')}</div>
  <p class="credits8">Birmingham · Polk540, public domain &nbsp; · &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Downtown_Stillwater.JPG">Stillwater · Fletcherspears</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
@@ -11887,7 +11896,7 @@ function weeklyButton(label='Get weekly email'){
 focusWeeklySignup=()=>weekly8(true);
 
 function searchLanding(q){if(!q.trim())return;applyQuickSearch(q.trim(),'All');const input=[$8('mobile-search'),$8('desktop-search')].find(e=>e.offsetWidth);input?.focus();showSearchHints(false)}
-function quoteCards(){return quotes8.map(([id,q])=>{let r=by8(id);return `<button onclick="play8('${id}',true)"><span class="qpic9" aria-hidden="true"><img src="${pic8(r.poster)}" alt="">${ico8('play')}</span><small>${r.topic}</small><q>${q}</q><span class="qmeta9">${r.place} · ${r.when}</span></button>`}).join('')}
+function quoteCards(){return quotes8.map(([id,q,t,topic])=>{let r=by8(id);return `<button data-quote="${id}" onclick="playQuote16('${id}')"><span class="qpic9" aria-hidden="true"><img src="${pic8(r.poster)}" alt="">${ico8('play')}</span><small>${topic}</small><q>${q}</q><span class="qmeta9">${r.place} · ${r.when}</span></button>`}).join('')}
 function filters8(){
  return `<nav class="vfilters" aria-label="Coverage">${[['block','My block'],['town',mine8().length>1?'My towns':'My town'],['national','National']].map(([k,l])=>`<button onclick="scope8('${k}')" aria-pressed="${V.scope===k}">${l}</button>`).join('')}</nav>`
 }
@@ -11924,7 +11933,7 @@ function detail8(id){
  const r=by8(id)||xMore.find(a=>a.id===id);if(!r)return;
  const q=quotes8.find(x=>x[0]===id);
  const d=popup8(`<small>${r.place} · ${r.when}</small><h2>${r.title}</h2><p>${r.body} · <b>${r.result}</b></p><p>${r.summary}</p>
- ${q?`<button class="q8" onclick="play8('${id}',true)">“${q[1]}” · Open recording</button>`:''}
+ ${q?`<button class="q8" onclick="playQuote16('${id}')">“${q[1]}” · Open recording</button>`:''}
  <p><button class="vprimary" onclick="play8('${id}')">${ico8('play')} Play recording</button></p>
  <a target="_blank" href="${r.url}">Recording ↗</a> · <a target="_blank" href="${r.source||'https://www.communityone.com/decisions/'+r.key}">Source record ↗</a>
  ${r.cityCredit?`<p class="photoBy9"><a target="_blank" rel="noopener" href="${r.cityCredit[4]}">${r.cityCredit[1]} · ${r.cityCredit[2]}</a> · ${r.cityCredit[3]==='public domain'?'Public domain':`<a target="_blank" href="https://creativecommons.org/licenses/${r.cityCredit[3].includes('SA')?'by-sa/3.0':'by/2.0'}/">${r.cityCredit[3]}</a>`} · Cropped for display</p>`:''}${excerpt8(r)}<h3>From this meeting</h3>${rows8(records8.filter(a=>a.v===r.v&&a!==r&&a.id!=="ruralking"&&!(r.id==="ruralking"&&a.id==="king10")))||'<p>No other decisions in this preview.</p>'}`);
@@ -12180,14 +12189,16 @@ function results8(){
  }).join('');
  return `<main class="vnarrow"><button onclick="clearSearch()">← Home</button><h1>${safe8(q||sc)}</h1>${hasFigure(q)?figureWarning(q):sections||(sc==='Towns'&&!q?'Enter a town, county or ZIP above.':'No matching records in this preview. Try a town or another topic.')}</main>`
 }
-function voices8(){return `<main class="vnarrow"><button onclick="setView('feed')">← Home</button><h1>What people say at meetings</h1><p>Select a quote to hear it in the original recording.</p><div class="vquotes">${quoteCards()}</div>${quotes8.map(([id])=>story8(by8(id))).join('')}</main>`}
+function voices8(){return `<main class="vnarrow voices16"><button onclick="setView('feed')">← Home</button><h1>What people say at meetings</h1><p>Three questions from the May 2026 archive. Hear the discussion and see what the vote changed.</p>
+ ${quotes8.map(([id,q,t,topic,question,outcome])=>{const r=by8(id);return `<article class="vstory"><small>${topic} · ${r.place} · ${r.when}</small><h2>${question}</h2><button class="listen16" onclick="playQuote16('${id}')"><img src="${pic8(r.poster)}" alt=""><span><q>${q}</q><strong>${ico8('play')} Listen from ${xClock(t)}</strong></span></button><p><b>${r.body}</b> · ${outcome}</p><button class="record16" onclick="detail8('${id}')">View decision and source →</button></article>`}).join('')}</main>` }
+
 renderAlertsModal=()=>{
  const a=state.alertsTab==='saved',l=records8.filter(r=>state.savedPosts[r.id]);
  $8('hub-tab-saved').textContent='Saved ('+l.length+')';$8('hub-tab-alerts').textContent='Weekly';
  $8('alerts-modal-body').innerHTML=a?(rows8(l)||'Select Save on a decision to keep it here.'):'<div class="vweek">'+weeklyButton()+'</div>';
  $8('alerts-modal-body').onclick=e=>{if(e.target.closest('button'))closeAlertsModal()}
 }
-openUxModal=()=>popup8('<h2>Version 15</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
+openUxModal=()=>popup8('<h2>Version 16</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
 openMissionPage=()=>setView('mission');exitMissionPage=()=>history.state?.nav8?history.back():setView('feed');
 history.scrollRestoration='manual';
 function route8(v,opts={}){V.xPick=null;
