@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>CommunityOne Navigator · Version 9</title>
+<title>CommunityOne Navigator · Version 10</title>
 <meta name="description" content="Explore local government meetings, votes and decisions in the CommunityOne Navigator interactive mockup.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23fff' stroke='%230d9488' stroke-width='2'/%3E%3Cg fill='%230f766e'%3E%3Cpath transform='translate(9.200 21.537) scale(0.013000 -0.013000)' d='M316 -12Q176 -12 108.5 82.5Q41 177 41 349Q41 521 108.5 615.5Q176 710 316 710Q370 710 411.5 695.5Q453 681 483.0 655.0Q513 629 532.5 592.0Q552 555 563 509L423 475Q417 500 409.0 521.0Q401 542 388.5 557.0Q376 572 357.5 580.5Q339 589 313 589Q252 589 226.5 541.5Q201 494 201 410V288Q201 204 226.5 156.5Q252 109 313 109Q365 109 388.5 141.0Q412 173 423 223L563 189Q552 143 532.5 106.0Q513 69 483.0 42.5Q453 16 411.5 2.0Q370 -12 316 -12Z'/%3E%3Cpath transform='translate(17.000 21.537) scale(0.013000 -0.013000)' d='M94 0V121H282V589H273L131 403L35 478L202 698H432V121H580V0Z'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1549,6 +1549,710 @@ body.is-reel:not(.phone-preview) .reels-stage-wrap{padding-top:12px}
 .watch9 img,.vmix img,.qpic9 img,.vtiles img{transition:transform .25s}
 .watch9:hover img,.vmix button:hover img,.vquotes button:hover img,.vtiles button:hover img{transform:scale(1.05)}
 }
+</style><style>/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: url(images/marker-icon.png);
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+body:has(.xmodal[open]){overflow:hidden}
+dialog.xmodal{width:min(1110px,96vw);height:min(830px,94dvh);max-height:none;max-width:none;position:fixed;margin:auto;padding:0;background:#121719;border:1px solid #414647;color:#fafafa;border-radius:20px;overflow:hidden;font:16px/1.28 "Source Sans 3",sans-serif;container-type:inline-size}
+.xmodal[open]{display:flex;flex-direction:column}.xmodal.xphone{width:390px;height:min(820px,92dvh)}
+.xmodal::backdrop{background:#070909df;backdrop-filter:blur(6px)}
+.xmodal header,.xmodal footer{position:static;color:inherit;background:#1a2022;border:0;padding:16px 22px;flex:none;display:block}
+.xmodal header{border-bottom:1px solid #354042}.xmodal footer{border-top:1px solid #354042}
+.xmodal button:focus-visible,.xmodal select:focus-visible{outline:2px solid #5eead4;outline-offset:-2px}
+.xtop,.xtools,.xscope,.xtabs,.xline,.xtrack,.xtabs button{display:flex;align-items:center;gap:10px}
+.xtop h2{color:white;font-size:26px}.xback{color:#5eead4;font-weight:bold;min-height:44px;padding-right:12px}
+.xscope,.xtabs:not(.xentry){border-radius:12px;background:#0c1113;padding:4px;gap:2px;margin-left:auto}
+.xscope button,.xtabs button{font-size:15px;min-height:38px;justify-content:center;font-weight:bold;padding:0 16px;border-radius:9px;color:#cdd7d8;gap:6px}
+.xmodal button[aria-pressed=true]{background:#115e59;color:#f0fdfa}
+.xtools{margin-top:12px}.xtools select{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid #495354;padding:0 10px;background:#222c2e;color:white;font-weight:bold}
+.xbody{flex:1;min-height:0;display:grid;grid-template-columns:39% 61%;grid-template-rows:minmax(0,1fr)}.xbody.xwide{grid-template-columns:100%}
+.xrail,.xvisual{padding:8px 20px 24px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#495354 transparent}.xrail{border-right:1px solid #30383b;background:#101516}
+.xline{justify-content:space-between;min-height:42px}.xline b{font-size:18px}.xline span,.xnote,.xmodal small{color:#afbec2;font-size:14px}.xnote{padding:9px 0}.xmodal a,.xmodal footer button,.xnote button{color:#5eead4}
+.xmoment,.xrow{display:flex;align-items:center;text-align:left;gap:12px;padding:13px 6px;width:100%;border-bottom:1px solid #2b3639}
+.xmoment[aria-current=true]{background:#123836;border-radius:10px}
+.xmoment>span:first-child{position:relative;flex:none}.xmoment img{width:70px;height:58px;object-fit:cover;border-radius:8px;filter:brightness(.66)}.xmoment svg{position:absolute;inset:0;margin:auto;width:20px;height:20px}
+.xmoment b,.xrow small{display:block}.xmoment small{color:#93ddd5}.xmodal time{font:13px monospace;color:#5eead4;margin-left:auto}
+.xnum{flex:none;display:grid;place-items:center;border-radius:50%;width:32px;height:32px;background:#fcd080;color:#141719;font-weight:bold}
+.xmodal footer .xline{min-height:28px}.xtrack{overflow:auto;gap:5px;margin-top:4px;scrollbar-width:thin}.xtrack button{min-width:59px;flex:1;min-height:46px}.xtrack i{display:block;height:14px;margin-bottom:5px;background:#256f69;border-radius:4px}.xtrack .xhere i,.xtrack button:hover i{background:#fcd080}.xtrack .xhere time{color:#fcd080}
+#xstamp{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:right}
+#xmap{height:clamp(280px,37dvh,395px);background:#182c34;z-index:0;border-radius:14px}.xfit{background:white;color:#172022;font-size:23px;width:36px;height:36px;border-radius:6px}.xmodal .leaflet-bar a{color:#172022}.xcredit{background:#0c1113da;padding:3px 6px;border-radius:6px;font-size:11px}
+.xpin{position:relative;width:28px;height:36px;color:#141719;text-align:center;font:bold 15px/28px "Source Sans 3",sans-serif}.xpin:before{content:"";position:absolute;left:0;top:0;width:28px;height:28px;transform:rotate(-45deg);border-radius:50% 50% 50% 0;background:#fcd080;box-shadow:0 1px 4px #0007;border:2px solid #ffe4b1}.xpin b{position:relative}.xpin span{position:absolute;white-space:nowrap;background:#090e10;color:white;font-size:13px;padding:0 8px;line-height:25px;border-radius:15px;box-shadow:0 1px 5px #0009}.xpin span:after{content:"";position:absolute;top:100%;left:var(--stem);height:var(--rise);width:2px;background:#fcd080}.xpin:hover:before{background:#5eead4}
+.xus{width:100%;max-height:38dvh;fill:#304348;stroke:#101516;stroke-width:1}.xon{fill:#2dd4bf;cursor:pointer}.xon:hover{fill:#fcd080}
+.xseats,.xbubbles{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:16px 0;gap:10px;background:radial-gradient(ellipse,#243738,transparent);border-radius:18px}
+.xseats button,.xbubbles button{width:118px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:14px;font-weight:bold;gap:4px;line-height:1.1}
+.xseats b,.xbubbles button{background:color-mix(in srgb,var(--c) 13%,#101516);border:1px solid var(--c);border-radius:50%}.xseats b{display:grid;place-items:center;width:58px;height:58px;font-size:20px;color:var(--c)}.xseats small,.xbubbles strong{color:var(--c)}.xbubbles strong{font-size:20px}.xbubbles button{width:calc(var(--size) + 30px);aspect-ratio:1;padding:8px}
+.xmodal :is(.xrow,.xmoment,.xbubbles button,.xseats button,.xtabs button,.xscope button):hover{background:#244745}
+.vbottom>div.xentry{gap:6px;margin:14px 0 -6px}.vbottom .xentry button{background:#142529df;border:1px solid #8ecec87a;color:#99f6e4;min-height:44px;padding:0 4px;border-radius:10px}.vbottom .xentry button:nth-child(2){color:#ddd6fe}.vbottom .xentry button:first-child{color:#fde68a}.vtags button.xchip{background:#115e59}.vtags button{min-height:42px}
+@media(max-width:740px){dialog.xmodal{width:100vw;height:100dvh;border:0;border-radius:0}}
+@container(max-width:740px){
+.xmodal header,.xmodal footer{padding:9px 12px}.xtop{gap:7px}.xtop h2{font-size:19px}.xback{padding:0;font-size:15px}.xscope button{font-size:13px;padding:0 8px}
+.xtools{display:block;margin-top:6px}.xtools select{width:100%;font-size:16px}.xtabs:not(.xentry){margin-top:8px}.xtabs button{padding:3px 0;flex:1;font-size:13px;gap:4px;flex-direction:column;min-height:44px}
+.xbody{grid-template-columns:100%}.xbody:not(.xwide) .xrail{display:none}.xrail,.xvisual{padding:4px 12px 14px}.xline b{font-size:16px}.xline span,.xnote{font-size:13px}.xmoment,.xrow{padding:11px 2px;gap:9px}.xseats button{width:29%;font-size:13px}.xbubbles{gap:6px}.xbubbles button{width:min(30%,var(--size) + 22px);font-size:12px}.xtrack button{min-width:49px}.xtrack time{font-size:12px}.xmodal footer{padding-bottom:max(9px,env(safe-area-inset-bottom))}.xpin span{font-size:12px;padding:0 6px}#xmap{height:clamp(250px,34dvh,320px)}
+}
+.xpin span:is(.xleft,.xright):after{height:2px;width:11px;top:50%;left:100%}.xpin span.xright:after{left:auto;right:100%}
+.xscrub{position:relative;height:28px;display:flex;align-items:center}.xscrub div{position:absolute;left:8px;right:8px;height:7px;background:#395052;border-radius:9px}.xscrub i{position:absolute;width:6px;margin-left:-3px;background:#5eead4;box-shadow:0 0 10px #2dd4bf90;height:13px;top:-3px;border-radius:4px}.xscrub input{position:relative;width:100%;appearance:none;cursor:pointer;background:none;height:28px;accent-color:#fcd080;padding:0;border:0}.xscrub input::-webkit-slider-thumb{appearance:none;background:#fcd080;width:17px;height:17px;border-radius:50%;border:2px solid white}.xtrack button{min-height:40px;border-radius:8px;background:#213639}.xtrack button.xhere{background:#58401e}.xtrack{margin:0}.xmodal footer{padding-top:6px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+@container(max-width:740px){.xtrack button{min-width:44px}.xtrack{gap:2px}.xtrack time{font-size:11px}}
+.xmodal kbd{color:#a1b4b6;font:13px monospace;border:1px solid #475658;border-radius:5px;padding:3px 6px}
+@container(max-width:740px){.xmodal kbd{display:none}}
+.vtags button:last-child{white-space:nowrap}.vtags{gap:4px}.vtags button.xchip{overflow-wrap:anywhere;font-size:13px}
 </style></head>
 <body>
 
@@ -1566,7 +2270,7 @@ body.is-reel:not(.phone-preview) .reels-stage-wrap{padding-top:12px}
   </div>
 
   <!-- Main Interactive App Viewport -->
-  <script src="v8-media.js"></script><div id="app-viewport" class="app-viewport">
+  <script src="topic10.js"></script><script src="v8-media.js"></script><div id="app-viewport" class="app-viewport">
 
     <!-- Unified Sticky Top Header (Clean ChatGPT-style header & search — no redundant location pill) -->
     <header id="app-header" class="sticky top-0 z-40 bg-white border-b border-[#e7e5e4]">
@@ -3652,7 +4356,7 @@ const showBar=false;
   /* =========================
      AUTH (LOGIN / REGISTER) & PROFILE BADGE
   ========================= */
-  function switchFollowSession(){
+  function switchFollowSession(){V.xPick=null;
     const saved=readFollowPrefs();
     state.browseTownId=null;
     state.chosenTown=!!(state.user&&saved.accountTown&&TOWNS[saved.accountTown]);
@@ -10954,6 +11658,7 @@ function filters8(){
 function scroll8(n){const h=getComputedStyle(root8).overflowY==='auto'?root8:window;if(n===undefined)return h===window?scrollY:h.scrollTop;h.scrollTo({top:n,behavior:'instant'})}
 function remember8(){if(state.view==='feed'&&state.user&&!searching8())V.pos[V.scope]=scroll8()}
 function scope8(k){
+ if(V.xPick){V.xPick=null;V.only='';V.reel=0;V.scope=k;renderAll();return}
  if(k===V.scope){scroll8(0);V.pos[k]=0;if(V.only){V.only='';V.reel=0;renderAll()}return}
  remember8();V.scope=k;V.only='';V.reel=0;renderAll();scroll8(state.view==='feed'?V.pos[k]||0:0)
 }
@@ -10969,16 +11674,16 @@ function story8(r){
 }
 function save8(id,b){state.savedPosts[id]=!state.savedPosts[id];savePersistedPrefs();b.innerHTML=ico8('save')+saved8(by8(id));b.setAttribute('aria-pressed',!!state.savedPosts[id]);if($8('saved9'))$8('saved9').textContent=records8.filter(x=>state.savedPosts[x.id]).length||'';showToast(state.savedPosts[id]?'Decision saved':'Removed from saved decisions');renderNav()}
 async function share8(id){let url=location.href.split(/[?#]/)[0]+'#decision/'+id;try{if(navigator.share)return await navigator.share({title:by8(id).title,url});await navigator.clipboard.writeText(url);showToast('Decision link copied')}catch(e){if(e.name!=='AbortError')prompt('Copy decision link',url)}}
-function play8(id,clip=false){const r=by8(id);originalRecording(r.v,clip?r.clip:r.t)}
+function play8(id,clip=false){const r=by8(id)||xMore.find(a=>a.id===id);originalRecording(r.v,clip?r.clip:r.t)}
 function popup8(html){let d=document.createElement('dialog');d.className='vdialog';d.innerHTML='<button class="vclose" onclick="this.closest(\'dialog\').close()" aria-label="Close">×</button>'+html;document.body.append(d);d.onclose=()=>d.remove();d.showModal();return d}
 function detail8(id){
- const r=by8(id);if(!r)return;
+ const r=by8(id)||xMore.find(a=>a.id===id);if(!r)return;
  const q=quotes8.find(x=>x[0]===id);
  const d=popup8(`<small>${r.place} · ${r.when}</small><h2>${r.title}</h2><p>${r.body} · <b>${r.result}</b></p><p>${r.summary}</p>
  ${q?`<button class="q8" onclick="play8('${id}',true)">“${q[1]}” · Play excerpt</button>`:''}
  <p><button class="vprimary" onclick="play8('${id}')">${ico8('play')} Play recording</button></p>
  <a target="_blank" href="${r.url}">Recording ↗</a> · <a target="_blank" href="${r.source||'https://www.communityone.com/decisions/'+r.key}">Source record ↗</a>
- ${r.cityCredit?`<p class="photoBy9"><a target="_blank" rel="noopener" href="${r.cityCredit[4]}">${r.cityCredit[1]} · ${r.cityCredit[2]}</a> · ${r.cityCredit[3]==='public domain'?'Public domain':`<a target="_blank" href="https://creativecommons.org/licenses/${r.cityCredit[3].includes('SA')?'by-sa/3.0':'by/2.0'}/">${r.cityCredit[3]}</a>`} · Cropped for display</p>`:''}${excerpt8(r)}<h3>From this meeting</h3>${rows8(records8.filter(a=>a.v===r.v&&a!==r))||'<p>No other decisions in this preview.</p>'}`);
+ ${r.cityCredit?`<p class="photoBy9"><a target="_blank" rel="noopener" href="${r.cityCredit[4]}">${r.cityCredit[1]} · ${r.cityCredit[2]}</a> · ${r.cityCredit[3]==='public domain'?'Public domain':`<a target="_blank" href="https://creativecommons.org/licenses/${r.cityCredit[3].includes('SA')?'by-sa/3.0':'by/2.0'}/">${r.cityCredit[3]}</a>`} · Cropped for display</p>`:''}${excerpt8(r)}<h3>From this meeting</h3>${rows8([...records8,...xMore].filter(a=>a.v===r.v&&a!==r&&a.id!=="ruralking"&&!(r.id==="ruralking"&&a.id==="king10")))||'<p>No other decisions in this preview.</p>'}`);
  d.addEventListener('click',e=>{if(e.target.closest('.vrow'))d.close()})
 }
 function rows8(list){return list.map(r=>`<button class="vrow" onclick="detail8('${r.id}')"><small>${r.place} · ${r.when}</small>${r.title}</button>`).join('')}
@@ -11027,23 +11732,186 @@ function stream8(){
 }
 function more8(){const y=scroll8();V.limits[V.scope]=(V.limits[V.scope]||5)+5;renderAll();scroll8(y)}
 function jump8(id){V.only=id;V.reel=0;setView('reels',{clip:id});play8(id,true)}
-function queue8(){return V.only&&!scoped8(clips8).includes(by8(V.only))?[by8(V.only),...scoped8(clips8)]:scoped8(clips8)}
+function queue8(){if(V.xPick)return V.xPick.list;return V.only&&!scoped8([...clips8,...xMore]).includes(by8(V.only))?[by8(V.only),...scoped8([...clips8,...xMore])]:scoped8([...clips8,...xMore])}
 function step8(delta){let n=queue8().length;if(!n)return;V.reel=(V.reel+delta+n)%n;renderAll()}
 function reel8(){
  const list=queue8(),r=list[V.reel]||list[0];
  return `<main class="vreel">${filters8()}${!r?coverage8()+'<p class="vend">No matching clips here. Try National.</p>':`
  <section id="reel8" style="background-image:linear-gradient(#0008,transparent 33%,#0002 42%,#000e 92%),url(${pic8(r.poster)})">
- <div class="vtags"><span>${!scoped8(clips8).includes(r)?'Featured clip':r.topic}</span><button onclick="reelBrowse8()">${ico8(3)} Explore</button></div>
- <button class="vplay" aria-label="Play clip" onclick="play8('${r.id}',true)">${ico8('play')}</button>
- <div class="vbottom"><small>${r.place} · ${r.when}</small><h2>${r.title}</h2><p>${r.body} · ${r.result}</p>
- <div><button onclick="step8(-1)">← Prev</button><button onclick="detail8('${r.id}')">Details</button><button onclick="step8(1)">Next →</button></div></div></section>`}
+ <div class="vtags">${V.xPick?`<button class="xchip" onclick="xReset()">${safe8(V.xPick.label)} · ✕ All</button>`:`<span>${r.topic}</span>`}<button onclick="reelBrowse8('Timeline')">${xIcon('Timeline')} Timeline · ${xClock(r.clip)}</button></div>
+  <button class="vplay" aria-label="Play clip" onclick="play8('${r.id}',true)">${ico8('play')}</button>
+ <div class="vbottom"><small>${r.place} · ${r.when}</small><h2>${r.title}</h2><p>${r.body} · ${r.result}</p>${xTabs(true)}
+ <div>${list.length>1?'<button onclick="step8(-1)">← Prev</button>':''}<button onclick="detail8('${r.id}')">Details</button>${list.length>1?`<button onclick="step8(1)">Next →</button>`:'<button onclick="reelBrowse8(\'Timeline\')">Timeline</button>'}</div></div></section>`}
  </main>`
 }
-function reelBrowse8(){
- const list=queue8(),r=list[V.reel]||list[0];
- const d=popup8(`<h2>Meeting clips</h2><p><button onclick="this.closest('dialog').close();map8('${r.id}')">Map · ${r.place} →</button></p><label>Topic <select><option value="">All topics</option>${[...new Set(list.map(x=>x.topic))].map(t=>`<option>${t}</option>`).join('')}</select></label><div></div>`);
- const pick=d.querySelector('select');pick.onchange=()=>d.querySelector('div').innerHTML=list.map((a,i)=>pick.value&&pick.value!==a.topic?'':`<button class="vrow" onclick="this.closest('dialog').close();V.reel=${i};renderAll()"><small>${a.place} · ${a.when}</small>${a.title}</button>`).join('');pick.onchange()
+// Topic map draws only from timestamped records. Map geometry is from the U.S. Census Bureau.
+const xBase=by8('tuscaloosa'), xMore=[],xGeo=window.civicAtlas;
+function addMoment(id,from,t,title,topic,result,description,source){
+ const r={...by8(from),tracts:[],id,t,url:"https://www.youtube.com/watch?v="+by8(from).v+"&t="+t+"s",clip:t,title,topic,result,summary:description,source};
+ xMore.push(r);return r
 }
+const cityMinutes='https://phenixcityal.gov/wp-content/uploads/minutes-agendas-newsletters/Minutes_2026-05-19.pdf';
+addMoment('lien10','tuscaloosa',358,'Council reviews demolition costs','Housing','Approved 7–0','The council set costs and authorized liens on four properties. Private addresses are omitted.',citySource);
+addMoment('use10','tuscaloosa',601,'Industrial zoning approved near Jug Factory Road','Housing & zoning','Approved 7–0','Zoning amendment 50 changes land south of Jug Factory Road to light industrial use.',citySource);
+addMoment('brew10','tuscaloosa',754,'Druid City Brewing receives restaurant and entertainment licenses','Licensing','Approved 7–0','The council approved a conditional use and licenses for the business on 14th Street.',citySource);
+addMoment('king10','tuscaloosa',1170,'Tax incentives approved for a Rural King store','Taxes and spending','Approved 7–0',by8('ruralking').summary,citySource);
+addMoment('river10','tuscaloosa',1241,'Vendor agreement at Tuscaloosa River Market','Contracts','Approved 7–0','The agreement covers alcohol service at the River Market.',citySource);
+addMoment('warehouse10','tuscaloosa',1620,'City approves a $1.5 million warehouse purchase','City property','Approved 7–0','The council authorized the purchase of a warehouse on Resource Drive.',citySource);
+addMoment('generator10','bcc5edc4',684,'Generator for the Municipal Building','City property','Approved','Resolution 2026-149 authorizes up to $125,000 for the generator.',cityMinutes);
+addMoment('light10','bcc5edc4',1294,'New LED street light on Knowles Road','Street lights','Approved','The council approved a new light on Knowles Road under resolution 2026-152.',cityMinutes);
+addMoment('appointment10','tuscaloosa',1683,'Council president appointed to animal shelter advisory committee','Appointments','Approved 7–0','The council appointed Raevan Howard to the advisory committee.',citySource);
+const xAll=[...clips8,...xMore].sort((a,b)=>b.date.localeCompare(a.date)||a.clip-b.clip)
+const xSites={
+ tuscaloosa:['12th Avenue','12th Avenue near 15th Street',33.198962,-87.55379],
+ brew10:['Druid City','700 14th Street',33.200138,-87.544172],
+ king10:['Rural King','4200 McFarland Boulevard E',33.16969,-87.525363],
+ river10:['River Market','1900 Jack Warner Parkway',33.21686,-87.560936],
+ warehouse10:['Warehouse','3705 Resource Drive',33.17642,-87.557317],
+ generator10:['City building','Municipal Building',32.4699,-85.0007],
+ light10:['Knowles Rd','Knowles Road',32.4524,-85.0116],
+ '047bc5f5':['Riverwalk','Riverwalk bridge',32.4673,-84.9991],
+ '479afc54':['10th & Main','10th and Main',36.1113,-97.0586],
+ a46d961f:['Noble Hall','Noble Hall',32.6395,-85.4652],
+ d5da6b96:['Magnolia','Magnolia and Church',30.5244,-87.9048],
+ '2577bafb':['Shug Jordan','North Donahue and Shug Jordan',32.6308,-85.4976],
+ d34cf7fa:['181 & 104','Highways 181 and 104',30.5455,-87.8524],
+ '7f295d75':['De La Mare','De La Mare Avenue',30.5222,-87.9037],
+ f77dadf4:['Duck Street','Duck Street',36.1187,-97.0586]
+};
+const xPeople=[];
+function xPerson(name,role,records,action,source){
+ const rows=records.map(id=>xAll.find(r=>r.id===id)).filter(Boolean);
+ xPeople.push({name,role,rows,action,source,place:rows[0].place})
+}
+xPerson('Walt Maddox','Mayor',['lien10'],'Presiding',citySource);
+xPerson('Brandy Johnson','City clerk',['lien10'],'Reading the item',citySource);
+xPerson('Raevan Howard','Council president',['appointment10'],'Appointment',citySource);
+const xPhenix=['f823aca0','generator10','5d182b51','bcc5edc4','light10','047bc5f5'];
+for(const [name,role] of [['Eddie N. Lowe','Mayor'],['Steve Bailey','District 1'],['Vickey C. Green','District 2'],['Arthur L. Day, Jr.','District 3'],['Jasponica G. Florence','At large']])
+ xPerson(name,role,xPhenix.filter(id=>!['generator10','light10'].includes(id)),'Yes',cityMinutes)
+for(const n of ['Jack Burrell','Joshua Gammon','Jimmy Conyers','Jay Robinson','Andrea Faust Booth'])
+ xPerson(n,'City Council',['d5da6b96','7f295d75'],'Yes',by8('d5da6b96').url);
+for(const n of ['Mayor Joyce','Vice Mayor Dzialowski','Councilor Hardin','Kevin Clark','Councilor Hawkins'])
+ xPerson(n,'City Council',['479afc54'],n==='Kevin Clark'?'No':'Yes','https://www.thestillwegian.news/downtown-roundabout-fix-could-cost-315-000-after-bids-top-estimate/');
+let X=null;
+const xClock=t=>[Math.floor(t/3600)||null,String(Math.floor(t%3600/60)).padStart(2,'0'),String(Math.floor(t%60)).padStart(2,'0')].filter(Boolean).join(':');
+const xIcon=k=>k==='Map'?ico8(3):'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({Officials:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 015-5h4a5 5 0 015 5v2M16 3a4 4 0 010 8m2 4q4 1 4 6"/>',Topics:'<path d="M3 3h9l10 10-9 9L3 12z"/><circle cx="8" cy="8" r="1.4"/>',Timeline:'<path d="M3 12h18M6 7v10m6-14v18m6-13v8"/>'}[k])+'</svg>'
+function xTabs(reel=false){
+ return `<div class="xtabs ${reel?'xentry':''}">${(reel?['Map','Officials','Topics']:['Map','Officials','Topics','Timeline']).map(k=>`<button aria-label="${k}" ${reel?'':'aria-pressed="'+(X.tab===k)+'"'} onclick="${reel?'reelBrowse8':'xTab'}('${k}')">${xIcon(k)}${k}</button>`).join('')}</div>`
+}
+function xReset(){
+ const prev=V.xPick;V.xPick=null;V.only='';if(prev){V.scope=prev.scope;V.reel=prev.index}else V.reel=0;renderAll();
+}
+function xJump(i){
+ const a=X.groups[i];if(!a?.rows.length)return;
+ const prev=V.xPick;
+ V.xPick={label:a.label,list:a.rows,index:prev?.index??V.reel,scope:prev?.scope||V.scope};
+ if(!a.rows.every(r=>scoped8([r]).length))V.scope='national';
+ V.reel=0;V.only='';X.d.close();renderAll();$8('reel8')?.querySelector('.vplay')?.focus({preventScroll:true})
+}
+function xGroup(label,rows){X.groups.push({label,rows});return X.groups.length-1}
+function reelBrowse8(tab='Map'){
+ if(X?.d.open)return;
+ const r=queue8()[V.reel]||queue8()[0];if(!r)return;
+ const d=document.createElement('dialog');d.className='xmodal'+(document.body.classList.contains('phone-preview')?' xphone':'');d.setAttribute('aria-label','Topic map');
+ document.body.append(d);const session=X={d,tab,video:r.v,all:false,origin:r,groups:[],map:null};
+ d.onclose=()=>{session.map?.remove();d.remove();if(X===session)X=null};
+ d.showModal();xRender();d.tabIndex=-1;d.focus({preventScroll:true})
+}
+function xTab(k){X.tab=k;xRender()}
+function xRender(){
+ X.map?.remove();X.map=null;X.groups=[];
+ const r=xAll.find(a=>a.v===X.video),local=xAll.filter(a=>a.v===r.v).sort((a,b)=>a.clip-b.clip);
+ const list=X.all?xAll:local;const meetings=[...new Map(xAll.map(a=>[a.v,a])).values()];
+ X.list=list;
+ const title=r.place+' · '+r.when;
+ const charts=X.tab==='Topics'?xTopics(list):X.tab==='Officials'?xOfficials(list):X.tab==='Map'?xPlaces(list,r):'';
+ const rows=list.map(a=>`<button class="xmoment" data-clip="${a.id}" aria-current="${a.id===X.origin.id}" onclick="xJump(${xGroup(xClock(a.clip)+' · '+a.topic,[a])})"><span><img src="${pic8(a.poster)}" alt="">${ico8('play')}</span><span><small>${X.all?a.place+' · '+a.when:a.topic}</small><b>${a.title}</b></span><time>${xClock(a.clip)}</time></button>`).join('');
+ X.d.innerHTML=`<header><div class="xtop"><button class="xback" onclick="X.d.close()">‹ Reel</button><h2>Topic map</h2><kbd title="Toggle topic map">M</kbd><div class="xscope"><button aria-pressed="${!X.all}" onclick="X.all=false;xRender()">This meeting</button><button aria-pressed="${X.all}" onclick="X.all=true;xRender()">All towns</button></div></div>
+ <div class="xtools"><select aria-label="Meeting" onchange="if(this.value){X.video=this.value;X.all=false;xRender()}">${X.all?'<option value="">All towns · Choose a meeting</option>':''}${meetings.map(a=>`<option value="${a.v}" ${!X.all&&a.v===r.v?'selected':''}>${a.place} · ${a.when}</option>`).join('')}</select>${xTabs()}</div></header>
+ <div class="xbody ${X.tab==='Timeline'?'xwide':''}"><div class="xrail"><div class="xline"><b>${X.all?'All recordings':'Meeting timeline'}</b><span>${list.length} ${list.length===1?'moment':'moments'}</span></div>${rows}</div>
+ ${charts?`<div class="xvisual">${charts}</div>`:''}</div>
+ ${X.all?`<footer>Choose a meeting to see its timeline. <button onclick="X.all=false;xRender()">This meeting →</button></footer>`:xTimeline(local)}`;
+ if(X.tab==='Map'&&!X.all)xInitMap(r);
+}
+function xTimeline(list){
+ const start=list[0].clip,end=list.at(-1).clip;
+ const pos=t=>100*(t-start)/(end-start||1);
+ const current=list.find(r=>r.id===X.origin.id)||list[0];
+ X.times=list.map(r=>xGroup(r.topic+' · '+xClock(r.clip),[r]));
+ return `<footer><div class="xline"><b>Jump to a moment</b><span id="xstamp">${xClock(current.clip)} · ${current.topic}</span></div>
+ ${end===start?'':`<div class="xscrub"><div>${list.map(r=>`<i style="left:${pos(r.clip)}%"></i>`).join('')}</div><input aria-label="Seek to nearest meeting moment" type="range" min="${start}" max="${end}" value="${current.clip}" oninput="xSeek(this.value)" onchange="xJump(X.times[xSeek(this.value)])"></div>`}
+ <div class="xtrack">${list.map((a,i)=>`<button title="${xClock(a.clip)} · ${a.title}" aria-label="Play at ${xClock(a.clip)} · ${a.title}" onfocus="xHint(${i})" onpointerenter="xHint(${i})" onclick="xJump(X.times[${i}])" class="${a.id===current.id?'xhere':''}"><time>${xClock(a.clip)}</time></button>`).join('')}</div></footer>`
+}
+function xSeek(t){
+ const i=X.list.reduce((best,a,j)=>Math.abs(a.clip-t)<Math.abs(X.list[best].clip-t)?j:best,0);
+ xHint(i);return i
+}
+function xHint(i){let a=X.list[i];if(a){$8('xstamp').textContent=xClock(a.clip)+' · '+a.topic;X.d.querySelectorAll('.xtrack button').forEach((b,j)=>b.classList.toggle('xhere',i===j))}}
+function xPlaces(list,r){
+ if(X.all){
+  const states=[...new Set(list.map(a=>a.place.split(', ')[1]))];
+  const places=[...new Set(list.map(a=>a.place))];
+  return `<div class="xline"><b>Across the U.S.</b><span>Choose a state or town</span></div><svg class="xus" viewBox="0 0 975 625">${Object.entries(atlas8.SH).map(([s,g])=>`<path d="${g[0]}" ${states.includes(s)?`class="xon" onclick="xJump(${xGroup(s,list.filter(a=>a.place.endsWith(', '+s)))})"`:''}><title>${s}</title></path>`).join('')}</svg>`+places.map(p=>xRow(p,list.filter(a=>a.place===p),ico8(2))).join('')
+ }
+ const marked=list.filter(a=>xSites[a.id]);X.marked=marked;
+ const city=r.place.split(',')[0];
+ return `<div class="xline"><b>Where in ${city}</b><span>${marked.length?marked.length+' mapped':'Area view'}</span></div><div id="xmap"></div>
+ <div class="xnote">${marked.length?'Approximate locations · Select a pin or row.':'No specific site verified. Showing the jurisdiction.'}</div>
+ ${marked.map((a,i)=>xRow(xSites[a.id][0],[a],i+1,xSites[a.id][1])).join('')}
+ ${list.some(a=>!xSites[a.id])?`<div class="xline"><b>Other moments</b></div>${list.filter(a=>!xSites[a.id]).map(a=>xRow(a.topic,[a],ico8(1))).join('')}`:''}`
+}
+function xRow(label,rows,icon,note=''){
+ return `<button class="xrow" onclick="xJump(${xGroup(label,rows)})"><span class="xnum">${icon}</span><span><b>${note||label}</b><small>${rows.length===1?rows[0].title:rows.length+' moments'}</small></span><time>${rows.length===1?xClock(rows[0].clip):'→'}</time></button>`
+}
+function xInitMap(r){
+ const el=$8('xmap'),[bounds,edge,roads,center]=xGeo[r.place],map=X.map=L.map(el,{zoomControl:false,attributionControl:false,zoomSnap:.1,scrollWheelZoom:false,minZoom:8,maxZoom:17,keyboard:true});
+ const draw=document.createElementNS('http://www.w3.org/2000/svg','svg');draw.setAttribute('viewBox','0 0 3200 2400');draw.setAttribute('preserveAspectRatio','none');
+ draw.innerHTML=`<rect width="3200" height="2400" fill="#1c313a"/><path d="${edge}" fill="#25444a" fill-rule="evenodd" stroke="#4aafa9" stroke-width="4"/>${roads.map((d,i)=>`<path d="${d}" fill="none" stroke="${['#436168','#658686','#91adad'][i]}" stroke-width="${[1.5,3.3,5][i]}"/>`).join('')}`;
+ L.svgOverlay(draw,bounds).addTo(map);
+ const sites=X.marked.map(a=>xSites[a.id].slice(2));
+ function fit(){map.invalidateSize();if(sites.length>1)map.fitBounds(sites,{paddingTopLeft:[70,75],paddingBottomRight:[70,30],maxZoom:14});else if(sites.length)map.setView(sites[0],13);else map.fitBounds(bounds,{padding:[6,6]})}
+ fit();
+ L.control.zoom({position:'bottomright'}).addTo(map);
+ const home=L.control({position:'topright'});home.onAdd=()=>{const b=L.DomUtil.create('button','xfit');b.textContent='⤢';b.setAttribute('aria-label','Fit all locations');L.DomEvent.disableClickPropagation(b);b.onclick=fit;return b};home.addTo(map);
+ const keys=X.marked.map((a,i)=>{
+  let label=xSites[a.id][0],j=xGroup(label,[a]);
+  let icon=L.divIcon({className:'xmarker',html:`<div class="xpin"><b>${i+1}</b><span>${label}</span></div>`,iconSize:[28,36],iconAnchor:[14,36]});
+  let marker=L.marker(sites[i],{icon,title:label,keyboard:true,riseOnHover:true}).addTo(map).on('click',()=>xJump(j));
+  marker.getElement().setAttribute('aria-label',label);return marker
+ });
+ function align(){
+  const used=[],w=el.clientWidth;
+  keys.forEach(m=>{
+   const xy=map.latLngToContainerPoint(m.getLatLng()),node=m.getElement().querySelector('.xpin span'),size=node.offsetWidth;
+   const near=keys.find(other=>{let p=map.latLngToContainerPoint(other.getLatLng());return m!==other&&Math.abs(p.x-xy.x)<size+6&&Math.abs(p.y-xy.y)<42});
+   const side=near?(map.latLngToContainerPoint(near.getLatLng()).x>xy.x?-1:1):0;
+   node.className=side<0?'xleft':side>0?'xright':'';
+   if(side&&xy.x+(size+24)*side>0&&xy.x+(size+24)*side<w){node.style.left=(side<0?-size-10:38)+'px';node.style.bottom='9px';used.push({left:xy.x+(side<0?-size-24:24),right:xy.x+(side<0?-24:24+size),top:xy.y-34,bottom:xy.y-9});return}
+   node.className='';
+   const choices=[0,-1,1].flatMap(dir=>[0,35,70].map(rise=>{let left=Math.max(3,Math.min(w-size-3,xy.x-size/2+dir*size*.37));return {left,right:left+size,top:xy.y-70-rise,bottom:xy.y-41-rise,rise}}));
+   const z=choices.find(z=>z.top>0&&!used.some(u=>z.left<u.right+4&&u.left<z.right+4&&u.top<z.bottom&&z.top<u.bottom)&&!keys.some(other=>{if(m===other)return false;let p=map.latLngToContainerPoint(other.getLatLng());return z.left<p.x+16&&p.x-16<z.right&&p.y-36<z.bottom&&p.y>z.top}))||choices[0];
+   node.style.left=(z.left-xy.x+14)+'px';node.style.bottom=(42+z.rise)+'px';node.style.setProperty('--stem',(xy.x-z.left)+'px');node.style.setProperty('--rise',(10+z.rise)+'px');used.push(z)
+  })
+ }
+ map.on('zoomend moveend',align);align();
+ const credit=L.control({position:'bottomleft'});credit.onAdd=()=>{const a=L.DomUtil.create('a','xcredit');a.href='https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html';a.target='_blank';a.textContent='U.S. Census · 2024';return a};credit.addTo(map);
+}
+function xTopics(list){
+ const topics=[...new Set(list.map(r=>r.topic))].map(t=>[t,list.filter(a=>a.topic===t)]).sort((a,b)=>b[1].length-a[1].length);
+ return '<div class="xline"><b>Topics discussed</b><span>Choose a topic</span></div><div class="xbubbles">'+topics.map(([t,rows],i)=>`<button style="--c:${['#5eead4','#fcd080','#c4b5fd','#93c5fd'][i%4]};--size:${70+Math.min(rows.length*7,40)}px" onclick="xJump(${xGroup(t,rows)})"><strong>${rows.length}</strong>${t}</button>`).join('')+'</div>'+topics.map(([t,rows])=>xRow(t,rows,xIcon('Topics'))).join('')
+}
+function xOfficials(list){
+ const people=xPeople.map(p=>({...p,rows:p.rows.filter(a=>list.includes(a))})).filter(p=>p.rows.length);
+ const places=[...new Set(people.map(p=>p.place))];
+ if(!people.length)return '<div class="xline"><b>Meeting outcomes</b></div><p class="xnote">Individual votes are unavailable for this recording. <button onclick="X.all=true;xRender()">See other towns →</button></p>'+list.map(r=>xRow(r.result||r.topic,[r],xIcon('Officials'))).join('');
+ return places.map(t=>{
+ const local=people.filter(p=>p.place===t),votes=local.every(p=>['Yes','No'].includes(p.action));
+ return `<div class="xline"><b>${t}</b><span>${votes?'Recorded votes':'Meeting roles'}</span></div><div class="xseats">${local.map(p=>`<button style="--c:${!votes?'#c4b5fd':p.action==='Yes'?'#5eead4':'#ffb48f'}" onclick="xJump(${xGroup(p.name,p.rows)})"><b>${p.name.split(' ').slice(0,2).map(s=>s[0]).join('')}</b>${p.name}<small>${p.action}</small></button>`).join('')}</div><p class="xnote">${votes?'Votes shown for linked items only.':'These are roles. Individual votes are unverified.'} <a href="${local[0].source}" target="_blank" rel="noopener">Source ↗</a></p>`+local.map(p=>xRow(p.name,p.rows,xIcon('Officials'),p.name+' · '+p.role)).join('')
+ }).join('')
+}
+document.addEventListener('keydown',e=>{if(X?.d.open&&e.key.toLowerCase()==='m'&&e.target.tagName!=='SELECT'){e.stopImmediatePropagation();X.d.close()}},true)
+
 function browse8(id){setView('town',{place:by8(id).place})}
 function browsePlace8(id){setView('town',{place:group8(id)})}
 function look8(id){
@@ -11102,10 +11970,10 @@ renderAlertsModal=()=>{
  $8('alerts-modal-body').innerHTML=a?(rows8(l)||'Select Save on a decision to keep it here.'):'<div class="vweek">'+weeklyButton()+'</div>';
  $8('alerts-modal-body').onclick=e=>{if(e.target.closest('button'))closeAlertsModal()}
 }
-openUxModal=()=>popup8('<h2>Version 9</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
+openUxModal=()=>popup8('<h2>Version 10</h2><p>Switch between Signed out and Profile, or use the phone preview. Profile shows Tuscaloosa when you have no saved town. Sign-in and Weekly are simulated.</p><a href="versions.html">All versions →</a>')
 openMissionPage=()=>setView('mission');exitMissionPage=()=>history.state?.nav8?history.back():setView('feed');
 history.scrollRestoration='manual';
-function route8(v,opts={}){
+function route8(v,opts={}){V.xPick=null;
  state.view=v;state.profileMenuOpen=false;state.searchQuery='';state.searchScope='All';V.place=opts.place||'';if(v==='reels'){V.only=opts.clip||'';V.reel=Math.max(0,queue8().findIndex(x=>x.id===opts.clip))}if(v==='maps'){V.mapMode='local';V.topic='';V.us=(V.place||chosen8()[0]||'AL').slice(-2)}
  syncSearchInputs();showSearchHints(false);renderAll();scroll8(v==='feed'?V.pos[V.scope]||0:0)
 }
@@ -11158,7 +12026,8 @@ clearSearch=()=>{clear8();scroll8(V.pos[V.scope]||0)};
 document.addEventListener('click',e=>{
  if(e.target.closest('.vstory .vactions button,.vtitle button,.vmix button'))remember8()
 },true);
-const initial8=location.hash.slice(1);route8(['town','reels','maps','mission','voices'].includes(initial8)?initial8:'feed');
+const initial8=location.hash==='#topic-map'?'reels':location.hash.slice(1);route8(['town','reels','maps','mission','voices'].includes(initial8)?initial8:'feed');
+if(location.hash==='#topic-map')reelBrowse8();
 if(initial8.startsWith('decision/'))detail8(initial8.split('/')[1]);
 
 </script>
