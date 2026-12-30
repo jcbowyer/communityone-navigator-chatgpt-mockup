@@ -39,3 +39,5 @@ The local staging gate rejects missing, unapproved, stale, or lowered reviews; i
 User-approved header simplification: Donate is Mission-bottom only; remove header and standalone Save/alerts icons. Keep record Save and the account-menu saved list. Do not reinstate donation controls elsewhere. Check all four views and Mission in signed-out/member state.
 
 V21 restores the stronger V15 visual patterns while preserving V20 functional scope/relevance and header cleanup. Guest topics are neutral questions linked to reviewed archival meeting evidence, never local news. The member continuation includes only matching, dated existing records; no national fallbacks. X/Skip/Cancel/Escape must close without changing preferences or enabling Weekly. The scrollable body cannot conceal X or the footer controls. Compare screenshots against V15 and V20; functional pass does not approve release.
+
+V21 was promoted by explicit owner direction after disclosure of the provisional 8.6/10 overall rating. This is a one-time target exception (see approved-review-v21.json); no quality floor is reduced. Future releases must satisfy the original 9/10 gate and V21’s higher per-cell scores.

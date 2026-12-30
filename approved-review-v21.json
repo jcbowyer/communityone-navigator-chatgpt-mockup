@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "version": 21,
+  "status": "authorized_release",
+  "reviewer": "ChatGPT self-assessment (not independent)",
+  "approver": "Repository owner, in chat",
+  "approval_basis": "explicit_user_approval",
+  "candidate_sha256": "2d624857ef489036684f5c6e079efebc127979da094f0d0284108d2b37fc5d87",
+  "comparison_versions": [
+    15,
+    19,
+    20
+  ],
+  "checks_passed": true,
+  "unresolved_regressions": [],
+  "test_log": "qa21.log",
+  "experiences": {
+    "desktop_guest": {
+      "usability": 9.0,
+      "conversion": 8.5,
+      "content": 8.4,
+      "overall": 8.6,
+      "before": "new15-guest-1440.png",
+      "after": "new21-guest-1440.png",
+      "notes": "Subjective comparative review of screenshots and browser-tested flows. Scores exceed the V15 baseline; remaining work on content freshness, conversion and mobile density. No measured conversion or independent review."
+    },
+    "desktop_member": {
+      "usability": 9.0,
+      "conversion": 8.4,
+      "content": 8.5,
+      "overall": 8.6,
+      "before": "new15-member-1440.png",
+      "after": "new21-member-1440.png",
+      "notes": "Subjective comparative review of screenshots and browser-tested flows. Scores exceed the V15 baseline; remaining work on content freshness, conversion and mobile density. No measured conversion or independent review."
+    },
+    "mobile_guest": {
+      "usability": 9.1,
+      "conversion": 8.6,
+      "content": 8.4,
+      "overall": 8.7,
+      "before": "new15-guest-390.png",
+      "after": "new21-guest-390.png",
+      "notes": "Subjective comparative review of screenshots and browser-tested flows. Scores exceed the V15 baseline; remaining work on content freshness, conversion and mobile density. No measured conversion or independent review."
+    },
+    "mobile_member": {
+      "usability": 8.9,
+      "conversion": 8.4,
+      "content": 8.5,
+      "overall": 8.6,
+      "before": "new15-member-390.png",
+      "after": "new21-member-390.png",
+      "notes": "Subjective comparative review of screenshots and browser-tested flows. Scores exceed the V15 baseline; remaining work on content freshness, conversion and mobile density. No measured conversion or independent review."
+    }
+  },
+  "target_exception": {
+    "version": 21,
+    "authorization": "publish this version to github",
+    "context": "The owner repeated the request after being told V21 was already public as a preview, V19 was Current, and V21 scored 8.6 rather than 9.0. This authorizes promotion, not independent endorsement of individual scores.",
+    "preview_sha256": "688d362d4f236ebcf46b9d172e59a5f0e9533f555df5c9f5e8fb9a6f3adb2238"
+  }
+}
