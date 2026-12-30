@@ -1,0 +1,8 @@
+390 guest {'x': 0, 'y': 60, 'width': 390, 'height': 728}
+PASS guest 390: paging, pointer swipe, topics scope/search/filter, clear, meeting jump, map scope. errors=[]
+390 member {'x': 0, 'y': 60, 'width': 390, 'height': 728}
+PASS member 390: paging, pointer swipe, topics scope/search/filter, clear, meeting jump, map scope. errors=[]
+1440 guest {'x': 287, 'y': 131, 'width': 460, 'height': 761}
+PASS guest 1440: paging, pointer swipe, topics scope/search/filter, clear, meeting jump, map scope. errors=[]
+1440 member {'x': 287, 'y': 131, 'width': 460, 'height': 761}
+PASS member 1440: paging, pointer swipe, topics scope/search/filter, clear, meeting jump, map scope. errors=[]
