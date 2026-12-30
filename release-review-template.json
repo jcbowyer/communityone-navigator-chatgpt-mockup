@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "version": 21,
+  "status": "pending",
+  "reviewer": null,
+  "approver": null,
+  "approval_basis": null,
+  "candidate_sha256": null,
+  "comparison_versions": [
+    15,
+    19,
+    20
+  ],
+  "checks_passed": false,
+  "unresolved_regressions": [],
+  "test_log": null,
+  "experiences": {
+    "desktop_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "before": null,
+      "after": null,
+      "notes": null
+    },
+    "desktop_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "before": null,
+      "after": null,
+      "notes": null
+    },
+    "mobile_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "before": null,
+      "after": null,
+      "notes": null
+    },
+    "mobile_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "before": null,
+      "after": null,
+      "notes": null
+    }
+  }
+}

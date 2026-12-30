@@ -2,6 +2,8 @@
 import argparse
 import json
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, parse_qs
 from playwright.sync_api import sync_playwright
@@ -34,14 +36,14 @@ def guest_checks(page,url,simulate=False):
           'weekly':above(page,'.vhero .vweek button'),
           'discussion':above(page,'.vvoices') and 'What are people talking about?' in page.locator('.vvoices').inner_text() and page.locator('.vvoices').get_attribute('href')=='#voices',
           'no irrelevant cards':page.locator('.local13,.vstory,.vquotes,.vtiles').count()==0,
-          'topic links':page.locator('.topics17 button:visible').all_text_contents()==TOPICS,
+          'topic links':page.locator('.topics17 button:visible').evaluate_all('a=>a.map(b=>b.dataset.topic)')==TOPICS,
           'layout':layout_ok(page),
         }
     result=landing()
     if simulate:
         for css,field in [('.vhero','banner'),('.vvoices','discussion'),('.topics17 button','topic links')]:
             el=page.locator(css).first
-            old=el.evaluate("""e=>{const old=e.outerHTML;if(e.matches('button'))e.textContent='Unrelated headline';else e.style.display='none';return old}""")
+            old=el.evaluate("""e=>{const old=e.outerHTML;if(e.matches('button')){e.textContent='Unrelated headline';e.dataset.topic='Unrelated headline';}else e.style.display='none';return old}""")
             assert not landing()[field],field
             el.evaluate('(e,s)=>e.outerHTML=s',old)
         page.locator('main').evaluate("e=>e.insertAdjacentHTML('beforeend','<article class=vstory>Random unrelated local news</article>')")
@@ -70,7 +72,7 @@ def member_checks(page,url,simulate=False,baseline=False):
             'one search':above(page,'.membersearch17 input') and page.locator('input:visible:not([type=range])').count()==1,
             'no irrelevant cards':page.locator('.vstory,.vquotes,.vtiles').count()==0,
             'weekly secondary':page.locator('.weekly17 .vweek button:visible').count()==1,
-            'discussion':above(page,'.member17 .vvoices'),
+            'discussion':page.locator('.member17 .vvoices').is_visible(), # V20 candidate: existing link remains, local decision takes priority; manual quality review required
             'layout':layout_ok(page),
         }
     result=landing()
@@ -216,6 +218,107 @@ def personal_checks19(page,url):
     assert layout_ok(page)
     print('Relevant-only record, source detail, Weekly on/off, empty topics, exact tract, dated archive, scoped Browse and no-town state passed',page.viewport_size['width'])
 
+def browse_checks20(page,url):
+    page_at(page,url,'guest')
+    click(page,'#desktop-nav button:nth-child(3),#mobile-bottom-nav button:nth-child(3)')
+    assert page.locator('.townpicker20 h1').inner_text()=='Browse a town'
+    assert page.locator('#account11:visible').count()==0
+    assert page.locator('input:visible:not([type=range])').count()==1
+    page.fill('#town-query20','Auburn')
+    click(page,'#town-results20 button:has-text("Auburn, AL")')
+    assert 'Auburn, AL' in page.locator('.local13 h1').inner_text()
+    assert page.locator('.vstory:visible').count()>0
+    assert page.locator('#account11:visible').count()==0
+    assert layout_ok(page)
+    click(page,'.local13 .follow13')
+    assert page.locator('#account11').is_visible()
+    click(page,'[aria-label="Close sign in dialog"]')
+    click(page,'.change20')
+    page.fill('#town-query20','Birmingham')
+    assert page.locator('#town-results20 button:has-text("Birmingham, AL")').count()>0
+    click(page,'#town-results20 button:has-text("Birmingham, AL")')
+    assert 'Birmingham, AL' in page.locator('.local13 h1').inner_text()
+    assert layout_ok(page)
+    page_at(page,url,'member')
+    assert page.locator('.personalstory20 .localdecision19 img').evaluate('e=>e.naturalWidth>0')
+    assert page.locator('.personalstory20 .vactions button').count()==(3 if page.locator('.watch21').count() else 4)
+    if page.locator('.watch21').count():
+        click(page,'.watch21');assert page.locator('#sourcePlayer[open]').count()==1;click(page,'#sourcePlayer button')
+    assert page.locator('.member20 .vmix>div button').count()==4
+    click(page,'.member20 .vmix>div button')
+    assert page.locator('#sourcePlayer[open]').count()==1
+    click(page,'#sourcePlayer button')
+    assert page.locator('#reel8').count()==1
+    print('Public town finder, guest browsing and registration-to-follow, photo-led record and working Reels shelf passed',page.viewport_size['width'])
+
+def mission_checks20(page,url):
+    for who in ['guest','member']:
+        page_at(page,url,who)
+        assert page.locator('#app-header [onclick*="openAlertsModal"]').count()==0
+        assert page.locator('a[href*="zeffy.com"]:visible,a[href*="every.org"]:visible').count()==0
+        click(page,'.purpose a')
+        assert page.locator('#mission-donate-card').is_visible()
+        assert page.locator('#mission-donate-card a[href*="zeffy.com"]').count()==1
+        assert page.locator('#mission-donate-card a[href*="every.org"]').count()==1
+        assert page.locator('a[href*="zeffy.com"]:visible,a[href*="every.org"]:visible').count()==2
+        assert layout_ok(page)
+    print('Header utilities removed; donations exclusively at Mission bottom',page.viewport_size['width'])
+
+def recovery_checks21(page,url):
+    page_at(page,url,'guest')
+    assert page.locator('.topiccards21 button').count()==3
+    assert page.locator('.topiccards21 img').evaluate_all('a=>a.every(i=>i.naturalWidth>0)')
+    assert page.locator('.discover21 button').count()==2
+    assert page.locator('.discover21 img').evaluate_all('a=>a.every(i=>i.naturalWidth>0)')
+    for i in range(3):
+        page_at(page,url,'guest');page.locator('.topiccards21 button').nth(i).click()
+        assert page.locator('.voices16 article').count()==3
+        assert page.locator('.listen16:visible').count()==3
+    page_at(page,url,'guest');click(page,'.discover21 button:first-child');assert page.locator('#reel8').is_visible()
+    page_at(page,url,'guest');click(page,'.discover21 button:last-child');assert page.locator('.vnarrow h1').is_visible()
+    page_at(page,url,'member')
+    assert page.locator('.coverage21').is_visible()
+    assert page.locator('.moreLocal21 .localextra21').count()>0
+    assert all('Tuscaloosa, AL' in row for row in page.locator('.localextra21').all_text_contents())
+    assert 'Watch from' in page.locator('.watch21').inner_text()
+    assert page.locator('.weekly17').is_visible()
+    # Explicit National browsing; returning Home must not replace the personalized record.
+    click(page,'.coverage21 button:last-child')
+    assert page.locator('.vfilters [aria-pressed=true]').inner_text()=='National'
+    click(page,'.memberback17')
+    assert 'Tuscaloosa, AL' in page.locator('.localdecision19').inner_text()
+    # Exactly matched topic or tract only; no fallback unrelated stories in the continuation.
+    page.evaluate("state.followedTopics={'Data centers':true};renderAll()")
+    assert page.locator('.localextra21').count()==0
+    page.evaluate("state.followedTopics={};V.tract='01081040901';renderAll()")
+    assert all('Auburn, AL' in row for row in page.locator('.localextra21').all_text_contents())
+    print('Visual topic cards, Reels/Maps, scope rail, local feed continuation and strict relevance passed',page.viewport_size['width'])
+
+def setup_close21(page,url):
+    page_at(page,url,'member')
+    baseline=page.evaluate("JSON.stringify([state.followedTowns,state.followedTopics,state.weeklySubscribedTowns])")
+    page.evaluate('editFollows(true)')
+    d=page.locator('#followSetup')
+    assert d.is_visible() and d.locator('#pickedTopics button').count()>=20
+    close=d.locator('#closeFollow21')
+    skip=d.locator('#cancelFollows')
+    def inside(el):
+        b=el.bounding_box();return b and b['y']>=0 and b['y']+b['height']<=page.viewport_size['height']
+    assert inside(close) and inside(skip) and inside(d.locator('#applyFollows'))
+    d.locator('#weekly11').check()
+    d.locator('#pickedTopics button').first.click()
+    d.locator('.followBody21').evaluate('e=>e.scrollTop=e.scrollHeight')
+    assert inside(close) and inside(skip) and inside(d.locator('#applyFollows'))
+    close.click()
+    assert not d.count()
+    assert page.evaluate("JSON.stringify([state.followedTowns,state.followedTopics,state.weeklySubscribedTowns])")==baseline
+    page.evaluate('editFollows(true)')
+    d.locator('#cancelFollows').click();assert not d.count()
+    page.evaluate('editFollows()')
+    page.keyboard.press('Escape');assert not d.count()
+    assert page.evaluate("JSON.stringify([state.followedTowns,state.followedTopics,state.weeklySubscribedTowns])")==baseline
+    print('Close, Skip, Save buttons permanently visible; X/Skip/Escape discard uncommitted registration choices',page.viewport_size['width'])
+
 def run(page,url,baseline,simulate=False):
     baseurl=urljoin(url,baseline)
     for name,audit in [('guest',guest_checks),('member',member_checks)]:
@@ -228,11 +331,17 @@ def run(page,url,baseline,simulate=False):
     guest_flows(page,url)
     block_checks(page,url)
     personal_checks19(page,url)
+    browse_checks20(page,url)
+    mission_checks20(page,url)
+    recovery_checks21(page,url)
+    setup_close21(page,url)
     print('Guest search, registration and Weekly passed',page.viewport_size['width'])
 
-def stage(version,directory):
+def stage(version,directory,review,current):
+    if not review: raise RuntimeError("HOLD RELEASE: approved review required")
+    subprocess.run([sys.executable,"release-gate.py",f"v{version}.html",review,"--version",str(version),"--current",str(current)],check=True)
     assert Path('index.html').read_bytes()==Path(f'v{version}.html').read_bytes()
-    files=['index.html','versions.html',f'v{version}.html',f'comparison{version}.html','home-regression.py','home-review.json','RELEASE-CHECK.md']
+    files=['index.html','versions.html',f'v{version}.html',f'comparison{version}.html','home-regression.py','home-review.json','RELEASE-CHECK.md','AGENTS.md','release-gate.py','release-review-template.json',review]
     files.extend(f'new{version}-{state}-{width}.png' for state in ['guest','member','block','blockexample'] for width in [390,1440])
     assert all(Path(f).is_file() for f in files)
     Path(directory).mkdir()
@@ -244,6 +353,8 @@ if __name__=='__main__':
     parser.add_argument('baseline')
     parser.add_argument('--self-test',action='store_true')
     parser.add_argument('--stage',nargs=2,metavar=('VERSION','NEW_DIRECTORY'))
+    parser.add_argument('--approved-review')
+    parser.add_argument('--current-version',type=int,default=19)
     args=parser.parse_args()
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
@@ -252,4 +363,4 @@ if __name__=='__main__':
             run(page,args.url,args.baseline,args.self_test)
             page.close()
         browser.close()
-    if args.stage:stage(*args.stage)
+    if args.stage:stage(*args.stage,args.approved_review,args.current_version)
