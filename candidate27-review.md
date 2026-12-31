@@ -1,0 +1,2 @@
+# Version 27 review preview
+Copy-only consistency change from V26. My Block is the feature name on Home, filter rails, profile, Reels and the detail page. Setup says Set your block, Change your block, Your block is set, and Clear saved block. Existing descriptions of recorded civic discussions are unchanged. Static copy and syntax checks passed; full independent review and live mobile verification pending. V21 remains current.
