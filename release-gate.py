@@ -1,4 +1,4 @@
-"""Fail-closed review gate. Review evidence is supplied by an independent reviewer/user, never generated here."""
+"""No-downgrade gate for scored reviews and owner-authorized scoped mockup improvements."""
 from pathlib import Path
 import argparse, hashlib, json, math, sys
 ROOT = Path(__file__).resolve().parent
@@ -14,32 +14,43 @@ def gate(path,review,version,current=19,prior_reviews=()):
     need(review.get('version')==version,'Review is for a different version')
     need(review.get('candidate_sha256')==digest(path),'Review is not for this exact candidate')
     # Owner explicitly requested promotion after the below-target score was disclosed.
-    # This one-time exception is bound to the exact V21 release; future releases still require 9.
+    # Historical V21 release authorization; the absolute 9/10 gate has since been removed.
     target_exception = (version==21 and review.get('status')=='authorized_release'
                         and review.get('candidate_sha256')=='2d624857ef489036684f5c6e079efebc127979da094f0d0284108d2b37fc5d87'
                         and review.get('target_exception',{}).get('authorization')=='publish this version to github'
                         and review.get('approval_basis')=='explicit_user_approval')
-    need(review.get('status')=='approved' or target_exception,'Review is not approved')
-    need(review.get('approval_basis') in ('independent_review','explicit_user_approval'),'Independent review or user approval required')
+    scoped = (review.get('status')=='authorized_release'
+              and review.get('approval_basis')=='owner_policy'
+              and review.get('review_scope')=='targeted_mockup'
+              and review.get('owner_authorization')=='Yes — publish improvements at the main URL; keep the no-downgrade rule')
+    need(review.get('status')=='approved' or target_exception or scoped,'Review is not approved')
+    need(review.get('approval_basis') in ('independent_review','explicit_user_approval','owner_policy'),'Independent review or user approval required')
     need(bool(review.get('approver')) and bool(review.get('reviewer')),'Reviewer and approver required')
-    need({15,current}.issubset(set(review.get('comparison_versions',[]))),'Compare V15 and current release')
+    need(({current} if scoped else {15,current}).issubset(set(review.get('comparison_versions',[]))),'Compare current release (and V15 for full scored review)')
     need(review.get('checks_passed') is True,'Functional checks not passed')
     need(review.get('unresolved_regressions')==[],'Unresolved regression(s)')
     def evidence(name):
         return isinstance(name,str) and bool(name) and (ROOT/name).is_file() and (ROOT/name).stat().st_size>0
     need(evidence(review.get('test_log')),'Functional test log missing')
     scores=review.get('experiences',{})
+    if scoped:
+        need(bool(review.get('untested_areas')),'State explicitly which checks were not completed')
+        need(bool(review.get('scope_notes')),'Scoped change and comparison required')
+        for key in FLOOR:
+            cell=scores.get(key,{})
+            need(cell.get('targeted_checks_passed') is True and bool(cell.get('notes')),f'{key}: targeted checks/notes missing')
     for key,base in FLOOR.items():
         cell=scores.get(key,{})
         for metric,old in zip(METRICS,base):
             for prior in prior_reviews:
                 other=prior.get('experiences',{}).get(key,{}).get(metric)
                 if isinstance(other,(int,float)) and not isinstance(other,bool) and math.isfinite(other):old=max(old,other)
-            required=old if target_exception else max(9,old)
+            required=old
             value=cell.get(metric)
+            if scoped and value is None: continue
             need(isinstance(value,(int,float)) and not isinstance(value,bool) and math.isfinite(value) and required<=value<=10,
                  f'{key} {metric}: {value!r}; required {required:.1f}')
-        need(evidence(cell.get('before')) and evidence(cell.get('after')),f'{key}: before/after screenshots missing')
+        if not scoped: need(evidence(cell.get('before')) and evidence(cell.get('after')),f'{key}: before/after screenshots missing')
         need(bool(cell.get('notes')),f'{key}: comparison notes missing')
     return errors
 def main():

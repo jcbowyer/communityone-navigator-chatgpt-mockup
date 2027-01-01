@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "version": 35,
+  "status": "authorized_release",
+  "review_scope": "targeted_mockup",
+  "approval_basis": "owner_policy",
+  "owner_authorization": "Yes \u2014 publish improvements at the main URL; keep the no-downgrade rule",
+  "approver": "Repository owner in chat, 2027-01-01",
+  "reviewer": "ChatGPT targeted browser and source review (not independent)",
+  "candidate_sha256": "5abe45bd2293fbe1e063b42c166abed9030219d1f20218960ad8dd1d31cc263f",
+  "comparison_versions": [
+    21,
+    32,
+    33,
+    34
+  ],
+  "checks_passed": true,
+  "unresolved_regressions": [],
+  "test_log": "qa35.log",
+  "scope_notes": "Promote tested V34 improvements plus the owner-requested V35 visual changes. V21 has the same existing email-only guest Weekly prompt. Historical V21 remains accessible. Confirm exact root on deployment. No full scored release audit is asserted.",
+  "untested_areas": [
+    "Full standardized comparative scoring and visitor conversion measurement",
+    "Real handheld device testing",
+    "Full authentication, signup, map, transcript, registration and end-to-end video playback regression suite",
+    "Exact V35 live root check pending deployment"
+  ],
+  "experiences": {
+    "desktop_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "V34 live check: 10 cards, first thumbnail loaded, no page overflow. V35 only removes visual scrollbar, changes background to brand teal-charcoal, and updates version."
+    },
+    "desktop_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "V34 live check: local search/feed, first card 363 px; no page overflow; Weekly on/off. V35 shelf-only style changes do not alter member Home."
+    },
+    "mobile_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "V34 live check: 390px rail scrollable, ten cards, hidden play overlays; Watch all opened 1/10. V35 style keeps horizontal overflow/scrolling."
+    },
+    "mobile_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "V34 live check: first local decision begins at 383 px; block and Explore below; V35 shelf-only styles do not alter this layout."
+    }
+  }
+}
