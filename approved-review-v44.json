@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "version": 44,
+  "status": "authorized_release",
+  "review_scope": "targeted_mockup",
+  "approval_basis": "owner_policy",
+  "owner_authorization": "Yes \u2014 publish improvements at the main URL; keep the no-downgrade rule",
+  "approver": "Repository owner in chat, standing authorization",
+  "reviewer": "ChatGPT scoped browser review",
+  "candidate_sha256": "66182f7f4727cdc84226c6aad010c6b5b1cccab27cdbe9ab8316c519a7d4b6ac",
+  "comparison_versions": [
+    43
+  ],
+  "checks_passed": true,
+  "unresolved_regressions": [],
+  "test_log": "qa44.log",
+  "scope_notes": "Owner requested top format jumps with existing brand typography. Added only signed-out Home shortcuts, which preserve same content and provide immediate direct access; dedicated Read the story CTA is lower on cold mobile but the headline and jump stay visible; member Home unchanged. No full score established.",
+  "untested_areas": [
+    "Physical mobile device",
+    "Exact 1440px desktop viewport",
+    "Live email, OAuth and third-party media",
+    "Exhaustive regression suite across all older routes"
+  ],
+  "experiences": {
+    "desktop_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "All three jump targets focus and display correct existing content; original hero and local story retained."
+    },
+    "mobile_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "390px frame, controls fit without overflow; story headline visible and jump to story exposes CTA; other jumps verified. First story dedicated CTA below fold with explicit shortcut above fold."
+    },
+    "desktop_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "My Block and town data retained; no guest formats panel."
+    },
+    "mobile_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "Demo sign-in lands in My Block, town-wide example and Weekly controls preserved."
+    }
+  }
+}
