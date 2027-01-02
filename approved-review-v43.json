@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "version": 43,
+  "status": "authorized_release",
+  "review_scope": "targeted_mockup",
+  "approval_basis": "owner_policy",
+  "owner_authorization": "Yes \u2014 publish improvements at the main URL; keep the no-downgrade rule",
+  "approver": "Repository owner in chat, standing authorization",
+  "reviewer": "ChatGPT scoped browser review",
+  "candidate_sha256": "4600894551d112a1eb4a8f18f6a3e59a630595e7359b60be6af1f97fbda3c694",
+  "comparison_versions": [
+    41,
+    42
+  ],
+  "checks_passed": true,
+  "unresolved_regressions": [],
+  "test_log": "qa43.log",
+  "scope_notes": "V41 service-first paths retained; V42 stories refined in V43. Source-based local story lead and useful actions on guest Home. No full scored review claimed.",
+  "untested_areas": [
+    "Physical mobile hardware and exact 1440px viewport",
+    "Real OAuth or outgoing email",
+    "Live external media playback and donations",
+    "Exhaustive regression suite across all older features",
+    "Independent verification of all underlying civic records"
+  ],
+  "experiences": {
+    "desktop_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "Hero/search/Weekly retained; local sourced story before viral shelf; data comparison and Explore work."
+    },
+    "mobile_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "390px frame first screen shows hero and compact story; open article, agenda drawer and town-carrying opt-in registration."
+    },
+    "desktop_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "My Block default and town-wide fallback preserved; actual demo Weekly opt-out tested."
+    },
+    "mobile_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "Demo registration lands My Block; Weekly opt-in and town-wide sample records visible."
+    }
+  }
+}

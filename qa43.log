@@ -1,0 +1,9 @@
+V43 targeted mockup release evidence, Jan 2 2027.
+Base V41 from public repository. V42 initial candidate, V43 compact refinements. Candidate exact bytes: sha256 below.
+Inline JavaScript syntax checks passed. V43 GitHub Pages preview deployed and opened successfully.
+Guest mobile (built-in 390px preview, desktop browser): title, mission, search, Weekly, local lead headline, photo and Read the story visible; ten Reel cards present. Story detail shows estimate, vote, 80%/75% bars, source and actions. Agendas & minutes opened existing agenda drawer (58 pages; minutes not linked). Weekly intent carried Tuscaloosa and checked opt-in into single registration; Google/Facebook demo choices and no actual email sent.
+Demo member mobile: after Google demo, My Block default with town-wide fallback clearly labeled, Weekly on. Desktop demo member: My Block selected, town meeting data and source, turn off Weekly works.
+Guest desktop: unchanged hero search, Weekly, local lead and other dated example records; Explore and 10 viral cards present; four story links and proposed film. Data comparison filter All four, Approved, Not final changes shown records. Related Explore preserves Data centers filter (8). Direct film route explicitly not completed, no interviews/subjects, research leads only.
+V42 preview tested all article formats, filter counts, registration and source detail; V43 changes focused on compact layout and action links. No unresolved regression observed within targeted checks. This is not a full independent UX rating.
+Not tested: physical phone, real OAuth, production email, donations, every earlier route, actual new reporting/film, live external video playback. Local Chromium unavailable; used deployed preview in cloud desktop browser plus simulated phone frame.
+sha256 4600894551d112a1eb4a8f18f6a3e59a630595e7359b60be6af1f97fbda3c694
