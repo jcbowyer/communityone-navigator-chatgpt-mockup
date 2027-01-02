@@ -1,0 +1,7 @@
+V37 targeted browser review, 2027-01-01
+Compared V35 root and V36 preview. V35 mobile Reels hid app header and account control; V37 uses compact Reels account control, existing menu, explicit Home sign-in label, and URL preview state updates on sign-out. Keeps V36 rank appearance, V35 gradient and all ten ranked moments. Scoped account and shelf review only.
+desktop_guest: Desktop Sign in / Register visible and menu opens; 10 ranked cards retained. On sign-out and reload guest preview remained selected.
+desktop_member: Profile badge present, local Tuscaloosa decision cards and search present on Home.
+mobile_guest: 390px preview: 66x44 Sign in button in Reels despite hidden app header; menu opened without clipping horizontally; mock email dialog opened and closed. Home shows Sign in and photo hero, Viral moments preserved.
+mobile_member: 390px preview: JR badge on Reels and Home; menu Sign out returned to Sign in and changed URL to as=guest. Reload retained guest state. Member Home retained local decision feed.
+JS syntax checked; V37 deployed immutable preview and tested in live browser. Real device and full usability rating not tested. V36 reviewed rank geometry, gradients, carousel arrows and clip routing; V37 retains rank code.

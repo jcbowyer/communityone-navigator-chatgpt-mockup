@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "version": 37,
+  "status": "authorized_release",
+  "review_scope": "targeted_mockup",
+  "approval_basis": "owner_policy",
+  "owner_authorization": "Yes \u2014 publish improvements at the main URL; keep the no-downgrade rule",
+  "approver": "Repository owner in chat, January 1, 2027",
+  "reviewer": "ChatGPT scoped browser review",
+  "candidate_sha256": "4d11dcbbb8836c225677ad78c9c90853f2c0b0a1b39bb5b5096b790340d85117",
+  "comparison_versions": [
+    35,
+    36
+  ],
+  "checks_passed": true,
+  "unresolved_regressions": [],
+  "test_log": "qa37.log",
+  "scope_notes": "Compared V35 root and V36 preview. V35 mobile Reels hid app header and account control; V37 uses compact Reels account control, existing menu, explicit Home sign-in label, and URL preview state updates on sign-out. Keeps V36 rank appearance, V35 gradient and all ten ranked moments. Scoped account and shelf review only.",
+  "untested_areas": [
+    "Physical phone and exact 1440px desktop",
+    "Complete scored usability/conversion review and full regression suite",
+    "Real OAuth and email delivery (mockup only), full meeting playback",
+    "Exact root after promotion pending deployment"
+  ],
+  "experiences": {
+    "desktop_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "Desktop Sign in / Register visible and menu opens; 10 ranked cards retained. On sign-out and reload guest preview remained selected."
+    },
+    "mobile_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "390px preview: 66x44 Sign in button in Reels despite hidden app header; menu opened without clipping horizontally; mock email dialog opened and closed. Home shows Sign in and photo hero, Viral moments preserved."
+    },
+    "desktop_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "Profile badge present, local Tuscaloosa decision cards and search present on Home."
+    },
+    "mobile_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "390px preview: JR badge on Reels and Home; menu Sign out returned to Sign in and changed URL to as=guest. Reload retained guest state. Member Home retained local decision feed."
+    }
+  }
+}
