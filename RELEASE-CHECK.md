@@ -1,5 +1,8 @@
 # Navigator mockup release policy
 
+**V41 owner directive:** AGENTS.md’s service-first funnel supersedes historical constraints below on anonymous local decisions, donation placement, registration and My Block. Keep historical reviews as evidence; check the V41 requirements and retain the no-downgrade gate.
+
+
 Signed-out Home is a landing page with the photo, nonprofit message, one search, Weekly and “What are people talking about?” plus concise links to reviewed issues. The meeting quotes, dated evidence and decision details belong on demand. No unrelated example town, headline, quote wall or decision cards on guest Home. Member Home permits a single compact photo-led recorded decision matched to the saved tract or followed towns and topics.
 
 Signed-in Home starts with a search scoped to the towns the person follows. The results must respect that scope until the person expressly chooses all towns. With no town selected, offer town selection. Weekly is secondary, with one-tap enable/disable. My Town and Browse decisions retain the decision feed. Don't put a second search field on the default Home.

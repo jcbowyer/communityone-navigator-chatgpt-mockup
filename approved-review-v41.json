@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "version": 41,
+  "status": "authorized_release",
+  "review_scope": "targeted_mockup",
+  "approval_basis": "owner_policy",
+  "owner_authorization": "Yes \u2014 publish improvements at the main URL; keep the no-downgrade rule",
+  "approver": "Repository owner in chat, January 1, 2027",
+  "reviewer": "ChatGPT scoped browser review",
+  "candidate_sha256": "0df56d013e41d9c249c856a0aa0d5cf4b6629dc349989e083cd2cea3d38f37a9",
+  "comparison_versions": [
+    40
+  ],
+  "checks_passed": true,
+  "unresolved_regressions": [],
+  "test_log": "qa41.log",
+  "scope_notes": "Owner-directed service-first acceptance criteria supersede earlier guest-home and donation-placement constraints. Compared against V40 on 1440 and 390 actual viewport screenshots; kept hero, search, navigation, logged-in My Block, linked records, Reels/Explore, mission and weekly status. Unified all primary registration routes, carried exact searched/selected town, made Weekly explicit, and used owner's production-verified PayPal Giving Fund charity page (HTTP 200, title Communityone Navigator, no yearly selection in mockup). All 48 scoped checks passed. No invented UX scores.",
+  "untested_areas": [
+    "Real accounts, OAuth, email delivery and payments: static simulation; no transaction was submitted.",
+    "Physical device, human completion time, screen-reader/keyboard full audit, and independent comparative 9/10 review not measured.",
+    "Live Census geolocation and GIS boundaries, playback of remote video, all legacy functionality, and deployed public URL not yet verified. Browser tests routed the original Tailwind asset locally and blocked unrelated external requests; actual PayPal destination was verified separately."
+  ],
+  "experiences": {
+    "desktop_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "Preserved V40 photo hero and single search; source-linked local decisions above viral. Checked detail/single PayPal link and registration context."
+    },
+    "desktop_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "Selected My Block populated with dated town-wide records, scope label, weekly status/off, one-step manual block, quiet welcome ask after first record, source and mission link; Explore/Reels entry; uncovered-town fallback."
+    },
+    "mobile_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "390px visual comparison; local records visible above fold after hero, no horizontal overflow; registration one screen, town carried, Weekly consent and no developer providers."
+    },
+    "mobile_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "390px visual comparison; My Block, search, setup, visible status/off and first record; quiet ask below first record; same functional checks and no runtime errors."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+1440 PASS guest local decisions before national/viral
+1440 PASS no header Donate
+1440 PASS clean single-search home, no horizontal page overflow
+1440 PASS source-linked detail contains quiet PayPal ask
+1440 PASS town search works
+1440 PASS town carried into registration
+1440 PASS one email field and two optional demo providers
+1440 PASS unrelated registration does not subscribe
+1440 PASS single registration lands on populated My Block with Weekly on
+1440 PASS automated registration submit under 30 seconds (not human timing)
+1440 PASS welcome ask after first decision
+1440 PASS welcome uses same verified PayPal URL
+1440 PASS member can turn Weekly off immediately
+1440 PASS Set My Block goes directly to location or geographic ID setup
+1440 PASS one-step manual block submit saves tract and session block
+1440 PASS Home returns to My Block
+1440 PASS Mission donation same single processor
+1440 PASS Explore data still opens
+1440 PASS viral Reels retained
+1440 PASS guest Weekly opens same registration with explicit opt-in
+1440 PASS cancel creates no account/subscription
+1440 PASS provider uses same registration; no-record town gets honest alternate examples
+1440 PASS all visible donation destinations use same PayPal
+1440 PASS no runtime errors in scoped flows
+390 PASS guest local decisions before national/viral
+390 PASS no header Donate
+390 PASS clean single-search home, no horizontal page overflow
+390 PASS source-linked detail contains quiet PayPal ask
+390 PASS town search works
+390 PASS town carried into registration
+390 PASS one email field and two optional demo providers
+390 PASS unrelated registration does not subscribe
+390 PASS single registration lands on populated My Block with Weekly on
+390 PASS automated registration submit under 30 seconds (not human timing)
+390 PASS welcome ask after first decision
+390 PASS welcome uses same verified PayPal URL
+390 PASS member can turn Weekly off immediately
+390 PASS Set My Block goes directly to location or geographic ID setup
+390 PASS one-step manual block submit saves tract and session block
+390 PASS Home returns to My Block
+390 PASS Mission donation same single processor
+390 PASS Explore data still opens
+390 PASS viral Reels retained
+390 PASS guest Weekly opens same registration with explicit opt-in
+390 PASS cancel creates no account/subscription
+390 PASS provider uses same registration; no-record town gets honest alternate examples
+390 PASS all visible donation destinations use same PayPal
+390 PASS no runtime errors in scoped flows
+SHA256 0df56d013e41d9c249c856a0aa0d5cf4b6629dc349989e083cd2cea3d38f37a9
