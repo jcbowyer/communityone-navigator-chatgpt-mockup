@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "version": 38,
+  "status": "authorized_release",
+  "review_scope": "targeted_mockup",
+  "approval_basis": "owner_policy",
+  "owner_authorization": "Yes \u2014 publish improvements at the main URL; keep the no-downgrade rule",
+  "approver": "Repository owner in chat, January 1, 2027",
+  "reviewer": "ChatGPT scoped browser review",
+  "candidate_sha256": "659c9aca4a70b2da6023b78548cf22150beba89220d5ef90fbea25c812f881d4",
+  "comparison_versions": [
+    37
+  ],
+  "checks_passed": true,
+  "unresolved_regressions": [],
+  "test_log": "qa38.log",
+  "scope_notes": "Compared V37 source and live V38 scoped preview. Restored visible member Reel titles and topic tags and topic badges on top 10 viral moments. Separate underlying Reel topic from active filter; same existing data; optional recording title and metadata on playback. Add direct existing Explore data page link after guest viral shelf and within member Home, persistent existing filters and town scope. Member strip tap now opens the labeled Reel before playback, rather than auto-opening source dialog. Keep sign-in and gradient.",
+  "untested_areas": [
+    "Physical phone, actual mobile viewport and exact 1440px desktop; tested built-in 390px preview and 1363px desktop",
+    "Full independent usability/conversion review, full regression suite and real embedded video playback",
+    "Real OAuth/email delivery (mock only)",
+    "Exact promoted root after deployment pending verification"
+  ],
+  "experiences": {
+    "desktop_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "All ten ranked cards had titles and topic tags; signed-out sign-in present; second viral Reel opened with Data centers tag/title and correct side queue; topic map filtered to 5 Data centers Reels; active filter and Reel subject remained visible."
+    },
+    "mobile_guest": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "390px preview showed all 10 titles/tags without horizontal overflow outside shelf; first ranked Reel title, topic, filtered queue, sign-in, controls within 390px player. Play opened recording dialog with correct title/topic/source URL; Next changed title, topic and 2/10; Explore link opened national data explorer with list, group by, timeline, graph/calendar."
+    },
+    "desktop_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "Registered Home showed sample Tuscaloosa local search and decisions, 4 Reel cards, profile, Explore data link opening Explore Tuscaloosa."
+    },
+    "mobile_member": {
+      "usability": null,
+      "conversion": null,
+      "content": null,
+      "overall": null,
+      "targeted_checks_passed": true,
+      "notes": "390px member Home had 4 visible titled/tagged cards in swipe rail (325px visible rail, 553px full width); first tap opened matching laundromat Reel, title, topic and JR badge. Explore link opened scoped Tuscaloosa page. Home local-first unchanged."
+    }
+  }
+}
